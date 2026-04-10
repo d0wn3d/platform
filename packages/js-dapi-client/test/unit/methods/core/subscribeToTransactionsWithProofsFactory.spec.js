@@ -1,4 +1,4 @@
-const BloomFilter = require('@dashevo/dashcore-lib/lib/bloomfilter');
+const BloomFilter = require('@gobyteevo/gobytecore-lib/lib/bloomfilter');
 
 const {
   v0: {
@@ -6,7 +6,7 @@ const {
     CorePromiseClient,
     TransactionsWithProofsRequest,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const { EventEmitter } = require('events');
 
@@ -108,7 +108,9 @@ describe('subscribeToTransactionsWithProofsFactory', () => {
     const bloomFilter = BloomFilter.create(1, 0.001);
 
     try {
-      await subscribeToTransactionsWithProofs(bloomFilter, options);
+      await subscribeToTransactionsWithProofs(
+        bloomFilter, options,
+      );
     } catch (e) {
       expect(e).to.be.an.instanceOf(DAPIClientError);
       expect(e.message).to.equal('Invalid argument: minimum value for `fromBlockHeight` is 1');

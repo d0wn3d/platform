@@ -1,49 +1,44 @@
 import { expect } from 'chai';
-// import { getLatestProtocolVersion } from '@dashevo/wasm-dpp';
-import { Platform } from './index';
+import { Platform } from "./index";
 import 'mocha';
 import Client from '../Client';
+import { latestVersion as latestProtocolVersion } from "@gobyteevo/dpp/lib/version/protocolVersion";
 
-describe('Dash - Platform', () => {
-  it('should provide expected class', () => {
-    expect(Platform.name).to.be.equal('Platform');
-    expect(Platform.constructor.name).to.be.equal('Function');
+describe('GoByte - Platform', () => {
+
+  it('should provide expected class', function () {
+    expect(Platform.name).to.be.equal('Platform')
+    expect(Platform.constructor.name).to.be.equal('Function')
   });
 
-  // TODO(versioning): obsolete now?
-  it.skip('should set protocol version for DPP though options', async () => {
+  it('should set protocol version for DPP though options', () => {
     const platform = new Platform({
       client: new Client(),
       network: 'testnet',
       driveProtocolVersion: 42,
     });
 
-    await platform.initialize();
-    // expect(platform.dpp.getProtocolVersion()).to.equal(42);
+    expect(platform.dpp.protocolVersion).to.equal(42);
   });
 
-  // TODO(versioning): obsolete now?
-  it.skip('should set protocol version for DPP using mapping', async () => {
+  it('should set protocol version for DPP using mapping', () => {
     const platform = new Platform({
       client: new Client(),
       network: 'testnet',
     });
 
     // @ts-ignore
-    // const testnetProtocolVersion = Platform.networkToProtocolVersion.get('testnet');
+    const testnetProtocolVersion = Platform.networkToProtocolVersion.get('testnet');
 
-    await platform.initialize();
-    // expect(platform.dpp.getProtocolVersion()).to.equal(testnetProtocolVersion);
+    expect(platform.dpp.protocolVersion).to.equal(testnetProtocolVersion);
   });
 
-  // TODO(versioning): obsolete now?
-  it.skip('should set protocol version for DPP using latest version', async () => {
+  it('should set protocol version for DPP using latest version', () => {
     const platform = new Platform({
       client: new Client(),
       network: 'unknown',
     });
 
-    await platform.initialize();
-    // expect(platform.dpp.getProtocolVersion()).to.equal(latestProtocolVersion);
+    expect(platform.dpp.protocolVersion).to.equal(latestProtocolVersion);
   });
 });

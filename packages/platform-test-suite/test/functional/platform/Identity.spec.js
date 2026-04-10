@@ -1,10 +1,11 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
-const { createFakeInstantLock } = require('dash/build/utils/createFakeIntantLock');
+const { createFakeInstantLock } = require('gobyte/build/src/utils/createFakeIntantLock');
 
-const { hash, sha256 } = require('@dashevo/wasm-dpp/lib/utils/hash');
+const { hash } = require('@gobyteevo/dpp/lib/util/hash');
 const getDataContractFixture = require('../../../lib/test/fixtures/getDataContractFixture');
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
+const getDAPISeeds = require('../../../lib/test/getDAPISeeds');
 const waitForSTPropagated = require('../../../lib/waitForSTPropagated');
 
 const {
@@ -18,27 +19,30 @@ const {
     StateTransitionBroadcastError,
   },
   PlatformProtocol: {
+    Identity,
     Identifier,
     IdentityPublicKey,
-    InvalidInstantAssetLockProofSignatureError,
-    IdentityAssetLockTransactionOutPointAlreadyExistsError,
-    IdentityAssetLockTransactionOutPointNotEnoughBalanceError,
-    BasicECDSAError,
-    IdentityPublicKeyWithWitness,
-    IdentityInsufficientBalanceError,
+    ConsensusErrors: {
+      InvalidInstantAssetLockProofSignatureError,
+      IdentityAssetLockTransactionOutPointAlreadyExistsError,
+      BalanceIsNotEnoughError,
+      InvalidIdentityKeySignatureError,
+    },
   },
-} = Dash;
+} = GoByte;
 
 describe('Platform', () => {
-  describe('Identity', function describeIdentity() {
-    this.bail(true); // bail on first failure
-
+  describe('Identity', () => {
+    let dpp;
     let client;
     let identity;
     let walletAccount;
 
     before(async () => {
-      client = await createClientWithFundedWallet(150000000); // 1.5 Dash
+      dpp = new GoByte.PlatformProtocol();
+      await dpp.initialize();
+
+      client = await createClientWithFundedWallet(550000);
 
       walletAccount = await client.getWalletAccount();
     });
@@ -50,47 +54,30 @@ describe('Platform', () => {
     });
 
     it('should create an identity', async () => {
-      identity = await client.platform.identities.register(140000000); // 1.4 Dash
+      identity = await client.platform.identities.register(400000);
 
       expect(identity).to.exist();
     });
 
-    it('should fail to create an identity if asset lock amount is less than minimal', async () => {
-      let broadcastError;
-
-      try {
-        await client.platform.identities.register(197000);
-      } catch (e) {
-        broadcastError = e;
-      }
-
-      expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
-      expect(broadcastError.getCause().getCode()).to.equal(10530);
-      expect(broadcastError.getCause()).to.be.an.instanceOf(
-        IdentityAssetLockTransactionOutPointNotEnoughBalanceError,
-      );
-    });
-
     it('should fail to create an identity if instantLock is not valid', async () => {
-      await client.platform.initialize();
-
       const {
         transaction,
         privateKey,
         outputIndex,
-      } = await client.platform.identities.utils.createAssetLockTransaction(228000);
+      } = await client.platform.identities.utils.createAssetLockTransaction(1);
 
       const invalidInstantLock = createFakeInstantLock(transaction.hash);
-      const assetLockProof = await client.platform.dpp.identity.createInstantAssetLockProof(
-        invalidInstantLock.toBuffer(),
-        transaction.toBuffer(),
+      const assetLockProof = await dpp.identity.createInstantAssetLockProof(
+        invalidInstantLock,
+        transaction,
         outputIndex,
       );
 
       const {
         identityCreateTransition: invalidIdentityCreateTransition,
-      } = await client.platform.identities
-        .utils.createIdentityCreateTransition(assetLockProof, privateKey);
+      } = await client.platform.identities.utils.createIdentityCreateTransition(
+        assetLockProof, privateKey,
+      );
 
       let broadcastError;
 
@@ -103,44 +90,48 @@ describe('Platform', () => {
       }
 
       expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
-      expect(broadcastError.getCause().getCode()).to.equal(10513);
       expect(broadcastError.getCause()).to.be.an.instanceOf(
         InvalidInstantAssetLockProofSignatureError,
       );
     });
 
     it('should fail to create an identity with already used asset lock output', async () => {
-      // Create new identity
-      const sourceIdentity = await client.platform.identities.register(400000);
-
       const {
         transaction,
         privateKey,
         outputIndex,
-      } = await client.platform.identities.utils.createAssetLockTransaction(228000);
+      } = await client.platform.identities.utils.createAssetLockTransaction(7000);
 
       const account = await client.getWalletAccount();
 
-      // Do not `await` for this call, it does not propagate instant locks
-      // and createAsstLockProof falls back to chain lock instead which is not what we want
-      account.broadcastTransaction(transaction);
+      await account.broadcastTransaction(transaction);
 
       // Creating normal transition
       const assetLockProof = await client.platform.identities.utils
         .createAssetLockProof(transaction, outputIndex);
 
-      // Top up identity
-      const identityTopUpTransition = await client.platform.identities.utils
-        .createIdentityTopUpTransition(assetLockProof, privateKey, sourceIdentity.getId());
+      const {
+        identity: identityOne,
+        identityCreateTransition: identityCreateTransitionOne,
+        identityIndex: identityOneIndex,
+      } = await client.platform.identities.utils
+        .createIdentityCreateTransition(assetLockProof, privateKey);
 
       await client.platform.broadcastStateTransition(
-        identityTopUpTransition,
+        identityCreateTransitionOne,
       );
 
       // Additional wait time to mitigate testnet latency
       await waitForSTPropagated();
 
-      // Try to create transition that tries to spend the same transaction
+      walletAccount.storage
+        .getWalletStore(walletAccount.walletId)
+        .insertIdentityIdAtIndex(
+          identityOne.getId().toString(),
+          identityOneIndex,
+        );
+
+      // Creating transition that tries to spend the same transaction
       const {
         identityCreateTransition: identityCreateDoubleSpendTransition,
       } = await client.platform.identities.utils
@@ -157,7 +148,6 @@ describe('Platform', () => {
       }
 
       expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
-      expect(broadcastError.getCause().getCode()).to.equal(10504);
       expect(broadcastError.getCause()).to.be.an.instanceOf(
         IdentityAssetLockTransactionOutPointAlreadyExistsError,
       );
@@ -168,13 +158,11 @@ describe('Platform', () => {
         transaction,
         privateKey,
         outputIndex,
-      } = await client.platform.identities.utils.createAssetLockTransaction(238000);
+      } = await client.platform.identities.utils.createAssetLockTransaction(15);
 
       const account = await client.getWalletAccount();
 
-      // Do not `await` for this call, it does not propagate instant locks
-      // and createAsstLockProof falls back to chain lock instead which is not what we want
-      account.broadcastTransaction(transaction);
+      await account.broadcastTransaction(transaction);
 
       // Creating normal transition
       const assetLockProof = await client.platform.identities.utils.createAssetLockProof(
@@ -184,15 +172,14 @@ describe('Platform', () => {
 
       const {
         identityCreateTransition,
-      } = await client.platform.identities
-        .utils.createIdentityCreateTransition(assetLockProof, privateKey);
+      } = await client.platform.identities.utils.createIdentityCreateTransition(
+        assetLockProof, privateKey,
+      );
 
       // Remove signature
 
-      const keys = identityCreateTransition.getPublicKeys();
-      const [masterKey] = keys;
+      const [masterKey] = identityCreateTransition.getPublicKeys();
       masterKey.setSignature(Buffer.alloc(65));
-      identityCreateTransition.setPublicKeys(keys);
 
       // Broadcast
 
@@ -208,9 +195,8 @@ describe('Platform', () => {
       }
 
       expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
-      expect(broadcastError.getCause().getCode()).to.equal(20009);
       expect(broadcastError.getCause()).to.be.an.instanceOf(
-        BasicECDSAError,
+        InvalidIdentityKeySignatureError,
       );
     });
 
@@ -229,23 +215,18 @@ describe('Platform', () => {
 
       expect(fetchedIdentityWithoutBalance).to.deep.equal(localIdentityWithoutBalance);
 
-      expect(fetchedIdentity.getBalance() > 0).to.be.true();
+      expect(fetchedIdentity.getBalance()).to.be.greaterThan(0);
     });
 
     it('should be able to get newly created identity by it\'s public key', async () => {
-      const response = await client.getDAPIClient().platform.getIdentityByPublicKeyHash(
-        identity.getPublicKeyById(0).hash(),
+      const response = await client.getDAPIClient().platform.getIdentitiesByPublicKeyHashes(
+        [identity.getPublicKeyById(0).hash()],
       );
 
-      const fetchedIdentity = response.getIdentity();
+      const [fetchedIdentity] = response.getIdentities();
 
-      expect(fetchedIdentity.length).to.be.greaterThan(0);
-
-      // TODO(rs-drive-abci): fix. rs-drive-abci now only returning identity bytes without the
-      //   asset lock proof. We would also want to do the same in rs-dpp and wasm-dpp, but
-      //   we can't right now because of the backward compatibility.
-      const bytesToCheck = fetchedIdentity.slice(0, fetchedIdentity.length - 3);
-      expect(identity.toBuffer().includes(bytesToCheck)).to.be.true();
+      expect(fetchedIdentity).to.be.not.null();
+      expect(fetchedIdentity).to.deep.equal(identity.toBuffer());
     });
 
     describe('chainLock', function describe() {
@@ -254,14 +235,12 @@ describe('Platform', () => {
       this.timeout(850000);
 
       it('should create identity using chainLock', async () => {
-        await client.platform.initialize();
-
         // Broadcast Asset Lock transaction
         const {
           transaction,
           privateKey,
           outputIndex,
-        } = await client.platform.identities.utils.createAssetLockTransaction(228000);
+        } = await client.platform.identities.utils.createAssetLockTransaction(7000);
 
         const account = await client.getWalletAccount();
 
@@ -272,9 +251,10 @@ describe('Platform', () => {
 
         const { height: transactionHeight } = await metadataPromise;
 
-        const assetLockProof = await client.platform.dpp.identity.createChainAssetLockProof(
+        const outPoint = transaction.getOutPointBuffer(outputIndex);
+        const assetLockProof = await dpp.identity.createChainAssetLockProof(
           transactionHeight,
-          transaction.getOutPointBuffer(outputIndex),
+          outPoint,
         );
 
         // Wait for platform chain to sync core height up to transaction height
@@ -317,17 +297,16 @@ describe('Platform', () => {
 
         expect(fetchedIdentityWithoutBalance).to.deep.equal(localIdentityWithoutBalance);
 
-        expect(fetchedIdentity.getBalance() > 0).to.be.true();
+        expect(fetchedIdentity.getBalance()).to.be.greaterThan(0);
       });
     });
 
-    describe('Credits', () => {
+    // TODO: enable once fee calculation is done
+    describe.skip('Credits', () => {
       let dataContractFixture;
 
       before(async () => {
-        const nextNonce = await client.platform.nonceManager
-          .bumpIdentityNonce(identity.getId());
-        dataContractFixture = await getDataContractFixture(nextNonce, identity.getId());
+        dataContractFixture = getDataContractFixture(identity.getId());
 
         await client.platform.contracts.publish(dataContractFixture, identity);
 
@@ -341,10 +320,7 @@ describe('Platform', () => {
       });
 
       it('should fail to create more documents if there are no more credits', async () => {
-        const lowBalanceIdentity = await client.platform.identities.register(228000);
-
-        // Additional wait time to mitigate testnet latency
-        await waitForSTPropagated();
+        const lowBalanceIdentity = await client.platform.identities.register(7000);
 
         const document = await client.platform.documents.create(
           'customContracts.niceDocument',
@@ -364,35 +340,30 @@ describe('Platform', () => {
           broadcastError = e;
         }
 
-        expect(broadcastError).to.exist();
         expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
         expect(broadcastError.getCause()).to.be.an.instanceOf(
-          IdentityInsufficientBalanceError,
+          BalanceIsNotEnoughError,
         );
       });
 
-      it('should fail top-up if instant lock is not valid', async () => {
+      it.skip('should fail top-up if instant lock is not valid', async () => {
         const {
           transaction,
           privateKey,
           outputIndex,
-        } = await client.platform.identities.utils.createAssetLockTransaction(228000);
+        } = await client.platform.identity.utils.createAssetLockTransaction(15);
 
         const instantLock = createFakeInstantLock(transaction.hash);
-        const assetLockProof = await client.platform.dpp.identity
-          .createInstantAssetLockProof(
-            instantLock.toBuffer(),
-            transaction.toBuffer(),
-            outputIndex,
-          );
+        const assetLockProof = await dpp.identity.createInstantAssetLockProof(instantLock);
 
-        const identityTopUpTransition = client.platform.dpp.identity
-          .createIdentityTopUpTransition(
-            identity.getId(),
-            assetLockProof,
-          );
+        const identityTopUpTransition = dpp.identity.createIdentityTopUpTransition(
+          identity.getId(),
+          transaction,
+          outputIndex,
+          assetLockProof,
+        );
         await identityTopUpTransition.signByPrivateKey(
-          privateKey.toBuffer(),
+          privateKey,
           IdentityPublicKey.TYPES.ECDSA_SECP256K1,
         );
 
@@ -407,10 +378,10 @@ describe('Platform', () => {
         }
 
         expect(broadcastError).to.exist();
-        expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
-        expect(broadcastError.getCause()).to.be.an.instanceOf(
-          InvalidInstantAssetLockProofSignatureError,
-        );
+        expect(broadcastError.message).to.be.equal('State Transition is invalid: InvalidIdentityAssetLockProofSignatureError: Invalid Asset lock proof signature');
+        expect(broadcastError.code).to.be.equal(3);
+        const [error] = broadcastError.data.errors;
+        expect(error.name).to.equal('IdentityAssetLockTransactionNotFoundError');
       });
 
       it('should be able to top-up credit balance', async () => {
@@ -418,8 +389,8 @@ describe('Platform', () => {
           identity.getId(),
         );
         const balanceBeforeTopUp = identityBeforeTopUp.getBalance();
-        const topUpAmount = 1000000;
-        const topUpCredits = BigInt(topUpAmount) * BigInt(1000);
+        const topUpAmount = 20000;
+        const topUpCredits = topUpAmount * 1000;
 
         await client.platform.identities.topUp(identity.getId(), topUpAmount);
 
@@ -430,9 +401,10 @@ describe('Platform', () => {
           identity.getId(),
         );
 
-        expect(identityAfterTopUp.getBalance() > balanceBeforeTopUp).to.be.true();
+        expect(identityAfterTopUp.getBalance()).to.be.greaterThan(balanceBeforeTopUp);
 
-        expect(identityAfterTopUp.getBalance() < balanceBeforeTopUp + topUpCredits).to.be.true();
+        expect(identityAfterTopUp.getBalance()).to.be
+          .lessThan(balanceBeforeTopUp + topUpCredits);
       });
 
       it('should be able to create more documents after the top-up', async () => {
@@ -457,7 +429,7 @@ describe('Platform', () => {
           transaction,
           privateKey,
           outputIndex,
-        } = await client.platform.identities.utils.createAssetLockTransaction(228000);
+        } = await client.platform.identities.utils.createAssetLockTransaction(1);
 
         const account = await client.getWalletAccount();
 
@@ -471,16 +443,9 @@ describe('Platform', () => {
 
         const identityTopUpTransitionOne = await client.platform.identities.utils
           .createIdentityTopUpTransition(assetLockProof, privateKey, identity.getId());
-
         // Creating ST that tries to spend the same output
-
-        const anotherIdentity = await client.platform.identities.register(228000);
-
-        // Additional wait time to mitigate testnet latency
-        await waitForSTPropagated();
-
         const conflictingTopUpStateTransition = await client.platform.identities.utils
-          .createIdentityTopUpTransition(assetLockProof, privateKey, anotherIdentity.getId());
+          .createIdentityTopUpTransition(assetLockProof, privateKey, identity.getId());
 
         await client.platform.broadcastStateTransition(
           identityTopUpTransitionOne,
@@ -504,88 +469,13 @@ describe('Platform', () => {
           IdentityAssetLockTransactionOutPointAlreadyExistsError,
         );
       });
-
-      describe('Credit transfer', () => {
-        let recipient;
-        before(async () => {
-          recipient = await client.platform.identities.register(400000);
-
-          // Additional wait time to mitigate testnet latency
-          await waitForSTPropagated();
-        });
-
-        it('should be able to transfer credits from one identity to another', async () => {
-          const identityBeforeTransfer = await client.platform.identities.get(
-            identity.getId(),
-          );
-
-          const recipientBeforeTransfer = await client.platform.identities.get(
-            recipient.getId(),
-          );
-
-          const transferAmount = 300000;
-
-          await client.platform.identities.creditTransfer(
-            identityBeforeTransfer,
-            recipient.getId(),
-            transferAmount,
-          );
-
-          // Additional wait time to mitigate testnet latency
-          await waitForSTPropagated();
-
-          const identityAfterTransfer = await client.platform.identities.get(
-            identity.getId(),
-          );
-
-          const recipientAfterTransfer = await client.platform.identities.get(
-            recipient.getId(),
-          );
-
-          const identityBalanceBefore = identityBeforeTransfer.getBalance();
-          const identityBalanceAfter = identityAfterTransfer.getBalance();
-
-          const recipientBalanceBefore = recipientBeforeTransfer.getBalance();
-          const recipientBalanceAfter = recipientAfterTransfer.getBalance();
-
-          expect(recipientBalanceAfter).to.be
-            .equal(recipientBalanceBefore + BigInt(transferAmount));
-
-          // TODO: implement the way to get the fee
-          expect(identityBalanceAfter < identityBalanceBefore + BigInt(transferAmount))
-            .to.be.true();
-        });
-
-        it('should not be able to transfer more credits then have', async () => {
-          identity = await client.platform.identities.get(
-            identity.getId(),
-          );
-
-          let transferError;
-
-          try {
-            await client.platform.identities.creditTransfer(
-              identity,
-              recipient.getId(),
-              identity.getBalance() + BigInt(1),
-            );
-          } catch (e) {
-            transferError = e;
-          }
-
-          expect(transferError).to.exist();
-          expect(transferError).to.be.an.instanceOf(StateTransitionBroadcastError);
-          expect(transferError.getCause()).to.be.an.instanceOf(IdentityInsufficientBalanceError);
-          expect(transferError.getCause().getIdentityId()).to.deep.equal(identity.getId());
-        });
-      });
     });
 
     describe('Update', () => {
       it('should be able to add public key to the identity', async () => {
-        const identityBeforeUpdate = identity.toObject();
+        const identityBeforeUpdate = new Identity(identity.toObject());
 
-        const nextKeyId = identityBeforeUpdate.publicKeys.length;
+        expect(identityBeforeUpdate.getPublicKeyById(2)).to.not.exist();
 
         const account = await client.platform.client.getWalletAccount();
         const identityIndex = await account.getUnusedIdentityIndex();
@@ -596,10 +486,16 @@ describe('Platform', () => {
 
         const identityPublicKey = identityPrivateKey.toPublicKey().toBuffer();
 
-        const newPublicKey = new IdentityPublicKeyWithWitness(1);
-        newPublicKey.setId(nextKeyId);
-        newPublicKey.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.MEDIUM);
-        newPublicKey.setData(identityPublicKey);
+        const newPublicKey = new IdentityPublicKey(
+          {
+            id: 2,
+            type: IdentityPublicKey.TYPES.ECDSA_SECP256K1,
+            purpose: IdentityPublicKey.PURPOSES.AUTHENTICATION,
+            securityLevel: IdentityPublicKey.SECURITY_LEVELS.HIGH,
+            data: identityPublicKey,
+            readOnly: false,
+          },
+        );
 
         const update = {
           add: [newPublicKey],
@@ -619,23 +515,20 @@ describe('Platform', () => {
           identity.getId(),
         );
 
-        expect(identity.getRevision()).to.equal(BigInt(identityBeforeUpdate.revision) + BigInt(1));
+        expect(identity.getRevision()).to.equal(identityBeforeUpdate.getRevision() + 1);
         expect(identity.getPublicKeyById(2)).to.exist();
 
-        const newPublicKeyObject = newPublicKey.toObject(true);
-        const expectedPublicKey = identity.getPublicKeyById(4).toObject(true);
-        delete expectedPublicKey.disabledAt;
-        expect(expectedPublicKey).to.deep.equal(
-          newPublicKeyObject,
+        expect(identity.getPublicKeyById(2).toObject()).to.deep.equal(
+          newPublicKey.toObject(),
         );
       });
 
       it('should be able to disable public key of the identity', async () => {
-        const now = new Date();
+        const now = new Date().getTime();
 
-        const identityBeforeUpdate = identity.toObject();
+        const identityBeforeUpdate = new Identity(identity.toObject());
 
-        const publicKeyToDisable = identity.getPublicKeyById(2);
+        const publicKeyToDisable = identityBeforeUpdate.getPublicKeyById(2);
         const update = {
           disable: [publicKeyToDisable],
         };
@@ -651,7 +544,7 @@ describe('Platform', () => {
           identity.getId(),
         );
 
-        expect(identity.getRevision()).to.equal(BigInt(identityBeforeUpdate.revision) + BigInt(1));
+        expect(identity.getRevision()).to.equal(identityBeforeUpdate.getRevision() + 1);
         expect(identity.getPublicKeyById(2)).to.exist();
         expect(identity.getPublicKeyById(2).getDisabledAt()).to.be.at.least(now);
 
@@ -661,18 +554,26 @@ describe('Platform', () => {
     });
 
     describe('Masternodes', () => {
-      it('should receive masternode identities', async () => {
-        await client.platform.initialize();
+      let dapiClient;
+      const network = process.env.NETWORK;
 
-        const { mnList } = await client.getDAPIClient().dapiAddressProvider
-          .smlProvider.getSimplifiedMNList();
+      beforeEach(() => {
+        dapiClient = new GoByte.DAPIClient({
+          network,
+          seeds: getDAPISeeds(),
+        });
+      });
+
+      it('should receive masternode identities', async () => {
+        const bestBlockHash = await dapiClient.core.getBestBlockHash();
+        const baseBlockHash = await dapiClient.core.getBlockHash(1);
+
+        const { mnList } = await dapiClient.core.getMnListDiff(
+          baseBlockHash,
+          bestBlockHash,
+        );
 
         for (const masternodeEntry of mnList) {
-          if (!masternodeEntry.isValid) {
-            // eslint-disable-next-line no-continue
-            continue;
-          }
-
           const masternodeIdentityId = Identifier.from(
             Buffer.from(masternodeEntry.proRegTxHash, 'hex'),
           );
@@ -692,7 +593,7 @@ describe('Platform', () => {
           if (transaction.extraPayload.operatorReward > 0) {
             const operatorPubKey = Buffer.from(masternodeEntry.pubKeyOperator, 'hex');
 
-            const operatorIdentityHash = sha256(
+            const operatorIdentityHash = hash(
               Buffer.concat([
                 Buffer.from(masternodeEntry.proRegTxHash, 'hex'),
                 operatorPubKey,
@@ -703,26 +604,6 @@ describe('Platform', () => {
 
             fetchedIdentity = await client.platform.identities.get(
               operatorIdentityId,
-            );
-
-            expect(fetchedIdentity).to.be.not.null();
-          }
-
-          const publicKeyOwner = Buffer.from(transaction.extraPayload.keyIDOwner, 'hex').reverse();
-          const votingPubKeyHash = Buffer.from(transaction.extraPayload.keyIDVoting, 'hex').reverse();
-
-          if (!votingPubKeyHash.equals(publicKeyOwner)) {
-            const votingIdentityId = Identifier.from(
-              hash(
-                Buffer.concat([
-                  Buffer.from(masternodeEntry.proRegTxHash, 'hex'),
-                  votingPubKeyHash,
-                ]),
-              ),
-            );
-
-            fetchedIdentity = await client.platform.identities.get(
-              votingIdentityId,
             );
 
             expect(fetchedIdentity).to.be.not.null();

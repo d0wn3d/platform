@@ -1,16 +1,11 @@
 # Wallet Library
 
-[![NPM Version](https://img.shields.io/npm/v/@dashevo/wallet-lib)](https://www.npmjs.com/package/@dashevo/wallet-lib)
-[![Build Status](https://github.com/dashpay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/dashpay/platform/actions/workflows/release.yml)
-[![Release Date](https://img.shields.io/github/release-date/dashpay/platform)](https://github.com/dashpay/platform/releases/latest)
+[![NPM Version](https://img.shields.io/npm/v/@gobyteevo/wallet-lib)](https://www.npmjs.com/package/@gobyteevo/wallet-lib)
+[![Build Status](https://github.com/gobytepay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/gobytepay/platform/actions/workflows/release.yml)
+[![Release Date](https://img.shields.io/github/release-date/gobytepay/platform)](https://github.com/gobytepay/platform/releases/latest)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen)](https://github.com/RichardLitt/standard-readme)
 
-A pure and extensible JavaScript Wallet Library for Dash
-
-**Warning: This library should only be used in production when connected to trusted nodes. Although
-it provides easy access to wallet functionality without requiring a full node, it does not verify
-synchronized blockchain data (e.g., the masternode list, InstantSend transactions, ChainLocks) or
-check transactions against block headers.**
+A pure and extensible JavaScript Wallet Library for GoByte
 
 ## Table of Contents
 - [Install](#install)
@@ -23,7 +18,7 @@ check transactions against block headers.**
 
 ## Background
 
-[Dash](https://www.dash.org) is a powerful new peer-to-peer platform for the next generation of financial technology. The decentralized nature of the Dash network allows for highly resilient Dash infrastructure, and the developer community needs reliable, open-source tools to implement Dash apps and services.
+[GoByte](https://www.gobyte.org) is a powerful new peer-to-peer platform for the next generation of financial technology. The decentralized nature of the GoByte network allows for highly resilient GoByte infrastructure, and the developer community needs reliable, open-source tools to implement GoByte apps and services.
 
 ## Install
 
@@ -34,7 +29,7 @@ In order to use this library, you will need to add it to your project as a depen
 Having [NodeJS](https://nodejs.org/) installed, just type in your terminal :
 
 ```sh
-npm install @dashevo/wallet-lib
+npm install @gobyteevo/wallet-lib
 ```
 
 ### CDN Standalone
@@ -42,7 +37,7 @@ npm install @dashevo/wallet-lib
 For browser usage, you can also directly rely on unpkg. Below, we also assume you use [localForage](https://github.com/localForage/localForage) as your persistence adapter.
 
 ```
-<script src="https://unpkg.com/@dashevo/wallet-lib"></script>
+<script src="https://unpkg.com/@gobyteevo/wallet-lib"></script>
 <script src="https://unpkg.com/localforage"></script>
 const wallet = new Wallet({adapter: localforage});
 ```
@@ -52,7 +47,7 @@ const wallet = new Wallet({adapter: localforage});
 In your file, where you want to execute it :
 
 ```js
-const { Wallet, EVENTS } = require('@dashevo/wallet-lib');
+const { Wallet, EVENTS } = require('@gobyteevo/wallet-lib');
 
 const wallet = new Wallet();
 
@@ -96,7 +91,7 @@ Account will by default be on expected BIP44 path (...0/0).
 
 Insight-Client has been removed from MVP and is not working since Wallet-lib v3.0.
 
-- [DAPI-Client](https://github.com/dashpay/platform/tree/master/packages/js-dapi-client)
+- [DAPI-Client](https://github.com/gobytepay/platform/tree/master/packages/js-dapi-client)
 
 ### Adapters :
 
@@ -107,17 +102,17 @@ Insight-Client has been removed from MVP and is not working since Wallet-lib v3.
 
 You can see some [examples here](docs/usage/examples.md).
 
-More extensive documentation is available at https://dashpay.github.io/platform/Wallet-library/ along with additional [examples & snippets](https://dashpay.github.io/platform/Wallet-library/usage/examples/).
+More extensive documentation is available at https://gobytepay.github.io/platform/Wallet-library/ along with additional [examples & snippets](https://gobytepay.github.io/platform/Wallet-library/usage/examples/).
 
 ## Maintainers
 
-Wallet-Lib is maintained by the [Dash Core Developers](https://www.github.com/dashpay).
+Wallet-Lib is maintained by the [GoByte Core Developers](https://www.github.com/gobytepay).
 We want to thank all members of the community that have submitted suggestions, issues and pull requests.
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/dashpay/platform/issues/new/choose) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/gobytepay/platform/issues/new/choose) or submit PRs.
 
 ## License
 
-[MIT](LICENSE) &copy; Dash Core Group, Inc.
+[MIT](LICENSE) &copy; GoByte Core Group, Inc.

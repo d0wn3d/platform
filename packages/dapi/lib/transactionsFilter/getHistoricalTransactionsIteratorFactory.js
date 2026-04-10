@@ -1,11 +1,22 @@
 const {
   MerkleBlock,
+  Transaction,
   util: { buffer: BufferUtils },
-} = require('@dashevo/dashcore-lib');
-
-const getTransactions = require('./getTransactions');
+} = require('@gobyteevo/gobytecore-lib');
 
 const MAX_HEADERS_PER_REQUEST = 2000;
+
+/**
+ * @param {CoreRpcClient} coreRpcApi
+ * @param {string[]} transactionHashes
+ * @return {Promise<Transaction[]>}
+ */
+async function getTransactions(coreRpcApi, transactionHashes) {
+  const rawTransactions = await Promise.all(transactionHashes.map(
+    (transactionHash) => coreRpcApi.getRawTransaction(transactionHash),
+  ));
+  return rawTransactions.map((tx) => new Transaction(tx));
+}
 
 /**
  * @param {number} batchIndex

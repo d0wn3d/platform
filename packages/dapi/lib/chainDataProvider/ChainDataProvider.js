@@ -1,7 +1,7 @@
-const ChainLockSigMessage = require('@dashevo/dashcore-lib/lib/zmqMessages/ChainLockSigMessage');
+const ChainLockSigMessage = require('@gobyteevo/gobytecore-lib/lib/zmqMessages/ChainLockSigMessage');
 const { EventEmitter } = require('events');
-const { BlockHeader, ChainLock } = require('@dashevo/dashcore-lib');
-const logger = require('../logger');
+const { BlockHeader, ChainLock } = require('@gobyteevo/gobytecore-lib');
+const log = require('../log');
 
 const REORG_SAFE_DEPTH = 6;
 
@@ -11,9 +11,9 @@ const REORG_SAFE_DEPTH = 6;
 class ChainDataProvider extends EventEmitter {
   /**
    *
-   * @param {CoreRpcClient} coreRpcClient
-   * @param {ZmqClient} zmqClient
-   * @param {BlockHeadersCache} blockHeadersCache
+   * @param coreRpcClient {CoreRpcClient}
+   * @param zmqClient {ZmqClient}
+   * @param blockHeadersCache {BlockHeadersCache}
    */
   constructor(coreRpcClient, zmqClient, blockHeadersCache) {
     super();
@@ -23,7 +23,7 @@ class ChainDataProvider extends EventEmitter {
     this.blockHeadersCache = blockHeadersCache;
 
     this.chainLock = null;
-    this.chainHeight = 0;
+    this.chainHeight = -1;
   }
 
   /**
@@ -52,7 +52,7 @@ class ChainDataProvider extends EventEmitter {
   }
 
   /**
-   * @private
+   *
    * @param {Buffer} rawChainLockSigBuffer
    */
   rawChainLockSigHandler(rawChainLockSigBuffer) {
@@ -78,20 +78,16 @@ class ChainDataProvider extends EventEmitter {
       this.chainLockHandler(chainLock);
     } catch (e) {
       if (e.code === -32603) {
-        logger.info('No chain lock available in dashcore node');
+        log.info('No chain lock available in gobytecore node');
       } else {
         throw e;
       }
     }
 
-    this.zmqClient.on(
-      this.zmqClient.topics.rawchainlocksig,
-      (buffer) => this.rawChainLockSigHandler(buffer),
-    );
-    this.zmqClient.on(
-      this.zmqClient.topics.hashblock,
-      (buffer) => this.blockHashHandler(buffer),
-    );
+    this.zmqClient.on(this.zmqClient.topics.rawchainlocksig,
+      (buffer) => this.rawChainLockSigHandler(buffer));
+    this.zmqClient.on(this.zmqClient.topics.hashblock,
+      (buffer) => this.blockHashHandler(buffer));
   }
 
   /**
@@ -155,7 +151,7 @@ class ChainDataProvider extends EventEmitter {
     let lastCachedIndex = -1;
 
     // If we have first item in cache, then proceed finding the rest ones
-    // otherwise, re-fetch all headers from dashcore
+    // otherwise, re-fetch all headers from gobytecore
     if (firstCachedItem) {
       // Find index of the item that follows last cached item
       const firstMissingIndex = cachedBlockHeaders.indexOf(undefined);
@@ -168,7 +164,7 @@ class ChainDataProvider extends EventEmitter {
         const blockHeader = cachedBlockHeaders[lastCachedIndex];
 
         // Update startHash, startHeight and fetchCount in order
-        // to fetch from dashcore only missing items
+        // to fetch from gobytecore only missing items
         startHash = blockHeader.hash;
         startHeight += lastCachedIndex;
         fetchCount -= lastCachedIndex;
@@ -181,10 +177,8 @@ class ChainDataProvider extends EventEmitter {
     // Fetch missing items
     const missingBlockHeaders = await this.coreRpcAPI.getBlockHeaders(startHash, fetchCount);
     // Concatenate all items together
-    const rawBlockHeaders = [...((cachedBlockHeaders.slice(
-      0,
-      lastCachedIndex !== -1 ? lastCachedIndex : 0,
-    )).map((e) => e.toString('hex'))), ...missingBlockHeaders];
+    const rawBlockHeaders = [...((cachedBlockHeaders.slice(0,
+      lastCachedIndex !== -1 ? lastCachedIndex : 0)).map((e) => e.toString('hex'))), ...missingBlockHeaders];
 
     // Calculate safe height in order to cache headers that are
     // not subjected to reorgs
@@ -215,15 +209,6 @@ class ChainDataProvider extends EventEmitter {
    */
   getBestChainLock() {
     return this.chainLock;
-  }
-
-  /**
-   * Return chain height
-   *
-   * @return {number}
-   */
-  getChainHeight() {
-    return this.chainHeight;
   }
 }
 

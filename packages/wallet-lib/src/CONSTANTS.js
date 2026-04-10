@@ -1,22 +1,22 @@
 const CONSTANTS = {
   BIP45: 'BIP45',
   BIP44: 'BIP44',
-  DUFFS_PER_DASH: 100000000,
+  GOBITS_PER_GOBYTE: 100000000,
   BIP44_ADDRESS_GAP: 20,
   // TODO : When chainlock is launched in mainnet, reduce this to 1 \0/
   SECURE_TRANSACTION_CONFIRMATIONS_NB: 6,
   BIP32__ROOT_PATH: 'm',
-  // Livenet is 5 for Dash.
+  // Livenet is 5 for GoByte.
   BIP44_LIVENET_ROOT_PATH: "m/44'/5'",
   // All testnet coins are 1's
   BIP44_TESTNET_ROOT_PATH: "m/44'/1'",
 
-  // Livenet is 5 for Dash.
+  // Livenet is 5 for GoByte.
   DIP9_LIVENET_ROOT_PATH: "m/9'/5'",
   // All testnet coins are 1's
   DIP9_TESTNET_ROOT_PATH: "m/9'/1'",
   // The max amount of an UTXO to be considered too big to be used in the tx before exploring
-  // smaller alternatives (proportional to tx amount).
+  // smaller alternatives (proportinal to tx amount).
   UTXO_SELECTION_MAX_SINGLE_UTXO_FACTOR: 2,
   // The minimum amount an UTXO need to contribute proportional to tx amount.
   UTXO_SELECTION_MIN_TX_AMOUNT_VS_UTXO_FACTOR: 0.1,
@@ -108,7 +108,7 @@ const CONSTANTS = {
   TXIN_OUTPOINT_TXID_BYTES: 36,
   TXIN_OUTPOINT_INDEX_BYTES: 4,
   TXIN_SEQUENCE_BYTES: 4,
-  TXOUT_DUFFS_VALUE_BYTES: 8,
+  TXOUT_GOBITS_VALUE_BYTES: 8,
   VERSION_BYTES: 4,
   N_LOCKTIME_BYTES: 4,
 

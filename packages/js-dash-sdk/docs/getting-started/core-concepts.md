@@ -1,14 +1,14 @@
 ## Core concepts
 
-The [Dash Core Developer Guide](https://dashcore.readme.io/docs/core-guide-introduction) will answer most of questions about the fundamentals of Dash. However, some elements provided by the SDK need to be grasped, so we will quickly cover some of those.
+The [GoByte Core Developer Guide](https://gobytecore.readme.io/docs/core-guide-introduction) will answer most of questions about the fundamentals of GoByte. However, some elements provided by the SDK need to be grasped, so we will quickly cover some of those.
 
 ## Wallet
 
-At the core of Dash is the Payment Chain. In order to be able to transact on it, one needs to have a set of [UTXOs](https://dashcore.readme.io/docs/core-guide-block-chain-transaction-data) that are controlled by a Wallet instance.
+At the core of GoByte is the Payment Chain. In order to be able to transact on it, one needs to have a set of [UTXOs](https://gobytecore.readme.io/docs/core-guide-block-chain-transaction-data) that are controlled by a Wallet instance.
 
 In order to access your UTXO, you will have to provide a valid mnemonic that will unlock the Wallet and automatically fetch the associated UTXOs.
 
-When an SDK instance is created, you can access your wallet via the `client.wallet` variable. (Check [wallet-lib documentation](https://dashpay.github.io/platform/Wallet-library/) for more details)
+When an SDK instance is created, you can access your wallet via the `client.wallet` variable. (Check [wallet-lib documentation](https://gobytepay.github.io/platform/Wallet-library/) for more details)
 
 ## Account
 
@@ -20,10 +20,10 @@ You can access your account with `client.getWalletAccount()`. See [how to use a 
 
 ## App Schema and Contracts
 
-The Dash Platform Chain provides developers with the ability to create applications. 
+The GoByte Platform Chain provides developers with the ability to create applications.
 Each application requires a set of rules and conditions described as a portable document in the form of a JSON Schema.
 
-When registered, those applications schemas are called contracts and contains a contractId (namespace : `client.platform.contracts`).  
-By default, this library supports Dash Platform Name Service (DPNS) (to attach a name to an identity), under the namespace `client.platform.names` for testnet.  
+When registered, those applications schemas are called contracts and contains a contractId (namespace : `client.platform.contracts`).
+By default, this library supports GoByte Platform Name Service (DPNS) (to attach a name to an identity), under the namespace `client.platform.names` for testnet.
 
 See: [how to use multiple apps](../getting-started/multiple-apps.md)

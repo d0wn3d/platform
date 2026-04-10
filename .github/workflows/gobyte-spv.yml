@@ -1,0 +1,20 @@
+name: GoByte SPV
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - master
+      - v[0-9]+\.[0-9]+-dev
+    paths:
+      - .github/workflows/gobyte-spv.yml
+      - .github/workflows/test.yml
+      - packages/gobyte-spv/**
+
+jobs:
+  gobyte-spv-tests:
+    name: Run GoByte SPV tests
+    uses: ./.github/workflows/test.yml
+    with:
+      package: '@gobyteevo/gobyte-spv'
+      start-local-network: false

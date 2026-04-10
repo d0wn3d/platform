@@ -5,15 +5,15 @@ const {
       NotFoundGrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
     GetTransactionResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 const getTransactionHandlerFactory = require('../../../../../lib/grpcServer/handlers/core/getTransactionHandlerFactory');
 

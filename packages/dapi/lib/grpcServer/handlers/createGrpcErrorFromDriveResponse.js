@@ -13,13 +13,10 @@ const {
       GrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
-
-const { default: loadWasmDpp, deserializeConsensusError } = require('@dashevo/wasm-dpp');
-
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
-const AlreadyExistsGrpcError = require('@dashevo/grpc-common/lib/server/error/AlreadyExistsGrpcError');
-const logger = require('../../logger');
+} = require('@gobyteevo/grpc-common');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const AlreadyExistsGrpcError = require('@gobyteevo/grpc-common/lib/server/error/AlreadyExistsGrpcError');
+const createConsensusError = require('@gobyteevo/dpp/lib/errors/consensus/createConsensusError');
 
 /**
  * @param {Object} data
@@ -51,9 +48,7 @@ const COMMON_ERROR_CLASSES = {
  * @param {string} info
  * @return {GrpcError}
  */
-async function createGrpcErrorFromDriveResponse(code, info) {
-  await loadWasmDpp();
-
+function createGrpcErrorFromDriveResponse(code, info) {
   if (code === undefined) {
     return new InternalGrpcError(new Error('Drive’s error code is empty'));
   }
@@ -63,9 +58,6 @@ async function createGrpcErrorFromDriveResponse(code, info) {
   // eslint-disable-next-line prefer-destructuring
   const message = decodedInfo.message;
   const data = decodedInfo.data || {};
-
-  const serializedConsensusError = data.serializedError;
-  delete data.serializedError;
 
   // gRPC error codes
   if (code <= 16) {
@@ -77,11 +69,6 @@ async function createGrpcErrorFromDriveResponse(code, info) {
       );
     }
 
-    // TODO(rs-drive-abci): revisit.
-    //   Rust does not provide stack trace in case of an error.
-    //   It is possible however to use Backtrace crate to report stack.
-    //   Decide whether it worth using Backtrace in rs-drive-abci queries
-    //   and remove if not needed
     // Restore stack for internal error
     if (code === GrpcErrorCodes.INTERNAL) {
       const error = new Error(message);
@@ -104,7 +91,7 @@ async function createGrpcErrorFromDriveResponse(code, info) {
   }
 
   // Undefined Drive and DAPI errors
-  if (code >= 17 && code < 10000) {
+  if (code >= 17 && code < 1000) {
     return new GrpcError(
       GrpcErrorCodes.UNKNOWN,
       message,
@@ -113,56 +100,39 @@ async function createGrpcErrorFromDriveResponse(code, info) {
   }
 
   // DPP errors
-  if (code >= 10000 && code < 50000) {
-    const consensusMetadata = {
-      ...createRawMetadata(data),
-      code,
-      'dash-serialized-consensus-error-bin': Buffer.from(serializedConsensusError),
-    };
-
-    let consensusError;
-    try {
-      consensusError = deserializeConsensusError(serializedConsensusError);
-    } catch (e) {
-      logger.error({
-        err: e,
-        data: data.serializedError,
-        code,
-      }, `Failed to deserialize consensus error with code ${code}: ${e.message}`);
-
-      throw e;
-    }
+  if (code >= 1000 && code < 5000) {
+    const consensusError = createConsensusError(code, data.arguments || []);
 
     // Basic
-    if (code >= 10000 && code < 20000) {
+    if (code >= 1000 && code < 2000) {
       return new InvalidArgumentGrpcError(
         consensusError.message,
-        consensusMetadata,
+        { code, ...createRawMetadata(data) },
       );
     }
 
     // Signature
-    if (code >= 20000 && code < 30000) {
+    if (code >= 2000 && code < 3000) {
       return new GrpcError(
         GrpcErrorCodes.UNAUTHENTICATED,
         consensusError.message,
-        consensusMetadata,
+        { code, ...createRawMetadata(data) },
       );
     }
 
     // Fee
-    if (code >= 30000 && code < 40000) {
+    if (code >= 3000 && code < 4000) {
       return new FailedPreconditionGrpcError(
         consensusError.message,
-        consensusMetadata,
+        { code, ...createRawMetadata(data) },
       );
     }
 
     // State
-    if (code >= 40000 && code < 50000) {
+    if (code >= 4000 && code < 5000) {
       return new InvalidArgumentGrpcError(
         consensusError.message,
-        consensusMetadata,
+        { code, ...createRawMetadata(data) },
       );
     }
   }

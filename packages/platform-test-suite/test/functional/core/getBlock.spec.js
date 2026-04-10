@@ -1,10 +1,10 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
 const createClientWithoutWallet = require('../../../lib/test/createClientWithoutWallet');
 
-const { Core: { Block }, Essentials: { Buffer } } = Dash;
+const { Core: { Block }, Essentials: { Buffer } } = GoByte;
 
-describe.skip('Core', () => {
+describe('Core', () => {
   describe('getBlock', () => {
     let client;
 
@@ -29,7 +29,8 @@ describe.skip('Core', () => {
     });
 
     it('should get block by height', async () => {
-      const bestBlockHeight = await client.getDAPIClient().core.getBestBlockHeight();
+      const { chain: { blocksCount: bestBlockHeight } } = await client
+        .getDAPIClient().core.getStatus();
 
       const blockBinary = await client.getDAPIClient().core.getBlockByHeight(bestBlockHeight);
 
@@ -52,9 +53,7 @@ describe.skip('Core', () => {
       }
     });
 
-    // TODO(core-20):
-    //  restore test. Apparently something changed in the Core RPC API
-    it.skip('should throw NotFound error when the block by hash was not found', async () => {
+    it('should throw NotFound error when the block by hash was not found', async () => {
       try {
         await client.getDAPIClient().core.getBlockByHash('hash');
 

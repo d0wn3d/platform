@@ -1,23 +1,6 @@
-import { Args } from '@oclif/core';
-import BaseCommand from '../../oclif/command/BaseCommand.js';
+const BaseCommand = require('../../oclif/command/BaseCommand');
 
-export default class ConfigCreateCommand extends BaseCommand {
-  static description = 'Create new config';
-
-  static args = {
-    config: Args.string({
-      name: 'config',
-      required: true,
-      description: 'config name',
-    }),
-    from: Args.string({
-      name: 'from',
-      required: false,
-      description: 'base new config on existing config',
-      default: 'base',
-    }),
-  };
-
+class ConfigCreateCommand extends BaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -38,3 +21,21 @@ export default class ConfigCreateCommand extends BaseCommand {
     console.log(`${configName} created`);
   }
 }
+
+ConfigCreateCommand.description = `Create config
+
+Creates a new configuration
+`;
+
+ConfigCreateCommand.args = [{
+  name: 'config',
+  required: true,
+  description: 'config name',
+}, {
+  name: 'from',
+  required: false,
+  description: 'base new config on existing config',
+  default: 'base',
+}];
+
+module.exports = ConfigCreateCommand;

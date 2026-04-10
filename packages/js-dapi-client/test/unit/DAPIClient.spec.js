@@ -19,15 +19,11 @@ describe('DAPIClient', () => {
       dapiClient = new DAPIClient(options);
 
       expect(dapiClient.options).to.deep.equal({
-        network: 'mainnet',
+        network: 'testnet',
         retries: 0,
         newOption: true,
         timeout: 10000,
         blockHeadersProviderOptions: BlockHeadersProvider.defaultOptions,
-        loggerOptions: {
-          identifier: '',
-          level: undefined,
-        },
       });
 
       expect(dapiClient.dapiAddressProvider).to.be.an.instanceOf(
@@ -48,12 +44,8 @@ describe('DAPIClient', () => {
       expect(dapiClient.options).to.deep.equal({
         retries: 5,
         timeout: 10000,
-        network: 'mainnet',
+        network: 'testnet',
         blockHeadersProviderOptions: BlockHeadersProvider.defaultOptions,
-        loggerOptions: {
-          identifier: '',
-          level: undefined,
-        },
       });
 
       expect(dapiClient.dapiAddressProvider).to.be.an.instanceOf(
@@ -79,13 +71,9 @@ describe('DAPIClient', () => {
       expect(dapiClient.options).to.deep.equal({
         retries: 0,
         dapiAddresses: ['localhost'],
-        network: 'mainnet',
+        network: 'testnet',
         timeout: 10000,
         blockHeadersProviderOptions: BlockHeadersProvider.defaultOptions,
-        loggerOptions: {
-          identifier: '',
-          level: undefined,
-        },
       });
 
       expect(dapiClient.dapiAddressProvider).to.be.an.instanceOf(ListDAPIAddressProvider);
@@ -110,10 +98,6 @@ describe('DAPIClient', () => {
         network: 'local',
         timeout: 10000,
         blockHeadersProviderOptions: BlockHeadersProvider.defaultOptions,
-        loggerOptions: {
-          identifier: '',
-          level: undefined,
-        },
       });
 
       expect(dapiClient.dapiAddressProvider).to.be.an.instanceOf(ListDAPIAddressProvider);

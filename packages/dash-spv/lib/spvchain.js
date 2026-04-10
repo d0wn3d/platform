@@ -1,50 +1,26 @@
-const X11 = require('./x11');
-
 const config = require('../config/config');
 const Consensus = require('./consensus');
 const utils = require('./utils');
 const SPVError = require('./errors/SPVError');
 
-const CHAIN_TYPE_NETWORKS = {
-  testnet: 'testnet',
-  devnet: 'devnet',
-  local: 'regtest',
-  regtest: 'regtest',
-  lowdiff: 'regtest',
-  livenet: 'mainnet',
-  mainnet: 'mainnet',
-};
-
-const createGenesis = (chainType) => {
-  switch (chainType) {
-    case 'testnet': return config.getTestnetGenesis();
-    case 'devnet': return config.getDevnetGenesis();
-    case 'local':
-    case 'regtest': return config.getRegtestGenesis();
-    case 'livenet':
-    case 'mainnet': return config.getLivenetGenesis();
-    case 'lowdiff': return config.getLowDiffGenesis();
-    default: throw new SPVError(`Unsupported chain type ${chainType}`);
-  }
-};
-
 const SpvChain = class {
-  constructor(chainType, confirms = 100) {
+  // TODO: move chainType and confirms to `options`
+  constructor(chainType, confirms = 100, startBlock, startBlockHeight) {
     this.confirmsBeforeFinal = confirms;
-    this.network = CHAIN_TYPE_NETWORKS[chainType];
-    if (!this.network) {
-      throw new SPVError(`Unsupported chain type "${chainType}"`);
-    }
-    this.genesis = createGenesis(chainType);
 
-    this.reset();
+    this.reset(startBlockHeight);
+    this.init(chainType, startBlock);
+
+    this.hashesByHeight = new Map([[this.startBlockHeight, this.root.hash]]);
+
+    this.heightByHash = new Map([[this.root.hash, this.startBlockHeight]]);
+
+    // TODO: legacy - remove this
+    this.orphanBlocks = [];
   }
 
-  static async wasmX11Ready() {
-    return X11.load();
-  }
-
-  reset() {
+  reset(fromBlockHeight = 0) {
+    this.root = null;
     this.allBranches = [[]];
     this.orphanChunks = [];
     this.prunedHeaders = [];
@@ -52,52 +28,71 @@ const SpvChain = class {
     this.hashesByHeight = new Map();
     this.heightByHash = new Map();
     this.orphansHashes = new Set();
-    // Height of the first header in the chain.
-    // 0 - if we are synchronizing from genesis
-    // > 0 if part of the chain is pruned and we are synchronizing from checkpoint where
-    this.startBlockHeight = null;
-
-    // Head of pending first header.
-    // Used in situations where we don't know root in advance
-    this.pendingStartBlockHeight = null;
+    this.startBlockHeight = fromBlockHeight < 0 ? 0 : fromBlockHeight;
   }
 
-  /**
-   * Initializes chain with a start block and height
-   * - When no arguments provided, chain is initialized from genesis block
-   * - If startBlock is provided, height must be provided as well
-   * @param {BlockHeader} [startBlock]
-   * @param {number} [height]
-   */
-  initialize(startBlock, height) {
-    if (!X11.ready()) {
-      throw new SPVError('X11 wasm not ready, call wasmX11Ready() first');
+  init(chainType, startBlock) {
+    switch (chainType) {
+      case 'testnet':
+        this.network = 'testnet';
+        if (startBlock) {
+          this.root = startBlock;
+          break;
+        }
+        this.root = config.getTestnetGenesis();
+        break;
+      case 'devnet':
+        this.network = 'devnet';
+        if (startBlock) {
+          this.root = startBlock;
+          break;
+        }
+        this.root = config.getDevnetGenesis();
+        break;
+      case 'local':
+      case 'regtest':
+        this.network = 'regtest';
+        if (startBlock) {
+          this.root = startBlock;
+          break;
+        }
+        this.root = config.getRegtestGenesis();
+        break;
+      case 'livenet':
+        this.network = 'mainnet';
+        if (startBlock) {
+          this.root = startBlock;
+          break;
+        }
+        this.root = config.getLivenetGenesis();
+        break;
+      case 'mainnet':
+        this.network = 'mainnet';
+        if (startBlock) {
+          this.root = startBlock;
+          break;
+        }
+        this.root = config.getLivenetGenesis();
+        break;
+      case 'lowdiff':
+        this.network = 'regtest';
+        if (startBlock) {
+          this.root = startBlock;
+          break;
+        }
+        this.root = config.getLowDiffGenesis();
+        break;
+      default:
+        if (startBlock) {
+          this.root = startBlock;
+          this.network = 'mainnet';
+        } else {
+          throw new SPVError('Unhandled chaintype or startBlock not provided');
+        }
+        break;
     }
-
-    if (this.startBlockHeight !== null) {
-      throw new SPVError('Chain already initialized');
-    }
-
-    if (startBlock && typeof height === 'number') {
-      // eslint-disable-next-line
-      startBlock = utils.normalizeHeader(startBlock);
-    } else if (!startBlock && typeof height !== 'number') {
-      // eslint-disable-next-line
-      startBlock = this.genesis;
-      // eslint-disable-next-line
-      height = 0;
-    } else {
-      throw new SPVError('Initialization error, please provide both startBlock and height');
-    }
-
-    this.startBlockHeight = height;
-    this.hashesByHeight = new Map([[height, startBlock.hash]]);
-    this.heightByHash = new Map([[startBlock.hash, height]]);
-    this.setAllBranches(startBlock);
-  }
-
-  initialized() {
-    return this.startBlockHeight !== null || this.pendingStartBlockHeight !== null;
+    // this.root.children = [];
+    this.setAllBranches();
   }
 
   validate() {
@@ -151,15 +146,30 @@ const SpvChain = class {
   }
 
   /** @private */
-  setAllBranches(node, branch = []) {
-    if (!node) {
-      throw new SPVError('Root node for a branch is not defined');
+  findConnection(newHeader) {
+    const stack = [this.root];
+    while (stack.length > 0) {
+      const node = stack.pop();
+      if (node.hash === utils.getCorrectedHash(newHeader.prevHash)) {
+        return node;
+      }
+      // node.children.forEach((c) => { stack.push(c); });
     }
+    return null;
+  }
 
+  /** @private */
+  setAllBranches(node = this.root, branch = []) {
     this.allBranches = [];
     branch.push(node);
 
+    // node.children.forEach((c) => {
+    //   this.setAllBranches(c, Array.from(branch));
+    // });
+
+    // if (node.children.length === 0) {
     this.allBranches.push(branch);
+    // }
   }
 
   /** @private */
@@ -191,6 +201,17 @@ const SpvChain = class {
   }
 
   /** @private */
+  // orphanReconnect() {
+  // for (let i = 0; i < this.orphanBlocks.length; i += 1) {
+  // const connectionTip = this.findConnection(this.orphanBlocks[i]);
+  // if (connectionTip) {
+  //   connectionTip.children.push(this.orphanBlocks[i]);
+  //   this.orphanBlocks.splice(i, 1);
+  // }
+  // }
+  // }
+
+  /** @private */
   orphanChunksReconnect() {
     // TODO: consider optimizing with map of { [chunkHeadHash]: chunkIndex }
     // to get rid of sorting and make the whole function of O(n) complexity
@@ -213,12 +234,29 @@ const SpvChain = class {
   }
 
   /** @private */
+  // TODO: remove
+  // getOrphans() {
+  //   return this.orphanBlocks;
+  // }
+
+  /** @private */
   getOrphanChunks() {
     return this.orphanChunks;
   }
 
+  /** @private */
+  // processValidHeader(header) {
+  //   const connection = this.findConnection(header);
+  //   if (connection) {
+  //     // connection.children.push(header);
+  //     this.orphanReconnect();
+  //   } else {
+  //     this.orphanBlocks.push(header);
+  //   }
+  // }
+
   /** @private
-   * validates a dashcore.BlockHeader object
+   * validates a gobytecore.BlockHeader object
    *
    * @param {Object} header
    * @param {Object[]} previousHeaders
@@ -233,7 +271,7 @@ const SpvChain = class {
   /* eslint-disable no-param-reassign */
   /**
    * verifies the parent child connection
-   * between two adjacent dashcore.BlockHeader objects
+   * between two adjacent gobytecore.BlockHeader objects
    *
    * @param {Object} header
    * @param {Object} previousHeader
@@ -243,9 +281,16 @@ const SpvChain = class {
     if (utils.getCorrectedHash(header.prevHash) !== previousHeader.hash) {
       return false;
     }
-
+    // if (!header.children) {
+    //   header.children = [];
+    // }
+    // if (!previousHeader.children) {
+    //   previousHeader.children = [];
+    // }
+    // previousHeader.children.push(header);
     return true;
   }
+  /* eslint-enable no-param-reassign */
 
   /**
    * Returns the longest chain of headers
@@ -273,7 +318,7 @@ const SpvChain = class {
   }
 
   /**
-   * gets the dashcore.BlockHeader object the longest chain tip
+   * gets the gobytecore.BlockHeader object the longest chain tip
    *
    * @return {Object} header
    */
@@ -282,7 +327,7 @@ const SpvChain = class {
   }
 
   /**
-   * gets the dashcore.BlockHeader object for a specific block hash
+   * gets the gobytecore.BlockHeader object for a specific block hash
    *
    * @param {string} hash
    * @return {Object} header
@@ -291,6 +336,44 @@ const SpvChain = class {
     // TODO: perform lookup in pruned headers?
     return this.getLongestChain().filter((h) => h.hash === hash)[0];
   }
+
+  /**
+   * Gets specified amount of headers in the confirmed chain
+   * @param n
+   * @return Object[]
+   */
+  getLastHeaders(n) {
+    const longestChain = this.getLongestChain();
+    let headers = longestChain.slice(-n);
+
+    if (headers.length < n) {
+      const remaining = n - headers.length;
+      headers = [...this.prunedHeaders.slice(-remaining), ...headers];
+    }
+
+    return headers;
+  }
+
+  /**
+   * adds a valid header to the tip of the longest spv chain.
+   * If it cannot be connected to the tip it gets temporarily
+   * added to an orphan array for possible later reconnection
+   *
+   * @param {Object[]|string[]|buffer[]} header
+   * @return {boolean}
+   */
+  // addHeader(header) {
+  //   const headerNormalised = utils.normalizeHeader(header);
+  //
+  //   if (this.isValid(headerNormalised, this.getLongestChain())) {
+  //     // headerNormalised.children = [];
+  //     this.processValidHeader(headerNormalised);
+  //     this.setAllBranches();
+  //     this.checkPruneBlocks();
+  //     return true;
+  //   }
+  //   return false;
+  // }
 
   /**
    * adds an array of valid headers to the longest spv chain.
@@ -302,69 +385,65 @@ const SpvChain = class {
    * @return {BlockHeader[]}
    */
   addHeaders(headers, batchHeadHeight = 0) {
-    if (!X11.ready()) {
-      throw new SPVError('X11 wasm not ready, call wasmX11Ready() first');
-    }
-
-    if (!this.initialized()) {
-      throw new SPVError('Chain not initialized, either call initialize() or set pendingStartBlockHeight');
-    }
-
+    let headHeight = batchHeadHeight;
     const normalizedHeaders = headers.map((h) => utils.normalizeHeader(h));
 
-    let isOrphan = false;
-
-    // Chain is initialized, root block, and it's height are known
-    if (this.pendingStartBlockHeight === null) {
-      const tip = this.getTipHeader();
-      // Handle 1 block intersection of batches
-      if (tip.hash === normalizedHeaders[0].hash) {
-        normalizedHeaders.splice(0, 1);
-      }
-
-      if (normalizedHeaders.length === 0) {
-        // The batch already in the chain, do nothing
-        return [];
-      }
-
-      const firstHeader = normalizedHeaders[0];
-
-      isOrphan = !SpvChain.isParentChild(firstHeader, tip);
-    } else if (batchHeadHeight === this.pendingStartBlockHeight) {
-      // Header at pendingStartBlockHeight is found, initialize chain
-      this.startBlockHeight = this.pendingStartBlockHeight;
-      this.pendingStartBlockHeight = null;
-      isOrphan = false;
-    } else if (batchHeadHeight > this.pendingStartBlockHeight) {
-      // Orphan chunk has arrived
-      isOrphan = true;
-    } else {
-      throw new SPVError(`Batch at invalid height arrived: ${batchHeadHeight}, expected > ${this.pendingStartBlockHeight}`);
+    const tip = this.getTipHeader();
+    // Handle 1 block intersection of batches
+    if (tip && tip.hash === normalizedHeaders[0].hash) {
+      normalizedHeaders.splice(0, 1);
+      // Patch head height value after splice
+      headHeight += 1;
     }
 
-    const allValid = normalizedHeaders.reduce((acc, header, index, array) => {
-      const previousHeaders = normalizedHeaders.slice(0, index);
-      if (index !== 0) {
-        if (!SpvChain.isParentChild(header, array[index - 1])) {
-          throw new SPVError(`SPV: Header ${header.hash} is not a child of ${array[index - 1].hash}`);
-        }
+    if (normalizedHeaders.length === 0) {
+      // The batch already in the chain, do nothing
+      return [];
+    }
 
-        if (!this.isValid(header, previousHeaders)) {
-          throw new SPVError(`SPV: Header ${header.hash} is invalid`);
+    const firstHeader = normalizedHeaders[0];
+    const connectsToTip = tip && SpvChain.isParentChild(firstHeader, tip);
+
+    //
+    // Reorg detection
+    // Get prev header hash
+    const prevHash = utils.getCorrectedHash(firstHeader.prevHash);
+    const prevHeaderHeight = this.heightByHash.get(prevHash);
+
+    // Test on initial wallet load
+    if (prevHeaderHeight && prevHeaderHeight > 0 && prevHeaderHeight !== headHeight - 1) {
+      console.log('SPVCHAIN: Reorg detected.');
+      console.log(`------->: Batch head ${firstHeader.hash} at height ${headHeight} has parent at height ${prevHeaderHeight}`);
+    }
+
+    const isOrphan = tip ? !connectsToTip
+      : headHeight !== this.startBlockHeight;
+
+    const allValid = normalizedHeaders.reduce(
+      (acc, header, index, array) => {
+        const previousHeaders = normalizedHeaders.slice(0, index);
+        if (index !== 0) {
+          if (!SpvChain.isParentChild(header, array[index - 1])) {
+            throw new SPVError(`SPV: Header ${header.hash} is not a child of ${array[index - 1].hash}`);
+          }
+
+          if (!this.isValid(header, previousHeaders)) {
+            throw new SPVError(`SPV: Header ${header.hash} is invalid`);
+          }
+          return acc && true;
         }
-        return acc && true;
-      }
-      if (isOrphan) {
-        if (!this.isValid(header, previousHeaders)) {
+        if (isOrphan) {
+          if (!this.isValid(header, previousHeaders)) {
+            throw new SPVError('Some headers are invalid');
+          }
+          return acc && true;
+        }
+        if (!this.isValid(header, this.getLongestChain())) {
           throw new SPVError('Some headers are invalid');
         }
         return acc && true;
-      }
-      if (!this.isValid(header, this.getLongestChain())) {
-        throw new SPVError('Some headers are invalid');
-      }
-      return acc && true;
-    }, true);
+      }, true,
+    );
     if (!allValid) {
       throw new SPVError('Some headers are invalid');
     }

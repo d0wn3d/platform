@@ -1,4 +1,4 @@
-export default function blocksToTime(blocks) {
+function blocksToTime(blocks) {
   let time;
   const blockTime = 2.625;
   const mins = blockTime * blocks;
@@ -11,3 +11,5 @@ export default function blocksToTime(blocks) {
   }
   return time;
 }
+
+module.exports = blocksToTime;

@@ -1,4 +1,4 @@
-const { signStateTransition } = require('dash/build/SDK/Client/Platform/signStateTransition');
+const { signStateTransition } = require('gobyte/build/src/SDK/Client/Platform/signStateTransition');
 
 const TYPES = require('../../lib/benchmarks/types');
 const createIndices = require('../../lib/util/createIndices');
@@ -17,7 +17,7 @@ module.exports = {
   stateTransitionsCount: 10,
 
   /**
-   * Define document typesK
+   * Define document types
    *
    * It can be function or object
    *
@@ -30,7 +30,7 @@ module.exports = {
      * @returns {AbstractStateTransition}
      */
     'Publish Data Contract': async (context) => {
-      const { platform } = context.dash;
+      const { platform } = context.gobyte;
 
       const dataContract = await platform.contracts.create(
         {

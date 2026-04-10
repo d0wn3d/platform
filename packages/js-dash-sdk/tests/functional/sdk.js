@@ -1,15 +1,12 @@
 const { expect } = require('chai');
 
-const { Identifier } = require('@dashevo/wasm-dpp');
-
-const { contractId: dpnsContractIdString } = require('@dashevo/dpns-contract/lib/systemIds');
+const Identifier = require('@gobyteevo/dpp/lib/Identifier');
 
 const {
   Networks,
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 
-// eslint-disable-next-line
-const Dash = require(typeof process === 'undefined' ? '../../src/index.ts' : '../../');
+const GoByte = require(typeof process === 'undefined' ? '../../src/index.ts' : '../../');
 
 describe('SDK', function suite() {
   this.timeout(700000);
@@ -19,7 +16,7 @@ describe('SDK', function suite() {
   let clientInstance;
 
   beforeEach(async () => {
-    dpnsContractId = Identifier.from(dpnsContractIdString);
+    dpnsContractId = Identifier.from(process.env.DPNS_CONTRACT_ID);
 
     const clientOpts = {
       seeds: process.env.DAPI_SEED.split(','),
@@ -30,20 +27,21 @@ describe('SDK', function suite() {
       apps: {
         dpns: {
           contractId: dpnsContractId,
-        },
-      },
+        }
+      }
     };
-    clientInstance = new Dash.Client(clientOpts);
+
+    clientInstance = new GoByte.Client(clientOpts);
   });
 
   it('should init a Client', async () => {
     expect(clientInstance.network).to.equal(process.env.NETWORK);
 
     expect(clientInstance.defaultAccountIndex).to.equal(0);
+
     expect(clientInstance.getApps().has('dpns')).to.be.true;
     expect(clientInstance.getApps().get('dpns')).to.deep.equal({
       contractId: dpnsContractId,
-      contract: undefined,
     });
 
     const network = Networks.get(process.env.NETWORK).name;
@@ -60,21 +58,20 @@ describe('SDK', function suite() {
     account = await clientInstance.getWalletAccount();
 
     expect(account.index).to.equal(0);
-  });
+  })
 
-  it('should sign and verify a message', async () => {
+  it('should sign and verify a message', async function () {
     const idKey = account.identities.getIdentityHDKeyByIndex(0, 0);
-    // This transforms from a Wallet-Lib.PrivateKey to a Dashcore-lib.PrivateKey.
-    // It will quickly be annoying to perform this,
-    // and we therefore need to find a better solution for that.
-    const privateKey = Dash.Core.PrivateKey(idKey.privateKey);
-    const message = Dash.Core.Message('hello, world');
+    // This transforms from a Wallet-Lib.PrivateKey to a GoBytecore-lib.PrivateKey.
+    // It will quickly be annoying to perform this, and we therefore need to find a better solution for that.
+    const privateKey = GoByte.Core.PrivateKey(idKey.privateKey);
+    const message = GoByte.Core.Message('hello, world');
     const signed = message.sign(privateKey);
     const verify = message.verify(idKey.privateKey.toAddress().toString(), signed.toString());
     expect(verify).to.equal(true);
   });
 
-  it('should disconnect', async () => {
+  it('should disconnect', async function () {
     await clientInstance.disconnect();
   });
 });

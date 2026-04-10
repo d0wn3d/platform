@@ -1,5 +1,6 @@
-import { LLMQ_TYPE_TEST } from '../../constants.js';
-import wait from '../../util/wait.js';
+const wait = require('../../util/wait');
+
+const { LLMQ_TYPE_TEST } = require('../../constants');
 
 /**
  *
@@ -64,7 +65,7 @@ async function checkDKGSessionPhase(
  * @param {number} [checkInterval]
  * @return {Promise<void>}
  */
-export default async function waitForQuorumPhase(
+async function waitForQuorumPhase(
   rpcClients,
   quorumHash,
   phase,
@@ -95,3 +96,5 @@ export default async function waitForQuorumPhase(
     }
   }
 }
+
+module.exports = waitForQuorumPhase;

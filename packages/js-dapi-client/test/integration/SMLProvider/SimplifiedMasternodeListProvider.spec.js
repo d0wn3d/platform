@@ -1,4 +1,4 @@
-const SimplifiedMNList = require('@dashevo/dashcore-lib/lib/deterministicmnlist/SimplifiedMNList');
+const SimplifiedMNList = require('@gobyteevo/gobytecore-lib/lib/deterministicmnlist/SimplifiedMNList');
 
 const SimplifiedMasternodeListProvider = require('../../../lib/SimplifiedMasternodeListProvider/SimplifiedMasternodeListProvider');
 const DAPIAddress = require('../../../lib/dapiAddressProvider/DAPIAddress');
@@ -7,8 +7,7 @@ const getMNListDiffsFixture = require('../../../lib/test/fixtures/getMNListDiffs
 
 const wait = require('../../../lib/utils/wait');
 
-// TODO: Update test to new implementation
-describe.skip('SimplifiedMasternodeListProvider', () => {
+describe('SimplifiedMasternodeListProvider', () => {
   let jsonTransportMock;
   let smlProvider;
   let lastUsedAddress;
@@ -109,7 +108,7 @@ describe.skip('SimplifiedMasternodeListProvider', () => {
 
       expect(jsonTransportMock.request).to.be.callCount(4);
 
-      expect(secondSML.mnList).to.have.lengthOf(3);
+      expect(secondSML.mnList).to.have.lengthOf(122);
       expect(jsonTransportMock.request).to.be.callCount(4);
 
       expect(jsonTransportMock.request.getCall(2).args).to.deep.equal([

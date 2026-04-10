@@ -8,8 +8,8 @@ describe('Core', () => {
     before(async () => {
       client = createClientWithoutWallet();
 
-      lastBlockHeight = await client
-        .getDAPIClient().core.getBestBlockHeight();
+      ({ chain: { blocksCount: lastBlockHeight } } = await client
+        .getDAPIClient().core.getStatus());
     });
 
     after(async () => {

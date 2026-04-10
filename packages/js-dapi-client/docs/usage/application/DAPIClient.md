@@ -1,4 +1,4 @@
-**Usage**: `new DAPIClient(options)`  
+**Usage**: `new DAPIClient(options)`
 **Description**: This method creates a new DAPIClient instance.
 
 Parameters:
@@ -16,7 +16,7 @@ Parameters:
 Returns : DAPIClient instance.
 
 ```js
-const DAPIClient = require('@dashevo/dapi-client');
+const DAPIClient = require('@gobyteevo/dapi-client');
 const client = new DAPIClient({
   timeout: 5000,
   retries: 3,
@@ -24,6 +24,6 @@ const client = new DAPIClient({
 });
 ```
 
-**Notes**: 
-- Accessing the SimplifiedMasternodeListDAPIAddressProvider (or its overwrote instance), can be accessed via `client.dapiAddressProvider`.  
- 
+**Notes**:
+- Accessing the SimplifiedMasternodeListDAPIAddressProvider (or its overwrote instance), can be accessed via `client.dapiAddressProvider`.
+

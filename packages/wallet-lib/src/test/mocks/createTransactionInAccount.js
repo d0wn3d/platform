@@ -1,4 +1,4 @@
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 /**
  * Creates a mocked transaction in the wallet that can be used to perform various tests

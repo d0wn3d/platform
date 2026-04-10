@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class InvalidOptionPathError extends AbstractError {
+class InvalidOptionPathError extends AbstractError {
   /**
    * @param {string} path
    */
@@ -17,3 +17,5 @@ export default class InvalidOptionPathError extends AbstractError {
     return this.path;
   }
 }
+
+module.exports = InvalidOptionPathError;

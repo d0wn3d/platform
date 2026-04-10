@@ -1,4 +1,4 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
 const wait = require('../../../lib/wait');
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
@@ -9,7 +9,7 @@ const {
       NotFoundError,
     },
   },
-} = Dash;
+} = GoByte;
 
 describe('Core', () => {
   describe('getTransaction', () => {
@@ -20,9 +20,7 @@ describe('Core', () => {
     });
 
     after(async () => {
-      if (client) {
-        await client.disconnect();
-      }
+      await client.disconnect();
     });
 
     it('should respond with a transaction by it\'s ID', async () => {

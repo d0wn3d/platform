@@ -1,51 +1,41 @@
 const { expect } = require('chai');
-const crypto = require('crypto');
-const {
-  DashPlatformProtocol,
-  JsonSchemaError,
-} = require('@dashevo/wasm-dpp');
-const generateRandomIdentifier = require('@dashevo/wasm-dpp/lib/test/utils/generateRandomIdentifierAsync');
-const schema = require('../../schema/v1/dashpay.schema.json');
+const GoBytePlatformProtocol = require('@gobyteevo/dpp');
+const generateRandomIdentifier = require('@gobyteevo/dpp/lib/test/utils/generateRandomIdentifier');
+const schema = require('../../schema/gobytepay.schema.json');
 
 const whitepaperMasternodeText = 'Full nodes are servers running on a P2P network that allow peers to use them to receive updates about the events on the network. These nodes utilize significant amounts of traffic and other resources that incur a substantial cost. As a result, a steady decrease in the amount of these nodes has been observed for some time on the Bitcoin network and as a result, block propagation times have been upwards of 40 seconds. Many solutions have been proposed such as a new reward scheme by Microsoft Research and the Bitnodes incentive program';
 const encoded32Chars = '4fafc98bbfe597f7ba2c9f767d52036d';
 const encoded64Chars = '4fafc98bbfe597f7ba2c9f767d52036d2226175960a908e355e5c575711eb166';
 
-const expectJsonSchemaError = (validationResult, count = 1, index = 0) => {
-  const errors = validationResult.getErrors();
-  expect(errors)
-    .to
-    .have
-    .length(count);
-
-  const error = validationResult.getErrors()[index];
-  expect(error)
-    .to
-    .be
-    .instanceof(JsonSchemaError);
-
-  return error;
-};
-
-describe('Dashpay Contract', () => {
+describe('GoBytepay Contract', () => {
   let dpp;
   let contract;
   let identityId;
 
-  beforeEach(async () => {
-    dpp = new DashPlatformProtocol(
-      { generate: () => crypto.randomBytes(32) },
-    );
+  beforeEach(async function beforeEach() {
+    const fetchContractStub = this.sinon.stub();
 
-    identityId = await generateRandomIdentifier();
-    contract = dpp.dataContract.create(identityId, BigInt(1), schema);
+    dpp = new GoBytePlatformProtocol({
+      stateRepository: {
+        fetchDataContract: fetchContractStub,
+      },
+    });
+
+    await dpp.initialize();
+
+    identityId = generateRandomIdentifier();
+
+    contract = dpp.dataContract.create(identityId, schema);
+
+    fetchContractStub.resolves(contract);
   });
 
-  it('should have a valid contract definition', async () => {
-    expect(() => dpp.dataContract.create(identityId, BigInt(1), schema))
-      .to
-      .not
-      .throw();
+  it('should have a valid contract definition', async function shouldHaveValidContract() {
+    this.timeout(5000);
+
+    const validationResult = await dpp.dataContract.validate(contract);
+
+    expect(validationResult.isValid()).to.be.true();
   });
 
   describe('Documents', () => {
@@ -55,6 +45,7 @@ describe('Dashpay Contract', () => {
       beforeEach(() => {
         profileData = {
           displayName: 'Bob',
+          publicMessage: 'Hello GoBytepay!',
         };
       });
 
@@ -62,17 +53,20 @@ describe('Dashpay Contract', () => {
         it('should have less than 25 chars length', async () => {
           profileData.displayName = 'AliceAndBobAndCarolAndDanAndEveAndFrankAndIvanAndMikeAndWalterAndWendy';
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxLength');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/displayName');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxLength');
+            expect(error.instancePath).to.equal('/displayName');
+          }
         });
       });
 
@@ -80,330 +74,213 @@ describe('Dashpay Contract', () => {
         it('should have less than 256 chars length', async () => {
           profileData.publicMessage = whitepaperMasternodeText;
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxLength');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/publicMessage');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxLength');
+            expect(error.instancePath).to.equal('/publicMessage');
+          }
         });
       });
 
       describe('avatarUrl', () => {
         it('should not be empty', async () => {
-          profileData = {
-            avatarUrl: '',
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: Buffer.alloc(8),
-          };
+          profileData.avatarUrl = '';
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('format');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarUrl');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('format');
+            expect(error.instancePath).to.equal('/avatarUrl');
+          }
         });
 
         it('should have less than 2048 chars length', async () => {
-          profileData = {
-            avatarUrl: `https://github.com/dashpay/dash/wiki/Whitepaper?text=${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}`,
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: Buffer.alloc(8),
-          };
+          profileData.avatarUrl = `https://github.com/gobytepay/gobyte/wiki/Whitepaper?text=${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}${encodeURI(whitepaperMasternodeText)}`;
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxLength');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarUrl');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxLength');
+            expect(error.instancePath).to.equal('/avatarUrl');
+          }
         });
 
         it('should be of type URL', async () => {
-          profileData = {
-            avatarUrl: 'notAUrl',
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: Buffer.alloc(8),
-          };
+          profileData.avatarUrl = 'notAUrl';
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('format');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarUrl');
-        });
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
 
-        it('should be present if other avatar properties are present', async () => {
-          profileData = {
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: Buffer.alloc(8),
-          };
+            const [error] = e.errors;
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          let error = expectJsonSchemaError(validationResult, 2, 0);
-
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params)
-            .to
-            .deep
-            .equal({ missingProperty: 'avatarUrl' });
-
-          error = expectJsonSchemaError(validationResult, 2, 1);
-
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params)
-            .to
-            .deep
-            .equal({ missingProperty: 'avatarUrl' });
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('format');
+            expect(error.instancePath).to.equal('/avatarUrl');
+          }
         });
       });
 
       describe('avatarHash', () => {
         it('should have minimum length of 32', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: Buffer.alloc(0),
-            avatarFingerprint: Buffer.alloc(8),
-          };
+          profileData.avatarHash = Buffer.alloc(0);
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarHash');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/avatarHash');
+          }
         });
 
         it('should have maximum length of 32', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: Buffer.alloc(33),
-            avatarFingerprint: Buffer.alloc(8),
-          };
+          profileData.avatarHash = Buffer.alloc(33);
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarHash');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/avatarHash');
+          }
         });
 
         it('should be of type array', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: 'notAnArray',
-            avatarFingerprint: Buffer.alloc(8),
-          };
+          profileData.avatarHash = 'notAnArray';
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('type');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarHash');
-        });
-
-        it('should be present if other avatar properties are present', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarFingerprint: Buffer.alloc(8),
-          };
-
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          let error = expectJsonSchemaError(validationResult, 2, 0);
-
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params)
-            .to
-            .deep
-            .equal({ missingProperty: 'avatarHash' });
-
-          error = expectJsonSchemaError(validationResult, 2, 1);
-
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params)
-            .to
-            .deep
-            .equal({ missingProperty: 'avatarHash' });
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('type');
+            expect(error.instancePath).to.equal('/avatarHash');
+          }
         });
       });
 
       describe('avatarFingerprint', () => {
         it('should have minimum length of 8', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: Buffer.alloc(0),
-          };
+          profileData.avatarFingerprint = Buffer.alloc(0);
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarFingerprint');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/avatarFingerprint');
+          }
         });
 
         it('should have maximum length of 8', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: Buffer.alloc(33),
-          };
+          profileData.avatarFingerprint = Buffer.alloc(33);
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarFingerprint');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/avatarFingerprint');
+          }
         });
 
         it('should be of type array', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: Buffer.alloc(32),
-            avatarFingerprint: 'notAnArray',
-          };
+          profileData.avatarFingerprint = 'notAnArray';
 
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(contract, identityId, 'profile', profileData);
 
-          expect(error.keyword)
-            .to
-            .equal('type');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/avatarFingerprint');
-        });
-
-        it('should be present if other avatar properties are present', async () => {
-          profileData = {
-            avatarUrl: 'https://github.com/dashpay/dash.jpg',
-            avatarHash: Buffer.alloc(32),
-          };
-
-          const document = dpp.document.create(contract, identityId, 'profile', profileData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          let error = expectJsonSchemaError(validationResult, 2, 0);
-
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params)
-            .to
-            .deep
-            .equal({ missingProperty: 'avatarFingerprint' });
-
-          error = expectJsonSchemaError(validationResult, 2, 1);
-
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params)
-            .to
-            .deep
-            .equal({ missingProperty: 'avatarFingerprint' });
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('type');
+            expect(error.instancePath).to.equal('/avatarFingerprint');
+          }
         });
       });
 
       it('should not have additional properties', async () => {
         profileData.someOtherProperty = 42;
 
-        const document = dpp.document.create(contract, identityId, 'profile', profileData);
-        const validationResult = document.validate(dpp.protocolVersion);
-        const error = expectJsonSchemaError(validationResult);
+        try {
+          dpp.document.create(contract, identityId, 'profile', profileData);
 
-        expect(error.keyword)
-          .to
-          .equal('additionalProperties');
-        expect(error.params.additionalProperties)
-          .to
-          .deep
-          .equal(['someOtherProperty']);
-      });
+          expect.fail('should throw error');
+        } catch (e) {
+          expect(e.name).to.equal('InvalidDocumentError');
+          expect(e.errors).to.have.a.lengthOf(1);
 
-      it('at least one of avatarUrl, publicMessage or displayName should be present', async () => {
-        const profile = dpp.document.create(contract, identityId, 'profile', { });
+          const [error] = e.errors;
 
-        const result = profile.validate(dpp.protocolVersion);
-
-        const error = expectJsonSchemaError(result);
-
-        expect(error.keyword)
-          .to
-          .equal('minProperties');
+          expect(error.name).to.equal('JsonSchemaError');
+          expect(error.keyword).to.equal('additionalProperties');
+          expect(error.params.additionalProperty).to.equal('someOtherProperty');
+        }
       });
 
       it('should be valid', async () => {
         const profile = dpp.document.create(contract, identityId, 'profile', profileData);
 
-        const result = profile.validate(dpp.protocolVersion);
+        const result = await dpp.document.validate(profile);
 
-        expect(result.isValid())
-          .to
-          .be
-          .true();
+        expect(result.isValid()).to.be.true();
       });
     });
 
@@ -423,46 +300,58 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactInfoData.encToUserId;
 
-          const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('encToUserId');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('encToUserId');
+          }
         });
 
         it('should have exactly 32 chars length', async () => {
           contactInfoData.encToUserId = Buffer.from(`${encoded64Chars}11`, 'hex');
 
-          const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .equal('/encToUserId');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/encToUserId');
+          }
         });
 
         it('should have more or 32 chars length', async () => {
           contactInfoData.encToUserId = Buffer.from(encoded32Chars, 'hex');
 
-          const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .equal('/encToUserId');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/encToUserId');
+          }
         });
       });
 
@@ -470,31 +359,39 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactInfoData.rootEncryptionKeyIndex;
 
-          const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('rootEncryptionKeyIndex');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('rootEncryptionKeyIndex');
+          }
         });
 
         it('should not be less than 0', async () => {
           contactInfoData.rootEncryptionKeyIndex = -1;
 
-          const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-          expect(error.keyword)
-            .to
-            .equal('minimum');
-          expect(error.instancePath)
-            .to
-            .equal('/rootEncryptionKeyIndex');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minimum');
+            expect(error.instancePath).to.equal('/rootEncryptionKeyIndex');
+          }
         });
       });
 
@@ -502,33 +399,40 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactInfoData.privateData;
 
-          const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('privateData');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('privateData');
+          }
         });
       });
 
       it('should not have additional properties', async () => {
         contactInfoData.someOtherProperty = 42;
 
-        const document = dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
-        const validationResult = document.validate(dpp.protocolVersion);
-        const error = expectJsonSchemaError(validationResult);
+        try {
+          dpp.document.create(contract, identityId, 'contactInfo', contactInfoData);
 
-        expect(error.keyword)
-          .to
-          .equal('additionalProperties');
-        expect(error.params.additionalProperties)
-          .to
-          .deep
-          .equal(['someOtherProperty']);
+          expect.fail('should throw error');
+        } catch (e) {
+          expect(e.name).to.equal('InvalidDocumentError');
+          expect(e.errors).to.have.a.lengthOf(1);
+
+          const [error] = e.errors;
+
+          expect(error.name).to.equal('JsonSchemaError');
+          expect(error.keyword).to.equal('additionalProperties');
+          expect(error.params.additionalProperty).to.equal('someOtherProperty');
+        }
       });
     });
 
@@ -549,16 +453,20 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactRequestData.toUserId;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('toUserId');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('toUserId');
+          }
         });
       });
 
@@ -566,16 +474,20 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactRequestData.encryptedPublicKey;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('encryptedPublicKey');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('encryptedPublicKey');
+          }
         });
       });
 
@@ -583,31 +495,39 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactRequestData.senderKeyIndex;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('senderKeyIndex');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('senderKeyIndex');
+          }
         });
 
         it('should not be less than 0', async () => {
           contactRequestData.senderKeyIndex = -1;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('minimum');
-          expect(error.instancePath)
-            .to
-            .equal('/senderKeyIndex');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minimum');
+            expect(error.instancePath).to.equal('/senderKeyIndex');
+          }
         });
       });
 
@@ -615,31 +535,39 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactRequestData.recipientKeyIndex;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('recipientKeyIndex');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('recipientKeyIndex');
+          }
         });
 
         it('should not be less than 0', async () => {
           contactRequestData.recipientKeyIndex = -1;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('minimum');
-          expect(error.instancePath)
-            .to
-            .equal('/recipientKeyIndex');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+
+            const [error] = e.errors;
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minimum');
+            expect(error.instancePath).to.equal('/recipientKeyIndex');
+          }
         });
       });
 
@@ -647,49 +575,51 @@ describe('Dashpay Contract', () => {
         it('should have minimum length of 48', async () => {
           contactRequestData.encryptedAccountLabel = Buffer.alloc(0);
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/encryptedAccountLabel');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/encryptedAccountLabel');
+          }
         });
 
         it('should have maximum length of 80', async () => {
           contactRequestData.encryptedAccountLabel = Buffer.alloc(82);
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/encryptedAccountLabel');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/encryptedAccountLabel');
+          }
         });
 
         it('should be of type array', async () => {
           contactRequestData.encryptedAccountLabel = 'notAnArray';
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
-
-          expect(error.keyword)
-            .to
-            .equal('type');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/encryptedAccountLabel');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('type');
+            expect(error.instancePath).to.equal('/encryptedAccountLabel');
+          }
         });
       });
 
@@ -697,49 +627,52 @@ describe('Dashpay Contract', () => {
         it('should have minimum length of 38', async () => {
           contactRequestData.autoAcceptProof = Buffer.alloc(0);
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/autoAcceptProof');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/autoAcceptProof');
+          }
         });
 
         it('should have maximum length of 102', async () => {
           contactRequestData.autoAcceptProof = Buffer.alloc(104);
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/autoAcceptProof');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/autoAcceptProof');
+          }
         });
 
         it('should be of type array', async () => {
           contactRequestData.autoAcceptProof = 'notAnArray';
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('type');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/autoAcceptProof');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('type');
+            expect(error.instancePath).to.equal('/autoAcceptProof');
+          }
         });
       });
 
@@ -747,48 +680,74 @@ describe('Dashpay Contract', () => {
         it('should be defined', async () => {
           delete contactRequestData.accountReference;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('accountReference');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('accountReference');
+          }
         });
 
         it('should not be less than 0', async () => {
           contactRequestData.accountReference = -1;
 
-          const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-          expect(error.keyword)
-            .to
-            .equal('minimum');
-          expect(error.instancePath)
-            .to
-            .equal('/accountReference');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minimum');
+            expect(error.instancePath).to.equal('/accountReference');
+          }
+        });
+      });
+
+      describe('coreHeightCreatedAt', () => {
+        it('should not be less than 1', async () => {
+          contactRequestData.coreHeightCreatedAt = -1;
+
+          try {
+            dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
+
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.errors).to.have.a.lengthOf(1);
+            const [error] = e.errors;
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minimum');
+            expect(error.instancePath).to.equal('/coreHeightCreatedAt');
+          }
         });
       });
 
       it('should not have additional properties', async () => {
         contactRequestData.someOtherProperty = 42;
 
-        const document = dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
-        const validationResult = document.validate(dpp.protocolVersion);
-        const error = expectJsonSchemaError(validationResult);
+        try {
+          dpp.document.create(contract, identityId, 'contactRequest', contactRequestData);
 
-        expect(error.keyword)
-          .to
-          .equal('additionalProperties');
-        expect(error.params.additionalProperties)
-          .to
-          .deep
-          .equal(['someOtherProperty']);
+          expect.fail('should throw error');
+        } catch (e) {
+          expect(e.name).to.equal('InvalidDocumentError');
+          expect(e.errors).to.have.a.lengthOf(1);
+
+          const [error] = e.errors;
+
+          expect(error.name).to.equal('JsonSchemaError');
+          expect(error.keyword).to.equal('additionalProperties');
+          expect(error.params.additionalProperty).to.equal('someOtherProperty');
+        }
       });
     });
   });

@@ -1,11 +1,11 @@
 const path = require('path');
 
-const { loadPackageDefinition } = require('@dashevo/grpc-common');
+const { loadPackageDefinition } = require('@gobyteevo/grpc-common');
 
 function getCoreDefinition(version) {
   const protoPath = path.join(__dirname, `../protos/core/v${version}/core.proto`);
 
-  return loadPackageDefinition(protoPath, `org.dash.platform.dapi.v${version}.Core`);
+  return loadPackageDefinition(protoPath, `org.gobyte.platform.dapi.v${version}.Core`);
 }
 
 module.exports = getCoreDefinition;

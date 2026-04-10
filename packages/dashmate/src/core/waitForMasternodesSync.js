@@ -1,4 +1,4 @@
-import wait from '../util/wait.js';
+const wait = require('../util/wait');
 
 /**
  * Wait Core to be synced
@@ -8,24 +8,16 @@ import wait from '../util/wait.js';
  * @param {function(progress: number)} [progressCallback]
  * @return {Promise<void>}
  */
-export default async function waitForMasternodesSync(rpcClient, progressCallback = () => {}) {
+async function waitForMasternodesSync(rpcClient, progressCallback = () => {}) {
   let isSynced = false;
   let verificationProgress = 0.0;
 
   do {
     try {
       await rpcClient.mnsync('next');
-
-      ({
-        result: { IsSynced: isSynced },
-      } = await rpcClient.mnsync('status'));
-
-      ({
-        result: { verificationprogress: verificationProgress },
-      } = await rpcClient.getBlockchainInfo());
     } catch (e) {
       // Core RPC is not started yet
-      if (!e.message.includes('Dash JSON-RPC: Request Error: ') && !e.message.includes('Timeout') && e.code !== -28) {
+      if (!e.message.includes('GoByte JSON-RPC: Request Error: ') && e.code !== -28) {
         throw e;
       }
 
@@ -37,6 +29,13 @@ export default async function waitForMasternodesSync(rpcClient, progressCallback
       continue;
     }
 
+    ({
+      result: { IsSynced: isSynced },
+    } = await rpcClient.mnsync('status'));
+    ({
+      result: { verificationprogress: verificationProgress },
+    } = await rpcClient.getBlockchainInfo());
+
     if (!isSynced) {
       progressCallback(verificationProgress);
 
@@ -44,3 +43,5 @@ export default async function waitForMasternodesSync(rpcClient, progressCallback
     }
   } while (!isSynced);
 }
+
+module.exports = waitForMasternodesSync;

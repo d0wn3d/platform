@@ -1,19 +1,18 @@
-import DashCoreLib from '@dashevo/dashcore-lib';
-import { toSatoshi } from '../../util/satoshiConverter.js';
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
+const { toSatoshi } = require('../../util/satoshiConverter');
 
-const { Transaction } = DashCoreLib;
 /**
- * Send Dash to address
+ * Send GoByte to address
  *
  * @typedef {sendToAddress}
  * @param {CoreService} coreService
  * @param {string} fundSourcePrivateKey
  * @param {string} fundSourceAddress
  * @param {string} address
- * @param {number} amount Amount in dash
+ * @param {number} amount Amount in gobyte
  * @return {Promise<string>}
  */
-export default async function sendToAddress(
+async function sendToAddress(
   coreService,
   fundSourcePrivateKey,
   fundSourceAddress,
@@ -59,3 +58,5 @@ export default async function sendToAddress(
 
   return hash;
 }
+
+module.exports = sendToAddress;

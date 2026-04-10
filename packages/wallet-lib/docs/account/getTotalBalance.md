@@ -1,10 +1,10 @@
-**Usage**: `account.getTotalBalance(displayDuffs)`      
+**Usage**: `account.getTotalBalance(displayGobits)`
 **Description**: This method will return the total (unconfirmed + confirmed) balance of an account
 
-Parameters: 
+Parameters:
 
-| parameters         | type      | required            | Description                                                                       |  
+| parameters         | type      | required            | Description                                                                       |
 |--------------------|-----------|---------------------| -------------------------------------------------------------------------------	  |
-| **displayDuffs**   | boolean   | no (default: true)  | When set at true return in Duffs (satoshis), if false, returns in Dash    |
+| **displayGobits**   | boolean   | no (default: true)  | When set at true return in Gobits (satoshis), if false, returns in GoByte    |
 
 Return : number

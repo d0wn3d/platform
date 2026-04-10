@@ -10,7 +10,7 @@ const constants = {
     rawchainlock: 'rawchainlock',
     rawchainlocksig: 'rawchainlocksig',
   },
-  DASHCORE_RPC_COMMANDS: {
+  GOBYTECORE_RPC_COMMANDS: {
     protx: {
       diff: 'diff',
     },

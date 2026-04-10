@@ -1,7 +1,7 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 const { expect } = require('chai');
 
-const { signStateTransition } = require('dash/build/SDK/Client/Platform/signStateTransition');
+const { signStateTransition } = require('gobyte/build/src/SDK/Client/Platform/signStateTransition');
 
 const getIdentityFixture = require('../../../lib/test/fixtures/getIdentityFixture');
 const getDataContractFixture = require('../../../lib/test/fixtures/getDataContractFixture');
@@ -14,19 +14,11 @@ const {
     StateTransitionBroadcastError,
   },
   PlatformProtocol: {
-    InvalidDocumentTypeError,
+    ConsensusErrors: {
+      InvalidDocumentTypeError,
+    },
   },
-} = Dash;
-
-const getDocumentObject = (document) => {
-  const documentObject = document.toObject();
-
-  // Delete createdAt and updatedAt fields because they could vary slightly
-  delete documentObject.$createdAt;
-  delete documentObject.$updatedAt;
-
-  return documentObject;
-};
+} = GoByte;
 
 describe('Platform', () => {
   describe('Document', function main() {
@@ -38,33 +30,28 @@ describe('Platform', () => {
     let document;
 
     before(async () => {
-      client = await createClientWithFundedWallet(101000000); // 1 Dash
+      client = await createClientWithFundedWallet(1010000);
 
-      identity = await client.platform.identities.register(100000000);
+      identity = await client.platform.identities.register(1000000);
 
       // Additional wait time to mitigate testnet latency
       await waitForSTPropagated();
 
-      const identityNonce = await client.platform
-        .nonceManager.bumpIdentityNonce(identity.getId());
-      dataContractFixture = await getDataContractFixture(identityNonce, identity.getId());
+      dataContractFixture = getDataContractFixture(identity.getId());
 
       await client.platform.contracts.publish(dataContractFixture, identity);
 
       // Additional wait time to mitigate testnet latency
       await waitForSTPropagated();
 
-      client.getApps()
-        .set('customContracts', {
-          contractId: dataContractFixture.getId(),
-          contract: dataContractFixture,
-        });
+      client.getApps().set('customContracts', {
+        contractId: dataContractFixture.getId(),
+        contract: dataContractFixture,
+      });
     });
 
-    beforeEach(async () => {
-      const identityNonce = await client.platform
-        .nonceManager.bumpIdentityNonce(identity.getId());
-      dataContractFixture = await getDataContractFixture(identityNonce, identity.getId());
+    beforeEach(() => {
+      dataContractFixture = getDataContractFixture(identity.getId());
     });
 
     after(async () => {
@@ -73,21 +60,17 @@ describe('Platform', () => {
       }
     });
 
-    it('should fail to create new document with an unknown type', async () => {
+    it('should fail to create new document with an unknown type', async function it() {
       // Add undefined document type for
-      client.getApps()
-        .get('customContracts')
-        .contract
-        .setDocumentSchema('undefinedType', {
-          type: 'object',
-          properties: {
-            name: {
-              type: 'string',
-              position: 0,
-            },
+      client.getApps().get('customContracts').contract.documents.undefinedType = {
+        type: 'object',
+        properties: {
+          name: {
+            type: 'string',
           },
-          additionalProperties: false,
-        });
+        },
+        additionalProperties: false,
+      };
 
       const newDocument = await client.platform.documents.create(
         'customContracts.undefinedType',
@@ -96,6 +79,13 @@ describe('Platform', () => {
           name: 'anotherName',
         },
       );
+
+      // mock validateBasic to skip validation in SDK
+      this.sinon.stub(client.platform.dpp.stateTransition, 'validateBasic');
+
+      client.platform.dpp.stateTransition.validateBasic.returns({
+        isValid: () => true,
+      });
 
       let broadcastError;
 
@@ -107,20 +97,12 @@ describe('Platform', () => {
         broadcastError = e;
       }
 
-      expect(broadcastError)
-        .to
-        .be
-        .an
-        .instanceOf(StateTransitionBroadcastError);
-      expect(broadcastError.getCause())
-        .to
-        .be
-        .an
-        .instanceOf(InvalidDocumentTypeError);
+      expect(broadcastError).to.be.an.instanceOf(StateTransitionBroadcastError);
+      expect(broadcastError.getCause()).to.be.an.instanceOf(InvalidDocumentTypeError);
     });
 
     it('should fail to create a new document with an unknown owner', async () => {
-      const unknownIdentity = await getIdentityFixture();
+      const unknownIdentity = getIdentityFixture();
 
       document = await client.platform.documents.create(
         'customContracts.niceDocument',
@@ -140,14 +122,10 @@ describe('Platform', () => {
         broadcastError = e;
       }
 
-      expect(broadcastError)
-        .to
-        .exist();
-      expect(broadcastError.message)
-        .to
-        .equal(
-          `Identity with ID ${unknownIdentity.getId()} is not associated with wallet, or it's not synced`,
-        );
+      expect(broadcastError).to.exist();
+      expect(broadcastError.message).to.equal(
+        `Identity with ID ${unknownIdentity.getId()} is not associated with wallet, or it's not synced`,
+      );
     });
 
     it('should fail to create a document that violates unique index constraint', async () => {
@@ -190,16 +168,9 @@ describe('Platform', () => {
         broadcastError = e;
       }
 
-      expect(broadcastError)
-        .to
-        .exist();
-      expect(broadcastError.code)
-        .to
-        .be
-        .equal(40105);
-      expect(broadcastError.message)
-        .to
-        .match(/Document \w* has duplicate unique properties \["\$ownerId", "firstName"] with other documents/);
+      expect(broadcastError).to.exist();
+      expect(broadcastError.code).to.be.equal(4009);
+      expect(broadcastError.message).to.match(/Document \w* has duplicate unique properties \$ownerId, firstName with other documents/);
     });
 
     it('should be able to create new document', async () => {
@@ -226,31 +197,20 @@ describe('Platform', () => {
         { where: [['$id', '==', document.getId()]] },
       );
 
-      expect(fetchedDocument)
-        .to
-        .exist();
-
-      expect(fetchedDocument.getUpdatedAt())
-        .to.be.greaterThanOrEqual(document.getUpdatedAt());
-      expect(fetchedDocument.getCreatedAt())
-        .to.be.greaterThanOrEqual(document.getCreatedAt());
-
-      expect(getDocumentObject(document)).to.deep.equal(getDocumentObject(fetchedDocument));
-      expect(fetchedDocument.getUpdatedAt()).to.be.deep.equal(fetchedDocument.getCreatedAt());
+      expect(fetchedDocument).to.exist();
+      expect(document.toObject()).to.deep.equal(fetchedDocument.toObject());
+      expect(fetchedDocument.getUpdatedAt().getTime())
+        .to.be.equal(fetchedDocument.getCreatedAt().getTime());
     });
 
     it('should be able to fetch created document by created timestamp', async () => {
       const [fetchedDocument] = await client.platform.documents.get(
         'customContracts.indexedDocument',
-        {
-          where: [['$createdAt', '>', document.getCreatedAt()
-            .getTime()]],
-          orderBy: [['$createdAt', 'desc']],
-        },
+        { where: [['$createdAt', '==', document.getCreatedAt().getTime()]] },
       );
 
       expect(fetchedDocument).to.exist();
-      expect(getDocumentObject(document)).to.deep.equal(getDocumentObject(fetchedDocument));
+      expect(document.toObject()).to.deep.equal(fetchedDocument.toObject());
     });
 
     it('should be able to update document', async () => {
@@ -268,19 +228,14 @@ describe('Platform', () => {
       // Additional wait time to mitigate testnet latency
       await waitForSTPropagated();
 
-      const [fetchedDocument] = await client.platform
-        .documents.get(
-          'customContracts.indexedDocument',
-          { where: [['$id', '==', document.getId()]] },
-        );
+      const [fetchedDocument] = await client.platform.documents.get(
+        'customContracts.indexedDocument',
+        { where: [['$id', '==', document.getId()]] },
+      );
 
-      expect(fetchedDocument.get('firstName'))
-        .to
-        .equal('updatedName');
-      expect(fetchedDocument.getUpdatedAt())
-        .to
-        .be
-        .greaterThan(fetchedDocument.getCreatedAt());
+      expect(fetchedDocument.get('firstName')).to.equal('updatedName');
+      expect(fetchedDocument.getUpdatedAt().getTime())
+        .to.be.greaterThan(fetchedDocument.getCreatedAt().getTime());
     });
 
     it.skip('should be able to prove that a document was updated', async () => {
@@ -300,12 +255,9 @@ describe('Platform', () => {
 
       documentsBatchTransition.transitions[0].data.firstName = 'nameToProve';
       documentsBatchTransition.transitions[0].updatedAt = new Date();
-      documentsBatchTransition.transitions[0].revision += BigInt(1);
+      documentsBatchTransition.transitions[0].revision += 1;
       const signedTransition = await signStateTransition(
-        client.platform,
-        documentsBatchTransition,
-        identity,
-        1,
+        client.platform, documentsBatchTransition, identity, 1,
       );
 
       const proof = await client.platform.broadcastStateTransition(signedTransition);
@@ -313,57 +265,54 @@ describe('Platform', () => {
       // Additional wait time to mitigate testnet latency
       await waitForSTPropagated();
 
-      expect(proof.rootTreeProof)
-        .to
-        .be
-        .an
-        .instanceof(Uint8Array);
-      expect(proof.rootTreeProof.length)
-        .to
-        .be
-        .greaterThan(0);
+      expect(proof.rootTreeProof).to.be.an.instanceof(Uint8Array);
+      expect(proof.rootTreeProof.length).to.be.greaterThan(0);
 
-      expect(proof.storeTreeProofs)
-        .to
-        .exist();
-      expect(proof.storeTreeProofs.documentsProof)
-        .to
-        .be
-        .an
-        .instanceof(Uint8Array);
-      expect(proof.storeTreeProofs.documentsProof.length)
-        .to
-        .be
-        .greaterThan(0);
+      expect(proof.storeTreeProofs).to.exist();
+      expect(proof.storeTreeProofs.documentsProof).to.be.an.instanceof(Uint8Array);
+      expect(proof.storeTreeProofs.documentsProof.length).to.be.greaterThan(0);
 
-      expect(proof.quorumHash)
-        .to
-        .be
-        .an
-        .instanceof(Uint8Array);
-      expect(proof.quorumHash.length)
-        .to
-        .be
-        .equal(32);
+      expect(proof.signatureLLMQHash).to.be.an.instanceof(Uint8Array);
+      expect(proof.signatureLLMQHash.length).to.be.equal(32);
 
-      expect(proof.signature)
-        .to
-        .be
-        .an
-        .instanceof(Uint8Array);
-      expect(proof.signature.length)
-        .to
-        .be
-        .equal(96);
+      expect(proof.signature).to.be.an.instanceof(Uint8Array);
+      expect(proof.signature.length).to.be.equal(96);
+    });
 
-      expect(proof.round)
-        .to
-        .be
-        .a('number');
-      expect(proof.round)
-        .to
-        .be
-        .greaterThanOrEqual(0);
+    it('should fail to update document with timestamp in violated time frame', async () => {
+      const [storedDocument] = await client.platform.documents.get(
+        'customContracts.indexedDocument',
+        { where: [['$id', '==', document.getId()]] },
+      );
+
+      const updatedAt = storedDocument.getUpdatedAt();
+
+      updatedAt.setMinutes(updatedAt.getMinutes() - 10);
+
+      let broadcastError;
+
+      const documentsBatchTransition = await client.platform.documents.broadcast({
+        replace: [storedDocument],
+      }, identity);
+
+      // Additional wait time to mitigate testnet latency
+      await waitForSTPropagated();
+
+      documentsBatchTransition.transitions[0].updatedAt = updatedAt;
+      documentsBatchTransition.transitions[0].revision += 1;
+      const signedTransition = await signStateTransition(
+        client.platform, documentsBatchTransition, identity, 1,
+      );
+
+      try {
+        await client.platform.broadcastStateTransition(signedTransition);
+      } catch (e) {
+        broadcastError = e;
+      }
+
+      expect(broadcastError).to.exist();
+      expect(broadcastError.code).to.be.equal(4008);
+      expect(broadcastError.message).to.match(/Document \w* updatedAt timestamp .* are out of block time window from .* and .*/);
     });
 
     it('should be able to delete a document', async () => {
@@ -378,10 +327,38 @@ describe('Platform', () => {
         { where: [['$id', '==', document.getId()]] },
       );
 
-      expect(storedDocument)
-        .to
-        .not
-        .exist();
+      expect(storedDocument).to.not.exist();
+    });
+
+    it('should fail to create a new document with timestamp in violated time frame', async () => {
+      document = await client.platform.documents.create(
+        'customContracts.indexedDocument',
+        identity,
+        {
+          firstName: 'myName',
+          lastName: 'lastName',
+        },
+      );
+
+      const createdAt = document.getCreatedAt();
+
+      createdAt.setMinutes(createdAt.getMinutes() - 10);
+
+      document.setUpdatedAt(createdAt);
+
+      let broadcastError;
+
+      try {
+        await client.platform.documents.broadcast({
+          create: [document],
+        }, identity);
+      } catch (e) {
+        broadcastError = e;
+      }
+
+      expect(broadcastError).to.exist();
+      expect(broadcastError.message).to.match(/Document \w* createdAt timestamp .* are out of block time window from .* and .*/);
+      expect(broadcastError.code).to.be.equal(4008);
     });
   });
 });

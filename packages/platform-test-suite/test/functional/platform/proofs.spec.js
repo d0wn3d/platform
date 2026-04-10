@@ -1,11 +1,12 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 const { MerkleProof, MerkleTree } = require('js-merkle');
 const {
   contractId: dpnsContractId,
   ownerId: dpnsOwnerId,
-} = require('@dashevo/dpns-contract/lib/systemIds');
+} = require('@gobyteevo/dpns-contract/lib/systemIds');
 
 const generateRandomIdentifier = require('../../../lib/test/utils/generateRandomIdentifier');
+const hashFunction = require('../../../lib/proofHashFunction');
 const testProofStructure = require('../../../lib/test/testProofStructure');
 // const parseStoreTreeProof = require('../../../lib/parseStoreTreeProof');
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
@@ -17,45 +18,46 @@ const {
   PlatformProtocol: {
     Identifier,
   },
-} = Dash;
+} = GoByte;
 
 function executeProof() {
 
 }
 
-// TODO: Fix test to be running in Browser
-
 describe('Platform', () => {
   describe('Proofs', () => {
     let blake3;
-    let dashClient;
+    let gobyteClient;
     let contractId;
 
     before(async () => {
-      dashClient = await createClientWithFundedWallet(1000000);
+      await hashFunction.init();
+      blake3 = hashFunction.hashFunction;
 
-      await dashClient.platform.initialize();
+      gobyteClient = await createClientWithFundedWallet(200000);
+
+      await gobyteClient.platform.initialize();
 
       contractId = Identifier.from(dpnsContractId);
     });
 
     after(() => {
-      if (dashClient) {
-        dashClient.disconnect();
-      }
+      gobyteClient.disconnect();
     });
 
     describe('Merkle Proofs', () => {
       describe('Data Contract', () => {
         it('should be able to get and verify proof that data contract exists with getIdentity', async () => {
-          const dataContractResponseWithProof = await dashClient.getDAPIClient()
-            .platform.getDataContract(contractId, { prove: true });
+          const dataContractResponseWithProof = await gobyteClient.getDAPIClient()
+            .platform.getDataContract(
+              contractId, { prove: true },
+            );
 
-          // const dataContractResponse = await dashClient.getDAPIClient().platform.getDataContract(
+          // const dataContractResponse = await gobyteClient.getDAPIClient().platform.getDataContract(
           //   contractId,
           // );
 
-          // const dataContract = await dashClient.platform.dpp
+          // const dataContract = await gobyteClient.platform.dpp
           //   .dataContract.createFromBuffer(dataContractResponse.getDataContract());
 
           const fullProof = dataContractResponseWithProof.getProof();
@@ -68,7 +70,7 @@ describe('Platform', () => {
           //
           // expect(parsedStoreTreeProof.values.length).to.be.equal(1);
           //
-          // const restoredDataContract = await dashClient.platform.dpp
+          // const restoredDataContract = await gobyteClient.platform.dpp
           //   .dataContract.createFromBuffer(parsedStoreTreeProof.values[0]);
           //
           // expect(restoredDataContract.toObject()).to.be.deep.equal(dataContract.toObject());
@@ -87,20 +89,20 @@ describe('Platform', () => {
           // const recoveredDataContractBuffer = verificationResult[0];
           // expect(recoveredDataContractBuffer).to.be.an.instanceof(Uint8Array);
           //
-          // const recoveredDataContract = await dashClient.platform.dpp
+          // const recoveredDataContract = await gobyteClient.platform.dpp
           //   .dataContract.createFromBuffer(recoveredDataContractBuffer);
           //
           // expect(recoveredDataContract.toObject()).to.be.deep.equal(dataContract.toObject());
         });
 
-        // TODO(rs-drive-abci): restore.
-        it.skip('should be able to verify proof that data contract does not exist', async () => {
+        it('should be able to verify proof that data contract does not exist', async () => {
           // The same as above, but for an identity id that doesn't exist
 
-          const dataContractId = await generateRandomIdentifier();
+          const dataContractId = generateRandomIdentifier();
 
-          const dataContractWithProof = await dashClient.getDAPIClient()
-            .platform.getDataContract(dataContractId, { prove: true });
+          const dataContractWithProof = await gobyteClient.getDAPIClient().platform.getDataContract(
+            dataContractId, { prove: true },
+          );
 
           const fullProof = dataContractWithProof.proof;
 
@@ -134,11 +136,11 @@ describe('Platform', () => {
           let identity8PublicKeyHash;
 
           before(async () => {
-            identityAtKey5 = await dashClient.platform.identities.register(230000);
+            identityAtKey5 = await gobyteClient.platform.identities.register(10000);
 
-            identityAtKey6 = await dashClient.platform.identities.register(230000);
+            identityAtKey6 = await gobyteClient.platform.identities.register(10000);
 
-            identityAtKey8 = await dashClient.platform.identities.register(230000);
+            identityAtKey8 = await gobyteClient.platform.identities.register(10000);
 
             // await waitForBalanceToChange(walletAccount);
 
@@ -152,8 +154,9 @@ describe('Platform', () => {
           it('should be able to get and verify proof that identity exists with getIdentity', async () => {
             identity = identityAtKey5;
 
-            const identityProof = await dashClient.getDAPIClient()
-              .platform.getIdentity(identity.getId(), { prove: true });
+            const identityProof = await gobyteClient.getDAPIClient().platform.getIdentity(
+              identity.getId(), { prove: true },
+            );
 
             const fullProof = identityProof.proof;
 
@@ -163,7 +166,7 @@ describe('Platform', () => {
             //
             // const parsedStoreTreeProof = parseStoreTreeProof(identitiesProofBuffer);
             //
-            // const parsedIdentity = dashClient.platform.dpp
+            // const parsedIdentity = gobyteClient.platform.dpp
             //   .identity.createFromBuffer(parsedStoreTreeProof.values[0]);
             // expect(identity.getId()).to.be.deep.equal(parsedIdentity.getId());
             //
@@ -181,7 +184,7 @@ describe('Platform', () => {
             // const recoveredIdentityBuffer = verificationResult[0];
             // expect(recoveredIdentityBuffer).to.be.an.instanceof(Uint8Array);
             //
-            // const recoveredIdentity = dashClient.platform.dpp
+            // const recoveredIdentity = gobyteClient.platform.dpp
             //   .identity.createFromBuffer(recoveredIdentityBuffer);
             //
             // // Deep equal won't work in this case, because identity returned by the register
@@ -194,10 +197,11 @@ describe('Platform', () => {
 
           it('should be able to verify proof that identity does not exist', async () => {
             // The same as above, but for an identity id that doesn't exist
-            const fakeIdentityId = await generateRandomIdentifier();
+            const fakeIdentityId = generateRandomIdentifier();
 
-            const identityProof = await dashClient.getDAPIClient()
-              .platform.getIdentity(fakeIdentityId, { prove: true });
+            const identityProof = await gobyteClient.getDAPIClient().platform.getIdentity(
+              fakeIdentityId, { prove: true },
+            );
 
             const fullProof = identityProof.proof;
 
@@ -210,7 +214,7 @@ describe('Platform', () => {
             //
             // const identitiesFromProof = parsedStoreTreeProof.values;
             //
-            // const valueIds = identitiesFromProof.map((identityValue) => dashClient.platform.dpp
+            // const valueIds = identitiesFromProof.map((identityValue) => gobyteClient.platform.dpp
             //   .identity.createFromBuffer(identityValue).getId().toString('hex'));
             //
             // // The proof will contain left and right values to the empty place
@@ -232,8 +236,7 @@ describe('Platform', () => {
             // expect(verificationResult[0]).to.be.null();
           });
 
-          // eslint-disable-next max-len
-          it.skip('should be able to verify that multiple identities exist with getIdentitiesByPublicKeyHashes', async () => {
+          it('should be able to verify that multiple identities exist with getIdentitiesByPublicKeyHashes', async () => {
             const publicKeyHashes = [
               identity6PublicKeyHash,
               nonIncludedIdentityPubKeyHash,
@@ -242,8 +245,10 @@ describe('Platform', () => {
 
             /* Requesting identities by public key hashes and verifying the structure */
 
-            const identityProof = await dashClient.getDAPIClient().platform
-              .getIdentitiesByPublicKeyHashes(publicKeyHashes, { prove: true });
+            const identityProof = await gobyteClient.getDAPIClient().platform
+              .getIdentitiesByPublicKeyHashes(
+                publicKeyHashes, { prove: true },
+              );
 
             const fullProof = identityProof.proof;
 
@@ -260,7 +265,7 @@ describe('Platform', () => {
             // // Existing identities should be in the identitiesProof, as it also serves
             // // as an inclusion proof
             // const restoredIdentities = parsedIdentitiesStoreTreeProof.values.map(
-            //   (identityBuffer) => dashClient.platform.dpp.identity.createFromBuffer(
+            //   (identityBuffer) => gobyteClient.platform.dpp.identity.createFromBuffer(
             //     identityBuffer,
             //   ),
             // );
@@ -329,10 +334,10 @@ describe('Platform', () => {
             // expect(firstRecoveredIdentityBuffer).to.be.an.instanceof(Uint8Array);
             // expect(secondRecoveredIdentityBuffer).to.be.an.instanceof(Uint8Array);
             //
-            // const firstRecoveredIdentity = dashClient.platform.dpp
+            // const firstRecoveredIdentity = gobyteClient.platform.dpp
             //   .identity.createFromBuffer(firstRecoveredIdentityBuffer);
             //
-            // const secondRecoveredIdentity = dashClient.platform.dpp
+            // const secondRecoveredIdentity = gobyteClient.platform.dpp
             //   .identity.createFromBuffer(secondRecoveredIdentityBuffer);
             //
             // // Deep equal won't work in this case, because identity returned by the register
@@ -382,9 +387,9 @@ describe('Platform', () => {
         // the original root tree from it. Then we can get the root from that tree and use it
         // as a reference root when verifying the root tree proof.
 
-        const dapiClient = await dashClient.getDAPIClient();
+        const dapiClient = await gobyteClient.getDAPIClient();
         const identityId = Identifier.from(dpnsOwnerId);
-        const identity = await dashClient.platform.identities.get(identityId);
+        const identity = await gobyteClient.platform.identities.get(identityId);
 
         const [
           identityResponse,
@@ -398,24 +403,23 @@ describe('Platform', () => {
             where: [['$id', '==', identityId]],
             prove: true,
           }),
-          dapiClient.platform.getIdentitiesByPublicKeyHashes([
-            identity.getPublicKeyById(0).getData()], { prove: true }),
+          dapiClient.platform.getIdentitiesByPublicKeyHashes(
+            [identity.getPublicKeyById(0).getData()], { prove: true },
+          ),
         ]);
 
         const identityProof = MerkleProof.fromBuffer(
-          identityResponse.proof.rootTreeProof,
-          'fake_blake3',
+          identityResponse.proof.rootTreeProof, blake3,
         );
         const contractsProof = MerkleProof.fromBuffer(
-          contractsResponse.proof.rootTreeProof,
-          'fake_blake3',
+          contractsResponse.proof.rootTreeProof, blake3,
         );
         const documentsProof = MerkleProof.fromBuffer(
-          documentsResponse.proof.rootTreeProof,
-          'fake_blake3',
+          documentsResponse.proof.rootTreeProof, blake3,
         );
-        const identitiesByPublicKeyHashesProof = MerkleProof
-          .fromBuffer(identitiesByPublicKeyHashesResponse.proof.rootTreeProof, 'fake_blake3');
+        const identitiesByPublicKeyHashesProof = MerkleProof.fromBuffer(
+          identitiesByPublicKeyHashesResponse.proof.rootTreeProof, blake3,
+        );
 
         const { rootHash: identityLeaf } = executeProof(
           identityResponse.proof.storeTreeProofs.getIdentitiesProof(),

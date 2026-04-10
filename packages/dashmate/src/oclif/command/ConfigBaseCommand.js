@@ -1,25 +1,19 @@
-import { asValue } from 'awilix';
-import { Flags } from '@oclif/core';
-import ConfigIsNotPresentError from '../../config/errors/ConfigIsNotPresentError.js';
-import BaseCommand from './BaseCommand.js';
+const { Flags } = require('@oclif/core');
+
+const { asValue } = require('awilix');
+
+const BaseCommand = require('./BaseCommand');
+const ConfigIsNotPresentError = require('../../config/errors/ConfigIsNotPresentError');
 
 /**
  * @abstract
  */
-export default class ConfigBaseCommand extends BaseCommand {
-  static flags = {
-    config: Flags.string({
-      description: 'configuration name to use',
-      default: null,
-    }),
-    ...BaseCommand.flags,
-  };
-
+class GroupBaseCommand extends BaseCommand {
   async run() {
     const configFile = this.container.resolve('configFile');
 
     let configName;
-    if (this.parsedFlags.config) {
+    if (this.parsedFlags.config !== null) {
       if (!configFile.isConfigExists(this.parsedFlags.config)) {
         throw new ConfigIsNotPresentError(this.parsedFlags.config);
       }
@@ -29,11 +23,7 @@ export default class ConfigBaseCommand extends BaseCommand {
       const defaultConfigName = configFile.getDefaultConfigName();
 
       if (defaultConfigName === null) {
-        throw new Error(`Default config is not set.
-
-You probably need to set up a node with the 'dashmate setup' command first.
-
-You can also use the '--config' option, or set the default config with 'dashmate config default'`);
+        throw new Error('Default config is not set. Please use \'--config\' option or set default config');
       }
 
       if (!configFile.isConfigExists(defaultConfigName)) {
@@ -49,6 +39,22 @@ You can also use the '--config' option, or set the default config with 'dashmate
       config: asValue(config),
     });
 
+    const renderServiceTemplates = this.container.resolve('renderServiceTemplates');
+    const writeServiceConfigs = this.container.resolve('writeServiceConfigs');
+
+    const serviceConfigFiles = renderServiceTemplates(config);
+    writeServiceConfigs(config.getName(), serviceConfigFiles);
+
     return super.run();
   }
 }
+
+GroupBaseCommand.flags = {
+  config: Flags.string({
+    description: 'configuration name to use',
+    default: null,
+  }),
+  ...BaseCommand.flags,
+};
+
+module.exports = GroupBaseCommand;

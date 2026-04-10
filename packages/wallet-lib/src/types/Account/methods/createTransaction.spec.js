@@ -1,6 +1,6 @@
 const _ = require('lodash');
 const { expect } = require('chai');
-const { HDPrivateKey, Transaction } = require('@dashevo/dashcore-lib');
+const { HDPrivateKey, Transaction } = require('@gobyteevo/gobytecore-lib');
 
 const createTransaction = require('./createTransaction');
 const FixtureTransport = require('../../../transport/FixtureTransport/FixtureTransport');
@@ -20,7 +20,7 @@ describe('Account - createTransaction', function suite() {
   this.timeout(10000);
   let mockWallet;
 
-  it('should warn on missing inputs', function () {
+  it('sould warn on missing inputs', function () {
     const self = getFixtureHDAccountWithStorage()
     self.getUTXOS = getUTXOS;
     self.getUnusedAddress = getUnusedAddress;
@@ -36,7 +36,7 @@ describe('Account - createTransaction', function suite() {
       satoshis: 1000,
       recipient: addressesFixtures.testnet.valid.yereyozxENB9jbhqpbg1coE5c39ExqLSaG.addr,
     };
-    const expectedException1 = 'An amount in dash or in satoshis is expected to create a transaction';
+    const expectedException1 = 'An amount in gobyte or in satoshis is expected to create a transaction';
     const expectedException2 = 'A recipient is expected to create a transaction';
     const expectedException3 = 'Error: utxosList must contain at least 1 utxo';
     expect(() => createTransaction.call(self, mockOpts1)).to.throw(expectedException1);

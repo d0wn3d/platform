@@ -1,24 +1,16 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Flags } from '@oclif/core';
-import ConfigBaseCommand from '../oclif/command/ConfigBaseCommand.js';
-import MuteOneLineError from '../oclif/errors/MuteOneLineError.js';
+const { Flags } = require('@oclif/core');
 
-export default class ResetCommand extends ConfigBaseCommand {
-  static description = 'Reset node data';
+const ConfigBaseCommand = require('../oclif/command/ConfigBaseCommand');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    hard: Flags.boolean({ description: 'reset config as well as services and data', default: false }),
-    force: Flags.boolean({ char: 'f', description: 'skip running services check', default: false }),
-    platform: Flags.boolean({ char: 'p', description: 'reset platform services and data only', default: false }),
-    verbose: Flags.boolean({ char: 'v', description: 'use verbose mode for output', default: false }),
-    'keep-data': Flags.boolean({ description: 'keep data', default: false }),
-  };
+const MuteOneLineError = require('../oclif/errors/MuteOneLineError');
 
+class ResetCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
+   * @param {isSystemConfig} isSystemConfig
    * @param {Config} config
    * @param {resetNodeTask} resetNodeTask
    *
@@ -30,72 +22,35 @@ export default class ResetCommand extends ConfigBaseCommand {
       verbose: isVerbose,
       hard: isHardReset,
       force: isForce,
-      platform: isPlatformOnlyReset,
-      'keep-data': keepData,
+      'platform-only': isPlatformOnlyReset,
     },
+    isSystemConfig,
     config,
     resetNodeTask,
   ) {
-    const tasks = new Listr(
-      [
-        {
-          enabled: (ctx) => !ctx.isForce,
-          task: async (ctx, task) => {
-            let message;
-            if (ctx.isHardReset) {
-              if (ctx.keepData) {
-                message = 'Are you sure you want to reset your node configuration? Data will be'
-                  + ' kept.';
-                if (ctx.isPlatformOnlyReset) {
-                  message = 'Are you sure you want to reset platform related configuration? Data'
-                    + ' will be kept';
-                }
-              } else {
-                message = 'Are you sure you want to reset your node data and configuration?';
-                if (ctx.isPlatformOnlyReset) {
-                  message = 'Are you sure you want to reset platform related data and configuration?';
-                }
-              }
-            } else if (ctx.keepData) {
-              message = 'Are you sure you want to reset docker containers?';
-              if (ctx.isPlatformOnlyReset) {
-                message = 'Are you sure you want to reset platform related docker containers?';
-              }
-            } else {
-              message = 'Are you sure you want to reset your node data?';
-              if (ctx.isPlatformOnlyReset) {
-                message = 'Are you sure you want to reset platform related data?';
-              }
-            }
+    if (isHardReset && !isSystemConfig(config.getName())) {
+      throw new Error(`Cannot hard reset non-system config "${config.getName()}"`);
+    }
 
-            const agreement = await task.prompt({
-              type: 'toggle',
-              name: 'confirm',
-              message,
-              enabled: 'Yes',
-              disabled: 'No',
-            });
+    if (!config.has('platform') && isPlatformOnlyReset) {
+      throw new Error('Cannot reset platform only if platform services are not enabled in config');
+    }
 
-            if (!agreement) {
-              throw new Error('Reset operation was declined');
-            }
-          },
-        },
-        {
-          title: `Reset ${config.getName()} node`,
-          task: () => resetNodeTask(config),
-        },
-      ],
+    const tasks = new Listr([
       {
-        renderer: isVerbose ? 'verbose' : 'default',
-        rendererOptions: {
-          showTimer: isVerbose,
-          clearOutput: false,
-          collapse: false,
-          showSubtasks: true,
-        },
+        title: `Reset ${config.getName()} node`,
+        task: () => resetNodeTask(config),
       },
-    );
+    ],
+    {
+      renderer: isVerbose ? 'verbose' : 'default',
+      rendererOptions: {
+        showTimer: isVerbose,
+        clearOutput: false,
+        collapse: false,
+        showSubtasks: true,
+      },
+    });
 
     try {
       await tasks.run({
@@ -103,10 +58,24 @@ export default class ResetCommand extends ConfigBaseCommand {
         isPlatformOnlyReset,
         isForce,
         isVerbose,
-        keepData,
       });
     } catch (e) {
       throw new MuteOneLineError(e);
     }
   }
 }
+
+ResetCommand.description = `Reset node data
+
+Reset node data
+`;
+
+ResetCommand.flags = {
+  ...ConfigBaseCommand.flags,
+  hard: Flags.boolean({ char: 'h', description: 'reset config as well as data', default: false }),
+  force: Flags.boolean({ char: 'f', description: 'skip running services check', default: false }),
+  'platform-only': Flags.boolean({ char: 'p', description: 'reset platform data only', default: false }),
+  verbose: Flags.boolean({ char: 'v', description: 'use verbose mode for output', default: false }),
+};
+
+module.exports = ResetCommand;

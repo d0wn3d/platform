@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 
 
 describe('Account - getBIP44Path', () => {

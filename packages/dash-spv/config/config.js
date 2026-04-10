@@ -1,4 +1,4 @@
-const DashUtil = require('@dashevo/dash-util');
+const GoByteUtil = require('@gobyteevo/gobyte-util');
 const utils = require('../lib/utils');
 
 module.exports = {
@@ -7,7 +7,7 @@ module.exports = {
     return utils.normalizeHeader({
       version: 1,
       previousblockhash: '0000000000000000000000000000000000000000000000000000000000000000',
-      merkleroot: DashUtil.nullHash.toString('hex'),
+      merkleroot: GoByteUtil.nullHash.toString('hex'),
       time: 1504510163,
       bits: '1fffffff',
       nonce: 2307,

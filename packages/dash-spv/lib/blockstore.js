@@ -1,6 +1,6 @@
 const levelup = require('levelup');
 const memdown = require('memdown');
-const dashcore = require('@dashevo/dashcore-lib');
+const gobytecore = require('@gobyteevo/gobytecore-lib');
 
 class BlockStore {
   constructor() {
@@ -9,7 +9,7 @@ class BlockStore {
       valueAsBuffer: false,
       valueEncoding: 'json',
     });
-    this.block = dashcore.BlockHeader;
+    this.block = gobytecore.BlockHeader;
   }
 
   put(header) {

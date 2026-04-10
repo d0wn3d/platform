@@ -1,19 +1,8 @@
 /**
  * @param {Object} coreAPI
- * @param {ZmqClient} coreZmqClient
  * @return {getBestBlockHash}
  */
-const getBestBlockHashFactory = (coreAPI, coreZmqClient) => {
-  let hash = null;
-
-  // Reset height on a new block, so it will be obtain again on a user request
-  coreZmqClient.on(
-    coreZmqClient.topics.hashblock,
-    () => {
-      hash = null;
-    },
-  );
-
+const getBestBlockHashFactory = (coreAPI) => {
   /**
    * Layer 1 endpoint
    * Returns block hash of the chaintip
@@ -21,11 +10,7 @@ const getBestBlockHashFactory = (coreAPI, coreZmqClient) => {
    * @return {Promise<string>} - latest block hash
    */
   async function getBestBlockHash() {
-    if (hash === null) {
-      hash = await coreAPI.getBestBlockHash();
-    }
-
-    return hash;
+    return coreAPI.getBestBlockHash();
   }
 
   return getBestBlockHash;

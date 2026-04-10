@@ -1,11 +1,11 @@
-const getDataContractFixture = require('@dashevo/wasm-dpp/lib/test/fixtures/getDataContractFixture');
+const getDataContractFixture = require('@gobyteevo/dpp/lib/test/fixtures/getDataContractFixture');
 const {
   v0: {
     GetDataContractResponse,
     ResponseMetadata,
     Proof: ProofResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const GetDataContractResponseClass = require('../../../../../lib/methods/platform/getDataContract/GetDataContractResponse');
 const getMetadataFixture = require('../../../../../lib/test/fixtures/getMetadataFixture');
@@ -20,9 +20,9 @@ describe('GetDataContractResponse', () => {
   let dataContractFixture;
   let proofFixture;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     metadataFixture = getMetadataFixture();
-    dataContractFixture = await getDataContractFixture();
+    dataContractFixture = getDataContractFixture();
     proofFixture = getProofFixture();
 
     getDataContractResponse = new GetDataContractResponseClass(
@@ -51,39 +51,31 @@ describe('GetDataContractResponse', () => {
 
     expect(dataContract).to.deep.equal(Buffer.alloc(0));
     expect(proof).to.be.an.instanceOf(Proof);
-    expect(proof.getGrovedbProof()).to.deep.equal(proofFixture.merkleProof);
-    expect(proof.getQuorumHash()).to.deep.equal(proofFixture.quorumHash);
+    expect(proof.getMerkleProof()).to.deep.equal(proofFixture.merkleProof);
+    expect(proof.getSignatureLLMQHash()).to.deep.equal(proofFixture.signatureLLMQHash);
     expect(proof.getSignature()).to.deep.equal(proofFixture.signature);
   });
 
   it('should create an instance from proto', () => {
-    const { GetDataContractResponseV0 } = GetDataContractResponse;
     const proto = new GetDataContractResponse();
+    proto.setDataContract(dataContractFixture.toBuffer());
 
     const metadata = new ResponseMetadata();
     metadata.setHeight(metadataFixture.height);
     metadata.setCoreChainLockedHeight(metadataFixture.coreChainLockedHeight);
-    metadata.setTimeMs(metadataFixture.timeMs);
-    metadata.setProtocolVersion(metadataFixture.protocolVersion);
 
-    proto.setV0(
-      new GetDataContractResponseV0()
-        .setDataContract(dataContractFixture.toBuffer())
-        .setMetadata(metadata),
-    );
+    proto.setMetadata(metadata);
 
     getDataContractResponse = GetDataContractResponseClass.createFromProto(proto);
     expect(getDataContractResponse).to.be.an.instanceOf(GetDataContractResponseClass);
     expect(getDataContractResponse.getDataContract()).to.deep.equal(dataContractFixture.toBuffer());
 
+    expect(getDataContractResponse.getMetadata())
+      .to.be.an.instanceOf(Metadata);
     expect(getDataContractResponse.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
+      .to.equal(metadataFixture.height);
     expect(getDataContractResponse.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(getDataContractResponse.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(getDataContractResponse.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
+      .to.equal(metadataFixture.coreChainLockedHeight);
 
     expect(getDataContractResponse.getProof()).to.equal(undefined);
   });
@@ -91,54 +83,43 @@ describe('GetDataContractResponse', () => {
   it('should create an instance with proof from proto', () => {
     const proofProto = new ProofResponse();
 
-    proofProto.setQuorumHash(proofFixture.quorumHash);
+    proofProto.setSignatureLlmqHash(proofFixture.signatureLLMQHash);
     proofProto.setSignature(proofFixture.signature);
-    proofProto.setGrovedbProof(proofFixture.merkleProof);
+    proofProto.setMerkleProof(proofFixture.merkleProof);
 
-    const { GetDataContractResponseV0 } = GetDataContractResponse;
     const proto = new GetDataContractResponse();
+
+    proto.setDataContract(undefined);
+    proto.setProof(proofProto);
 
     const metadata = new ResponseMetadata();
     metadata.setHeight(metadataFixture.height);
     metadata.setCoreChainLockedHeight(metadataFixture.coreChainLockedHeight);
-    metadata.setTimeMs(metadataFixture.timeMs);
-    metadata.setProtocolVersion(metadataFixture.protocolVersion);
 
-    proto.setV0(
-      new GetDataContractResponseV0()
-        .setDataContract(undefined)
-        .setMetadata(metadata)
-        .setProof(proofProto),
-    );
+    proto.setMetadata(metadata);
 
     getDataContractResponse = GetDataContractResponseClass.createFromProto(proto);
     expect(getDataContractResponse).to.be.an.instanceOf(GetDataContractResponseClass);
     expect(getDataContractResponse.getDataContract()).to.deep.equal(Buffer.alloc(0));
 
+    expect(getDataContractResponse.getMetadata())
+      .to.be.an.instanceOf(Metadata);
     expect(getDataContractResponse.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
+      .to.equal(metadataFixture.height);
     expect(getDataContractResponse.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(getDataContractResponse.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(getDataContractResponse.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
+      .to.equal(metadataFixture.coreChainLockedHeight);
 
     const proof = getDataContractResponse.getProof();
 
     expect(proof).to.be.an.instanceOf(Proof);
-    expect(proof.getGrovedbProof()).to.deep.equal(proofFixture.merkleProof);
-    expect(proof.getQuorumHash()).to.deep.equal(proofFixture.quorumHash);
+    expect(proof.getMerkleProof()).to.deep.equal(proofFixture.merkleProof);
+    expect(proof.getSignatureLLMQHash()).to.deep.equal(proofFixture.signatureLLMQHash);
     expect(proof.getSignature()).to.deep.equal(proofFixture.signature);
   });
 
   it('should throw InvalidResponseError if Metadata is not defined', () => {
-    const { GetDataContractResponseV0 } = GetDataContractResponse;
     const proto = new GetDataContractResponse();
-    proto.setV0(
-      new GetDataContractResponseV0()
-        .setDataContract(dataContractFixture.toBuffer()),
-    );
+    proto.setDataContract(dataContractFixture.toBuffer());
 
     try {
       getDataContractResponse = GetDataContractResponseClass.createFromProto(proto);
@@ -150,16 +131,12 @@ describe('GetDataContractResponse', () => {
   });
 
   it('should throw InvalidResponseError if DataContract is not defined', () => {
-    const { GetDataContractResponseV0 } = GetDataContractResponse;
     const proto = new GetDataContractResponse();
     const metadata = new ResponseMetadata();
     metadata.setHeight(metadataFixture.height);
     metadata.setCoreChainLockedHeight(metadataFixture.coreChainLockedHeight);
 
-    proto.setV0(
-      new GetDataContractResponseV0()
-        .setMetadata(metadata),
-    );
+    proto.setMetadata(metadata);
 
     try {
       getDataContractResponse = GetDataContractResponseClass.createFromProto(proto);

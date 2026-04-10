@@ -24,9 +24,6 @@ describe('JsonRpcTransport', () => {
 
     globalOptions = {
       retries: 0,
-      loggerOptions: {
-        identifier: '',
-      },
     };
 
     dapiAddressProviderMock = {
@@ -89,10 +86,8 @@ describe('JsonRpcTransport', () => {
       expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly(options);
       expect(jsonRpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
       expect(requestJsonRpcMock).to.be.calledOnceWithExactly(
-        dapiAddress.getProtocol(),
         dapiAddress.getHost(),
-        dapiAddress.getPort(),
-        dapiAddress.isSelfSignedCertificateAllowed(),
+        dapiAddress.getHttpPort(),
         method,
         params,
         { timeout: options.timeout },
@@ -116,10 +111,8 @@ describe('JsonRpcTransport', () => {
         expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly({});
         expect(jsonRpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
         expect(requestJsonRpcMock).to.be.calledOnceWithExactly(
-          dapiAddress.getProtocol(),
           dapiAddress.getHost(),
-          dapiAddress.getPort(),
-          dapiAddress.isSelfSignedCertificateAllowed(),
+          dapiAddress.getHttpPort(),
           method,
           params,
           {},
@@ -171,10 +164,8 @@ describe('JsonRpcTransport', () => {
         expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly({});
         expect(jsonRpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
         expect(requestJsonRpcMock).to.be.calledOnceWithExactly(
-          dapiAddress.getProtocol(),
           dapiAddress.getHost(),
-          dapiAddress.getPort(),
-          dapiAddress.isSelfSignedCertificateAllowed(),
+          dapiAddress.getHttpPort(),
           method,
           params,
           {},
@@ -213,10 +204,8 @@ describe('JsonRpcTransport', () => {
         expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly({});
         expect(jsonRpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
         expect(requestJsonRpcMock).to.be.calledOnceWithExactly(
-          dapiAddress.getProtocol(),
           dapiAddress.getHost(),
-          dapiAddress.getPort(),
-          dapiAddress.isSelfSignedCertificateAllowed(),
+          dapiAddress.getHttpPort(),
           method,
           {},
           {},
@@ -257,10 +246,8 @@ describe('JsonRpcTransport', () => {
         expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly(options);
         expect(jsonRpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
         expect(requestJsonRpcMock).to.be.calledOnceWithExactly(
-          dapiAddress.getProtocol(),
           dapiAddress.getHost(),
-          dapiAddress.getPort(),
-          dapiAddress.isSelfSignedCertificateAllowed(),
+          dapiAddress.getHttpPort(),
           method,
           params,
           { timeout: options.timeout },

@@ -2,7 +2,7 @@
  *  Store all started docker container IDs
  */
 
-export default class StartedContainers {
+class StartedContainers {
   constructor() {
     this.containers = new Set();
   }
@@ -25,3 +25,5 @@ export default class StartedContainers {
     return [...this.containers];
   }
 }
+
+module.exports = StartedContainers;

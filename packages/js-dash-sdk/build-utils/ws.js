@@ -1,10 +1,8 @@
-/* eslint-disable no-undef */
-
 /**
  * WebSocket shim for webpack browser builds
  */
 
-let ws;
+var ws;
 
 if (typeof WebSocket !== 'undefined') {
   ws = WebSocket;

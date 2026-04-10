@@ -1,26 +1,14 @@
-/* eslint-disable no-console */
-import { Listr } from 'listr2';
-import { MIN_BLOCKS_BEFORE_DKG } from '../../constants.js';
-import waitForDKGWindowPass from '../../core/quorum/waitForDKGWindowPass.js';
+const { Listr } = require('listr2');
 
 /**
  * @param {DockerCompose} dockerCompose
  * @param {createRpcClient} createRpcClient
- * @param {getConnectionHost} getConnectionHost
- * @param {getConfigProfiles} getConfigProfiles
  * @return {stopNodeTask}
  */
-export default function stopNodeTaskFactory(
+function stopNodeTaskFactory(
   dockerCompose,
   createRpcClient,
-  getConnectionHost,
-  getConfigProfiles,
 ) {
-  function selectPlatformProfiles(config, options) {
-    return getConfigProfiles(config, options)
-      .filter((profile) => profile.startsWith('platform'));
-  }
-
   /**
    * Stop node
    * @typedef stopNodeTask
@@ -33,58 +21,36 @@ export default function stopNodeTaskFactory(
       {
         title: 'Check node is running',
         skip: (ctx) => ctx.isForce,
-        task: async (ctx) => {
-          const profiles = ctx.platformOnly
-            ? selectPlatformProfiles(config, { includeAll: true })
-            : [];
-
-          if (!await dockerCompose.isNodeRunning(config, { profiles })) {
+        task: async () => {
+          if (!await dockerCompose.isServiceRunning(config.toEnvs())) {
             throw new Error('Node is not running');
           }
         },
       },
       {
-        title: 'Check node is participating in DKG',
-        enabled: (ctx) => config.get('core.masternode.enable') && !ctx.isForce && !ctx.isSafe && !ctx.platformOnly,
+        title: 'Save core node time',
+        enabled: () => config.get('group') === 'local',
+        skip: (ctx) => ctx.isForce,
         task: async () => {
           const rpcClient = createRpcClient({
             port: config.get('core.rpc.port'),
-            user: 'dashmate',
-            pass: config.get('core.rpc.users.dashmate.password'),
-            host: await getConnectionHost(config, 'core', 'core.rpc.host'),
+            user: config.get('core.rpc.user'),
+            pass: config.get('core.rpc.password'),
           });
 
-          const { result: dkgInfo } = await rpcClient.quorum('dkginfo');
-          const { next_dkg: nextDkg } = dkgInfo;
+          const { result: { mediantime } } = await rpcClient.getBlockchainInfo();
 
-          if (nextDkg <= MIN_BLOCKS_BEFORE_DKG) {
-            throw new Error('Your node is currently participating in DKG exchange session and '
-              + 'stopping it right now may result in PoSE ban. Try again later, or continue with --force or --safe flags');
-          }
+          config.set('core.miner.mediantime', mediantime);
         },
-      },
-      {
-        title: 'Wait for DKG window to pass',
-        enabled: (ctx) => config.get('core.masternode.enable') && !ctx.isForce && ctx.isSafe && !ctx.platformOnly,
-        task: async () => waitForDKGWindowPass(createRpcClient({
-          port: config.get('core.rpc.port'),
-          user: 'dashmate',
-          pass: config.get('core.rpc.users.dashmate.password'),
-          host: await getConnectionHost(config, 'core', 'core.rpc.host'),
-        })),
       },
       {
         title: `Stopping ${config.getName()} node`,
-        task: async (ctx) => {
-          const profiles = ctx.platformOnly
-            ? selectPlatformProfiles(config, { includeAll: true })
-            : [];
-
-          await dockerCompose.stop(config, { profiles });
-        },
+        task: async () => dockerCompose.stop(config.toEnvs()),
       },
     ]);
   }
 
   return stopNodeTask;
 }
+
+module.exports = stopNodeTaskFactory;

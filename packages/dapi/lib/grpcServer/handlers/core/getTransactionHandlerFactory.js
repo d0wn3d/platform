@@ -2,9 +2,9 @@ const {
   v0: {
     GetTransactionResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 const {
   server: {
@@ -13,7 +13,7 @@ const {
       NotFoundGrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 /**
  * @param {CoreRpcClient} coreRPCClient
@@ -54,19 +54,8 @@ function getTransactionHandlerFactory(coreRPCClient) {
 
     response.setTransaction(transaction.toBuffer());
     response.setBlockHash(blockHash);
-
-    // The height is -1 if transaction is not in the block yet.
-    // Do not set it in this case since Protobuf expects uint32
-    if (rawTransaction.height >= 0) {
-      response.setHeight(rawTransaction.height);
-    }
-
-    // Set confirmations might not be present in Core RPC response
-    // Double check it just in case
-    if (rawTransaction.confirmations >= 0) {
-      response.setConfirmations(rawTransaction.confirmations);
-    }
-
+    response.setHeight(rawTransaction.height);
+    response.setConfirmations(rawTransaction.confirmations);
     response.setIsInstantLocked(rawTransaction.instantlock_internal);
     response.setIsChainLocked(rawTransaction.chainlock);
 

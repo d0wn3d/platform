@@ -1,20 +1,20 @@
 ## Wallet-lib
 
-[![NPM Version](https://img.shields.io/npm/v/@dashevo/wallet-lib)](https://www.npmjs.com/package/@dashevo/wallet-lib)
-[![Build Status](https://github.com/dashpay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/dashpay/platform/actions/workflows/release.yml)
-[![Release Date](https://img.shields.io/github/release-date/dashpay/platform)](https://github.com/dashpay/platform/releases/latest)
+[![NPM Version](https://img.shields.io/npm/v/@gobyteevo/wallet-lib)](https://www.npmjs.com/package/@gobyteevo/wallet-lib)
+[![Build Status](https://github.com/gobytepay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/gobytepay/platform/actions/workflows/release.yml)
+[![Release Date](https://img.shields.io/github/release-date/gobytepay/platform)](https://github.com/gobytepay/platform/releases/latest)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen)](https://github.com/RichardLitt/standard-readme)
 
-A pure and extensible JavaScript Wallet Library for Dash
+A pure and extensible JavaScript Wallet Library for GoByte
 
-### What it is 
+### What it is
 
 Wallet-lib provides all the wallet features needed for node and browser usage.
-From being able to display an account balance, to paying to another address, passing by the need to automate back-end task related to a cold-storage.  
+From being able to display an account balance, to paying to another address, passing by the need to automate back-end task related to a cold-storage.
 
-Wallet-lib allows you to easily work with Wallets/Accounts for HDWallets, or from just a single private key.  
-It also allows you to monitor public keys and HDPubKey.  
-You might also wish to create your own set of plugins or your own coin selection logic.  
+Wallet-lib allows you to easily work with Wallets/Accounts for HDWallets, or from just a single private key.
+It also allows you to monitor public keys and HDPubKey.
+You might also wish to create your own set of plugins or your own coin selection logic.
 
 ### Install
 
@@ -22,18 +22,18 @@ You might also wish to create your own set of plugins or your own coin selection
 
 In order to use this library in Node, you will need to add it to your project as a dependency.
 
-Having [NodeJS](https://nodejs.org/) installed, just type in your terminal : 
+Having [NodeJS](https://nodejs.org/) installed, just type in your terminal :
 
 ```sh
-npm install @dashevo/wallet-lib
+npm install @gobyteevo/wallet-lib
 ```
 
 ### CDN Standalone
 
-For browser usage, you can also directly rely on unpkg :  
+For browser usage, you can also directly rely on unpkg :
 
 ```
-<script src="https://unpkg.com/@dashevo/wallet-lib"></script>
+<script src="https://unpkg.com/@gobyteevo/wallet-lib"></script>
 ```
 
 ## Usage
@@ -41,7 +41,7 @@ For browser usage, you can also directly rely on unpkg :
 In your file, where you want to execute it :
 
 ```js
-const { Wallet, EVENTS } = require('@dashevo/wallet-lib');
+const { Wallet, EVENTS } = require('@gobyteevo/wallet-lib');
 
 const wallet = new Wallet();
 
@@ -80,4 +80,5 @@ wallet.getAccount().then((account) => {
 
 ## Licence
 
-[MIT](https://github.com/dashevo/wallet-lib/blob/master/LICENCE.md) © Dash Core Group, Inc.
+[MIT](https://github.com/gobyteevo/wallet-lib/blob/master/LICENCE.md) © GoByte Core Group, Inc.
+

@@ -1,4 +1,4 @@
-const { BlockHeader } = require('@dashevo/dashcore-lib');
+const { BlockHeader } = require('@gobyteevo/gobytecore-lib');
 const ChainDataProvider = require('../../../lib/chainDataProvider/ChainDataProvider');
 const BlockHeadersCache = require('../../../lib/chainDataProvider/BlockHeadersCache');
 

@@ -1,8 +1,8 @@
 /* eslint-disable no-unused-expressions */
 
 const EventEmitter = require('events');
-const DAPIClient = require('@dashevo/dapi-client');
-const { Block } = require('@dashevo/dashcore-lib');
+const DAPIClient = require('@gobyteevo/dapi-client');
+const { Block } = require('@gobyteevo/gobytecore-lib');
 const { expect } = require('chai');
 const logger = require('../../../logger');
 
@@ -13,7 +13,7 @@ const BlockHeadersSyncWorker = require('./BlockHeadersSyncWorker');
 const { waitOneTick } = require('../../../test/utils');
 
 const EVENTS = require('../../../EVENTS');
-const { mockHeadersChain } = require('../../../test/mocks/dashcore/block');
+const { mockHeadersChain } = require('../../../test/mocks/gobytecore/block');
 
 describe('BlockHeadersSyncWorker', () => {
   let blockHeadersSyncWorker;

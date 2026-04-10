@@ -1,11 +1,12 @@
-import fs from 'fs';
-import path from 'path';
+const fs = require('fs');
+const path = require('path');
+
+const { HOME_DIR_PATH } = require('../constants');
 
 /**
- * @param {HomeDir} homeDir
  * @return {writeServiceConfigs}
  */
-export default function writeServiceConfigsFactory(homeDir) {
+function writeServiceConfigsFactory() {
   /**
    * Write service config files
    *
@@ -16,13 +17,16 @@ export default function writeServiceConfigsFactory(homeDir) {
    * @return {void}
    */
   function writeServiceConfigs(configName, configFiles) {
-    const configDir = homeDir.joinPath(configName);
+    // Drop all files from configs directory
+    const configDir = path.join(HOME_DIR_PATH, configName);
+
+    fs.rmSync(configDir, { recursive: true, force: true });
 
     for (const filePath of Object.keys(configFiles)) {
       const absoluteFilePath = path.join(configDir, filePath);
       const absoluteFileDir = path.dirname(absoluteFilePath);
 
-      // Ensure dir
+      // Recreate it
       fs.mkdirSync(absoluteFileDir, { recursive: true });
 
       // Write specified config files
@@ -32,3 +36,5 @@ export default function writeServiceConfigsFactory(homeDir) {
 
   return writeServiceConfigs;
 }
+
+module.exports = writeServiceConfigsFactory;

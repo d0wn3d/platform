@@ -3,7 +3,7 @@ const {
     BlockHeadersWithChainLocksRequest,
     CorePromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const DAPIClientError = require('../../errors/DAPIClientError');
 

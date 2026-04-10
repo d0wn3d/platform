@@ -1,7 +1,7 @@
 const {
   MerkleBlock,
   util: { buffer: BufferUtils },
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 
 const BLOCKS_TO_STAY_IN_INSTANT_LOCK_CACHE = 10;
 

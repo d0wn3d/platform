@@ -1,6 +1,9 @@
-import { table } from 'table';
-import { OUTPUT_FORMATS } from '../constants.js';
-import UnsupportedFormatError from './errors/UnsupportedFormatError.js';
+const stripAnsi = require('strip-ansi');
+const { table } = require('table');
+
+const { OUTPUT_FORMATS } = require('../constants');
+
+const UnsupportedFormatError = require('./errors/UnsupportedFormatError');
 
 /**
  * Prints object using specified output format
@@ -8,7 +11,7 @@ import UnsupportedFormatError from './errors/UnsupportedFormatError.js';
  * @param {Object} object
  * @param {string} format
  */
-export default function printObject(object, format) {
+function printObject(object, format) {
   let output;
   switch (format) {
     case OUTPUT_FORMATS.PLAIN: {
@@ -17,7 +20,11 @@ export default function printObject(object, format) {
       break;
     }
     case OUTPUT_FORMATS.JSON: {
-      output = JSON.stringify(object);
+      const cleanObject = {};
+      Object.keys(object).forEach((key) => {
+        cleanObject[key] = stripAnsi(object[key]);
+      });
+      output = JSON.stringify(cleanObject);
       break;
     }
     default: {
@@ -27,6 +34,6 @@ export default function printObject(object, format) {
 
   // eslint-disable-next-line no-console
   console.log(output);
-
-  return output;
 }
+
+module.exports = printObject;

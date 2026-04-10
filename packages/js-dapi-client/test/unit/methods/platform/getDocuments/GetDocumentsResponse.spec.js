@@ -1,11 +1,11 @@
-const getDocumentsFixture = require('@dashevo/wasm-dpp/lib/test/fixtures/getDocumentsFixture');
+const getDocumentsFixture = require('@gobyteevo/dpp/lib/test/fixtures/getDocumentsFixture');
 const {
   v0: {
     GetDocumentsResponse,
     ResponseMetadata,
     Proof: ProofResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const GetDocumentsResponseClass = require('../../../../../lib/methods/platform/getDocuments/GetDocumentsResponse');
 const getMetadataFixture = require('../../../../../lib/test/fixtures/getMetadataFixture');
@@ -22,30 +22,23 @@ describe('GetDocumentsResponse', () => {
   let serializedDocuments;
   let proofFixture;
 
-  beforeEach(async () => {
+  beforeEach(() => {
     metadataFixture = getMetadataFixture();
-    documentsFixture = await getDocumentsFixture();
+    documentsFixture = getDocumentsFixture();
     proofFixture = getProofFixture();
+
+    proto = new GetDocumentsResponse();
 
     serializedDocuments = documentsFixture
       .map((document) => Buffer.from(JSON.stringify(document)));
 
-    const { GetDocumentsResponseV0 } = GetDocumentsResponse;
-    proto = new GetDocumentsResponse();
+    proto.setDocumentsList(serializedDocuments);
 
     const metadata = new ResponseMetadata();
     metadata.setHeight(metadataFixture.height);
     metadata.setCoreChainLockedHeight(metadataFixture.coreChainLockedHeight);
-    metadata.setTimeMs(metadataFixture.timeMs);
-    metadata.setProtocolVersion(metadataFixture.protocolVersion);
 
-    proto.setV0(
-      new GetDocumentsResponseV0()
-        .setDocuments(
-          new GetDocumentsResponseV0.Documents()
-            .setDocumentsList(serializedDocuments),
-        ).setMetadata(metadata),
-    );
+    proto.setMetadata(metadata);
 
     getDocumentsResponse = new GetDocumentsResponseClass(
       serializedDocuments,
@@ -74,8 +67,8 @@ describe('GetDocumentsResponse', () => {
     expect(documents).to.deep.equal([]);
 
     expect(proof).to.be.an.instanceOf(Proof);
-    expect(proof.getGrovedbProof()).to.deep.equal(proofFixture.merkleProof);
-    expect(proof.getQuorumHash()).to.deep.equal(proofFixture.quorumHash);
+    expect(proof.getMerkleProof()).to.deep.equal(proofFixture.merkleProof);
+    expect(proof.getSignatureLLMQHash()).to.deep.equal(proofFixture.signatureLLMQHash);
     expect(proof.getSignature()).to.deep.equal(proofFixture.signature);
   });
 
@@ -84,14 +77,12 @@ describe('GetDocumentsResponse', () => {
     expect(getDocumentsResponse).to.be.an.instanceOf(GetDocumentsResponseClass);
     expect(getDocumentsResponse.getDocuments()).to.deep.equal(serializedDocuments);
 
+    expect(getDocumentsResponse.getMetadata())
+      .to.be.an.instanceOf(Metadata);
     expect(getDocumentsResponse.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
+      .to.equal(metadataFixture.height);
     expect(getDocumentsResponse.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(getDocumentsResponse.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(getDocumentsResponse.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
+      .to.equal(metadataFixture.coreChainLockedHeight);
 
     expect(getDocumentsResponse.getProof()).to.equal(undefined);
   });
@@ -99,35 +90,34 @@ describe('GetDocumentsResponse', () => {
   it('should create an instance with proof from proto', () => {
     const proofProto = new ProofResponse();
 
-    proofProto.setQuorumHash(proofFixture.quorumHash);
+    proofProto.setSignatureLlmqHash(proofFixture.signatureLLMQHash);
     proofProto.setSignature(proofFixture.signature);
-    proofProto.setGrovedbProof(proofFixture.merkleProof);
+    proofProto.setMerkleProof(proofFixture.merkleProof);
 
-    proto.getV0().setProof(proofProto);
+    proto.setDocumentsList([]);
+    proto.setProof(proofProto);
 
     getDocumentsResponse = GetDocumentsResponseClass.createFromProto(proto);
 
     expect(getDocumentsResponse).to.be.an.instanceOf(GetDocumentsResponseClass);
     expect(getDocumentsResponse.getDocuments()).to.deep.members([]);
 
+    expect(getDocumentsResponse.getMetadata())
+      .to.be.an.instanceOf(Metadata);
     expect(getDocumentsResponse.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
+      .to.equal(metadataFixture.height);
     expect(getDocumentsResponse.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(getDocumentsResponse.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(getDocumentsResponse.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
+      .to.equal(metadataFixture.coreChainLockedHeight);
 
     const proof = getDocumentsResponse.getProof();
     expect(proof).to.be.an.instanceOf(Proof);
-    expect(proof.getGrovedbProof()).to.deep.equal(proofFixture.merkleProof);
-    expect(proof.getQuorumHash()).to.deep.equal(proofFixture.quorumHash);
+    expect(proof.getMerkleProof()).to.deep.equal(proofFixture.merkleProof);
+    expect(proof.getSignatureLLMQHash()).to.deep.equal(proofFixture.signatureLLMQHash);
     expect(proof.getSignature()).to.deep.equal(proofFixture.signature);
   });
 
   it('should throw InvalidResponseError if Metadata is not defined', () => {
-    proto.getV0().setMetadata(undefined);
+    proto.setMetadata(undefined);
 
     try {
       getDocumentsResponse = GetDocumentsResponseClass.createFromProto(proto);

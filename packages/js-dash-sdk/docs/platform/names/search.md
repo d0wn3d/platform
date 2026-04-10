@@ -1,21 +1,21 @@
-**Usage**: `client.platform.names.search(labelPrefix, parentDomain)`    
-**Description**: This method will allow you to search all records matching the label prefix on the specified parent domain. 
+**Usage**: `client.platform.names.search(labelPrefix, parentDomain)`
+**Description**: This method will allow you to search all records matching the label prefix on the specified parent domain.
 
-Parameters: 
+Parameters:
 
-| parameters                | type      | required       | Description                                                                   |  
+| parameters                | type      | required       | Description                                                                   |
 |---------------------------|-----------|----------------| ----------------------------------------------------------------------------- |
 | **labelPrefix**           | String    | yes            | label prefix to search for                                                    |
 | **parentDomain**          | String    | yes            | parent domain name on which to perform the search                             |
 
-**Example**: 
+**Example**:
 
-This example will describe how to search all names on the parent domain `dash` that starts with the label prefix `al`. 
-It will resolves names documents such as `alice`, `alex` etc...   
+This example will describe how to search all names on the parent domain `gobyte` that starts with the label prefix `al`.
+It will resolves names documents such as `alice`, `alex` etc...
 
 ```js
 const labelPrefix = 'al';
-const parentDomain = 'dash';
+const parentDomain = 'gobyte';
 const document = await client.platform.names.search(labelPrefix, parentDomain);
 ```
 

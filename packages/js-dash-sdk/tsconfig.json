@@ -1,8 +1,9 @@
 {
   "compilerOptions": {
-    "target": "es2020",
+    "target": "es5",
     "module": "commonjs",
-    "lib": ["es6", "dom"],
+    "lib": ["es6"],
+    "outDir": "./build",
     "skipLibCheck": true,
     "strict": true,
     "allowUmdGlobalAccess": true,
@@ -10,11 +11,10 @@
     "esModuleInterop": true,
     "resolveJsonModule": true,
     "allowJs": true,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationDir": "./dist"
   },
-  "include": [
-    "src/**/*"
-  ],
-  "typeRoots": [
-    "node_modules/@types"
-  ]
+  "include": ["src"],
+  "typeRoots": ["node_modules/@types"]
 }

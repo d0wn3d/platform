@@ -2,7 +2,7 @@ const {
   v0: {
     BroadcastTransactionResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const {
   server: {
@@ -12,9 +12,9 @@ const {
       FailedPreconditionGrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 /**
  * @param {CoreRpcClient} coreRPCClient

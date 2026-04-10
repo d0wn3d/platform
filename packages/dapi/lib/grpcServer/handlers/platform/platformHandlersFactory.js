@@ -11,33 +11,54 @@ const {
       wrapInErrorHandlerFactory,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
     BroadcastStateTransitionRequest,
+    GetIdentityRequest,
+    GetDataContractRequest,
+    GetDocumentsRequest,
+    GetIdentitiesByPublicKeyHashesRequest,
     WaitForStateTransitionResultRequest,
     GetConsensusParamsRequest,
-    GetStatusRequest,
     pbjs: {
       BroadcastStateTransitionRequest: PBJSBroadcastStateTransitionRequest,
       BroadcastStateTransitionResponse: PBJSBroadcastStateTransitionResponse,
+      GetIdentityRequest: PBJSGetIdentityRequest,
+      GetIdentityResponse: PBJSGetIdentityResponse,
+      GetDataContractRequest: PBJSGetDataContractRequest,
+      GetDataContractResponse: PBJSGetDataContractResponse,
+      GetDocumentsRequest: PBJSGetDocumentsRequest,
+      GetDocumentsResponse: PBJSGetDocumentsResponse,
+      GetIdentitiesByPublicKeyHashesResponse: PBJSGetIdentitiesByPublicKeyHashesResponse,
+      GetIdentitiesByPublicKeyHashesRequest: PBJSGetIdentitiesByPublicKeyHashesRequest,
       WaitForStateTransitionResultRequest: PBJSWaitForStateTransitionResultRequest,
       WaitForStateTransitionResultResponse: PBJSWaitForStateTransitionResultResponse,
       GetConsensusParamsRequest: PBJSGetConsensusParamsRequest,
       GetConsensusParamsResponse: PBJSGetConsensusParamsResponse,
-      GetStatusRequest: PBJSGetStatusRequest,
-      GetStatusResponse: PBJSGetStatusResponse,
     },
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const logger = require('../../../logger');
+const log = require('../../../log');
 
 const createGrpcErrorFromDriveResponse = require('../createGrpcErrorFromDriveResponse');
 
+const getIdentityHandlerFactory = require(
+  './getIdentityHandlerFactory',
+);
 const broadcastStateTransitionHandlerFactory = require(
   './broadcastStateTransitionHandlerFactory',
+);
+const getDocumentsHandlerFactory = require(
+  './getDocumentsHandlerFactory',
+);
+const getDataContractHandlerFactory = require(
+  './getDataContractHandlerFactory',
+);
+const getIdentitiesByPublicKeyHashesHandlerFactory = require(
+  './getIdentitiesByPublicKeyHashesHandlerFactory',
 );
 const waitForStateTransitionResultHandlerFactory = require(
   './waitForStateTransitionResultHandlerFactory',
@@ -45,42 +66,34 @@ const waitForStateTransitionResultHandlerFactory = require(
 const getConsensusParamsHandlerFactory = require(
   './getConsensusParamsHandlerFactory',
 );
-const unimplementedHandlerFactory = require(
-  './unimplementedHandlerFactory',
-);
-const getStatusHandlerFactory = require('./getStatusHandlerFactory');
 
 const fetchProofForStateTransitionFactory = require('../../../externalApis/drive/fetchProofForStateTransitionFactory');
-const waitForTransactionToBeProvableFactory = require('../../../externalApis/tenderdash/waitForTransactionToBeProvable/waitForTransactionToBeProvableFactory');
-const waitForTransactionResult = require('../../../externalApis/tenderdash/waitForTransactionToBeProvable/waitForTransactionResult');
-const getExistingTransactionResultFactory = require('../../../externalApis/tenderdash/waitForTransactionToBeProvable/getExistingTransactionResult');
-const getConsensusParamsFactory = require('../../../externalApis/tenderdash/getConsensusParamsFactory');
-const requestTenderRpcFactory = require('../../../externalApis/tenderdash/requestTenderRpc');
+const waitForTransactionToBeProvableFactory = require('../../../externalApis/tendergobyte/waitForTransactionToBeProvable/waitForTransactionToBeProvableFactory');
+const waitForTransactionResult = require('../../../externalApis/tendergobyte/waitForTransactionToBeProvable/waitForTransactionResult');
+const getExistingTransactionResultFactory = require('../../../externalApis/tendergobyte/waitForTransactionToBeProvable/getExistingTransactionResult');
+const getConsensusParamsFactory = require('../../../externalApis/tendergobyte/getConsensusParamsFactory');
 
 /**
  * @param {jaysonClient} rpcClient
  * @param {BlockchainListener} blockchainListener
- * @param {PlatformPromiseClient} platformClient
- * @param {DrivePromiseClient} driveClient
+ * @param {DriveClient} driveClient
+ * @param {GoBytePlatformProtocol} dpp
  * @param {boolean} isProductionEnvironment
  * @returns {Object<string, function>}
  */
 function platformHandlersFactory(
   rpcClient,
   blockchainListener,
-  platformClient,
   driveClient,
+  dpp,
   isProductionEnvironment,
 ) {
-  const wrapInErrorHandler = wrapInErrorHandlerFactory(logger, isProductionEnvironment);
-
-  const requestTenderRpc = requestTenderRpcFactory(rpcClient);
+  const wrapInErrorHandler = wrapInErrorHandlerFactory(log, isProductionEnvironment);
 
   // broadcastStateTransition
   const broadcastStateTransitionHandler = broadcastStateTransitionHandlerFactory(
     rpcClient,
     createGrpcErrorFromDriveResponse,
-    requestTenderRpc,
   );
 
   const wrappedBroadcastStateTransition = jsonToProtobufHandlerWrapper(
@@ -92,6 +105,70 @@ function platformHandlersFactory(
       PBJSBroadcastStateTransitionResponse,
     ),
     wrapInErrorHandler(broadcastStateTransitionHandler),
+  );
+
+  // getIdentity
+  const getIdentityHandler = getIdentityHandlerFactory(
+    driveClient,
+  );
+
+  const wrappedGetIdentity = jsonToProtobufHandlerWrapper(
+    jsonToProtobufFactory(
+      GetIdentityRequest,
+      PBJSGetIdentityRequest,
+    ),
+    protobufToJsonFactory(
+      PBJSGetIdentityResponse,
+    ),
+    wrapInErrorHandler(getIdentityHandler),
+  );
+
+  // getDocuments
+  const getDocumentsHandler = getDocumentsHandlerFactory(
+    driveClient,
+  );
+
+  const wrappedGetDocuments = jsonToProtobufHandlerWrapper(
+    jsonToProtobufFactory(
+      GetDocumentsRequest,
+      PBJSGetDocumentsRequest,
+    ),
+    protobufToJsonFactory(
+      PBJSGetDocumentsResponse,
+    ),
+    wrapInErrorHandler(getDocumentsHandler),
+  );
+
+  // getDataContract
+  const getDataContractHandler = getDataContractHandlerFactory(
+    driveClient,
+  );
+
+  const wrappedGetDataContract = jsonToProtobufHandlerWrapper(
+    jsonToProtobufFactory(
+      GetDataContractRequest,
+      PBJSGetDataContractRequest,
+    ),
+    protobufToJsonFactory(
+      PBJSGetDataContractResponse,
+    ),
+    wrapInErrorHandler(getDataContractHandler),
+  );
+
+  // getIdentitiesByPublicKeyHashes
+  const getIdentitiesByPublicKeyHashesHandler = getIdentitiesByPublicKeyHashesHandlerFactory(
+    driveClient,
+  );
+
+  const wrappedGetIdentitiesByPublicKeyHashes = jsonToProtobufHandlerWrapper(
+    jsonToProtobufFactory(
+      GetIdentitiesByPublicKeyHashesRequest,
+      PBJSGetIdentitiesByPublicKeyHashesRequest,
+    ),
+    protobufToJsonFactory(
+      PBJSGetIdentitiesByPublicKeyHashesResponse,
+    ),
+    wrapInErrorHandler(getIdentitiesByPublicKeyHashesHandler),
   );
 
   // waitForStateTransitionResult
@@ -110,8 +187,8 @@ function platformHandlersFactory(
     fetchProofForStateTransition,
     waitForTransactionToBeProvable,
     blockchainListener,
+    dpp,
     createGrpcErrorFromDriveResponse,
-    parseInt(process.env.WAIT_FOR_ST_RESULT_TIMEOUT, 10),
   );
 
   const wrappedWaitForStateTransitionResult = jsonToProtobufHandlerWrapper(
@@ -125,7 +202,7 @@ function platformHandlersFactory(
     wrapInErrorHandler(waitForStateTransitionResultHandler),
   );
 
-  // Get Consensus Params
+  // get Consensus Params
   const getConsensusParams = getConsensusParamsFactory(rpcClient);
   const getConsensusParamsHandler = getConsensusParamsHandlerFactory(getConsensusParams);
 
@@ -140,46 +217,14 @@ function platformHandlersFactory(
     wrapInErrorHandler(getConsensusParamsHandler),
   );
 
-  // Get Status
-  const getStatusHandler = getStatusHandlerFactory(
-    blockchainListener,
-    platformClient,
-    rpcClient,
-  );
-
-  const wrappedGetStatus = jsonToProtobufHandlerWrapper(
-    jsonToProtobufFactory(
-      GetStatusRequest,
-      PBJSGetStatusRequest,
-    ),
-    protobufToJsonFactory(
-      PBJSGetStatusResponse,
-    ),
-    wrapInErrorHandler(getStatusHandler),
-  );
-
   return {
     broadcastStateTransition: wrappedBroadcastStateTransition,
-    getIdentity: wrapInErrorHandler(unimplementedHandlerFactory('getIdentity')),
-    getIdentitiesContractKeys: wrapInErrorHandler(unimplementedHandlerFactory('getIdentitiesContractKeys')),
-    getIdentityBalance: wrapInErrorHandler(unimplementedHandlerFactory('getIdentityBalance')),
-    getIdentityBalanceAndRevision: wrapInErrorHandler(unimplementedHandlerFactory('getIdentityBalanceAndRevision')),
-    getIdentityKeys: wrapInErrorHandler(unimplementedHandlerFactory('getIdentityKeys')),
-    getDocuments: wrapInErrorHandler(unimplementedHandlerFactory('getDocuments')),
-    getDataContract: wrapInErrorHandler(unimplementedHandlerFactory('getDataContract')),
-    getDataContracts: wrapInErrorHandler(unimplementedHandlerFactory('getDataContracts')),
-    getDataContractHistory: wrapInErrorHandler(unimplementedHandlerFactory('getDataContractHistory')),
-    getIdentityByPublicKeyHash: wrapInErrorHandler(unimplementedHandlerFactory('getIdentityByPublicKeyHash')),
-    getIdentitiesByPublicKeyHashes: wrapInErrorHandler(unimplementedHandlerFactory('getIdentitiesByPublicKeyHashes')),
+    getIdentity: wrappedGetIdentity,
+    getDocuments: wrappedGetDocuments,
+    getDataContract: wrappedGetDataContract,
+    getIdentitiesByPublicKeyHashes: wrappedGetIdentitiesByPublicKeyHashes,
     waitForStateTransitionResult: wrappedWaitForStateTransitionResult,
     getConsensusParams: wrappedGetConsensusParams,
-    getProofs: wrapInErrorHandler(unimplementedHandlerFactory('getProofs')),
-    getEpochsInfo: wrapInErrorHandler(unimplementedHandlerFactory('getEpochsInfo')),
-    getProtocolVersionUpgradeVoteStatus: wrapInErrorHandler(unimplementedHandlerFactory('getProtocolVersionUpgradeVoteStatus')),
-    getProtocolVersionUpgradeState: wrapInErrorHandler(unimplementedHandlerFactory('getProtocolVersionUpgradeState')),
-    getIdentityContractNonce: wrapInErrorHandler(unimplementedHandlerFactory('getIdentityContractNonce')),
-    getIdentityNonce: wrapInErrorHandler(unimplementedHandlerFactory('getIdentityNonce')),
-    getStatus: wrappedGetStatus,
   };
 }
 

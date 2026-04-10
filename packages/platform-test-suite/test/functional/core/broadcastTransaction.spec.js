@@ -1,8 +1,8 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
 
-const { Core: { PrivateKey } } = Dash;
+const { Core: { PrivateKey } } = GoByte;
 
 describe('Core', () => {
   describe('broadcastTransaction', () => {
@@ -13,9 +13,7 @@ describe('Core', () => {
     });
 
     after(async () => {
-      if (client) {
-        await client.disconnect();
-      }
+      await client.disconnect();
     });
 
     it('should sent transaction and return transaction ID', async () => {

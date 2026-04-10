@@ -1,166 +1,107 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Args, Flags } from '@oclif/core';
+const { Flags } = require('@oclif/core');
 
-import chalk from 'chalk';
-import BaseCommand from '../oclif/command/BaseCommand.js';
-import MuteOneLineError from '../oclif/errors/MuteOneLineError.js';
+const BaseCommand = require('../oclif/command/BaseCommand');
 
-import {
+const MuteOneLineError = require('../oclif/errors/MuteOneLineError');
+
+const {
   PRESET_LOCAL,
-  PRESET_MAINNET,
   PRESETS,
-} from '../constants.js';
+  NODE_TYPES,
+  NODE_TYPE_MASTERNODE,
+  MASTERNODE_GOBYTE_AMOUNT,
+} = require('../constants');
 
-export default class SetupCommand extends BaseCommand {
-  static description = 'Set up a new Dash node';
-
-  static args = {
-    preset: Args.string(
-      {
-        name: 'preset',
-        required: false,
-        description: 'Node configuration preset',
-        options: Object.values(PRESETS),
-      },
-    ),
-  };
-
-  static flags = {
-    'debug-logs': Flags.boolean({ char: 'd', description: 'enable debug logs', allowNo: true }),
-    'node-count': Flags.integer({ char: 'c', description: 'number of nodes to setup' }),
-    'miner-interval': Flags.string({ char: 'm', description: 'interval between blocks' }),
-
-    verbose: Flags.boolean({ char: 'v', description: 'use verbose mode for output', default: false }),
-  };
-
+class SetupCommand extends BaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
-   * @param {ConfigFile} configFile
+   * @param {generateBlsKeys} generateBlsKeys
    * @param {setupLocalPresetTask} setupLocalPresetTask
    * @param {setupRegularPresetTask} setupRegularPresetTask
-   * @param {DockerCompose} dockerCompose
-   * @param {DefaultConfigs} defaultConfigs
    * @return {Promise<void>}
    */
   async runWithDependencies(
     {
       preset,
+      'node-type': nodeType,
     },
     {
+      'external-ip': externalIp,
+      'operator-bls-private-key': operatorBlsPrivateKey,
+      'funding-private-key': fundingPrivateKeyString,
       'node-count': nodeCount,
       'debug-logs': debugLogs,
       'miner-interval': minerInterval,
       verbose: isVerbose,
     },
-    configFile,
+    generateBlsKeys,
     setupLocalPresetTask,
     setupRegularPresetTask,
-    dockerCompose,
-    defaultConfigs,
   ) {
+    if (preset === PRESET_LOCAL) {
+      if (nodeType === undefined) {
+        // eslint-disable-next-line no-param-reassign
+        nodeType = 'masternode';
+      }
+
+      if (nodeType !== NODE_TYPE_MASTERNODE) {
+        throw new Error('Local development preset uses only masternode type of node');
+      }
+    }
+
     if (nodeCount !== null && (nodeCount < 3)) {
       throw new Error('node-count flag should be not less than 3');
     }
 
-    const tasks = new Listr(
-      [
-        {
-          title: 'Configuration preset',
-          task: async (ctx, task) => {
-            if (ctx.preset === undefined) {
-              ctx.preset = await task.prompt([
-                {
-                  type: 'select',
-                  header: `  Dashmate provides three default configuration presets:
-
-    mainnet - Run a node connected to the Dash main network
-    testnet - Run a node connected to the Dash test network
-    local   - Run a full network environment on your machine for local development\n`,
-                  message: 'Select preset',
-                  choices: Object.values(PRESETS),
-                  initial: PRESET_MAINNET,
-                },
-              ]);
-            }
-
-            let isAlreadyConfigured;
-            if (ctx.preset === PRESET_LOCAL) {
-              isAlreadyConfigured = configFile.isGroupExists(ctx.preset);
-            } else {
-              const defaultConfig = defaultConfigs.get(ctx.preset);
-
-              isAlreadyConfigured = !configFile.getConfig(ctx.preset).isEqual(defaultConfig);
-            }
-
-            if (isAlreadyConfigured) {
-              const resetCommand = ctx.preset === PRESET_LOCAL
-                ? `dashmate group reset --group ${ctx.preset} --hard` : `dashmate reset --config ${ctx.preset} --hard`;
-
-              // eslint-disable-next-line no-param-reassign
-              task.output = chalk`Preset {bold ${ctx.preset}} already configured.
-
-  To set up a node with this preset from scratch use {bold.cyanBright ${resetCommand}}.
-  Previous data and configuration for this preset will be lost.
-
-  If you want to keep the existing data and configuration, please use the {bold.cyanBright dashmate config create}
-  command to create a new configuration for this preset.`;
-              throw new Error(`Preset ${ctx.preset} already configured`);
-            } else {
-            // eslint-disable-next-line no-param-reassign
-              task.output = ctx.preset;
-            }
-          },
-          options: {
-            persistentOutput: true,
-            showErrorMessage: false,
-          },
-        },
-        {
-          task: (ctx) => {
-            if (ctx.preset === PRESET_LOCAL) {
-              return setupLocalPresetTask();
-            }
-
-            return setupRegularPresetTask();
-          },
-        },
-      ],
+    const tasks = new Listr([
       {
-        concurrent: false,
-        renderer: isVerbose ? 'verbose' : 'default',
-        rendererOptions: {
-          showTimer: isVerbose,
-          clearOutput: false,
-          collapse: false,
-          showSubtasks: true,
-          removeEmptyLines: false,
+        title: 'Set configuration preset',
+        task: async (ctx, task) => {
+          if (ctx.preset === undefined) {
+            ctx.preset = await task.prompt([
+              {
+                type: 'select',
+                message: 'Select configuration preset',
+                choices: PRESETS,
+                initial: 'testnet',
+              },
+            ]);
+          }
         },
       },
-    );
+      {
+        task: (ctx) => {
+          if (ctx.preset === PRESET_LOCAL) {
+            return setupLocalPresetTask();
+          }
 
-    if (!isVerbose) { // TODO: We need to print it only with default renderer
-      // eslint-disable-next-line import-x/extensions
-      const { begoo } = await import('begoo/index.js'); // don't remove index!
-
-      const welcomeText = begoo(
-        chalk`Hello! I'm your {bold.cyanBright Dash} mate!
-
-I will assist you with setting up a Dash node on mainnet or testnet. I can also help you set up a development network on your local system.`,
-        { maxLength: 45 },
-      );
-
-      // eslint-disable-next-line no-console
-      console.log(welcomeText);
-    }
+          return setupRegularPresetTask();
+        },
+      },
+    ],
+    {
+      renderer: isVerbose ? 'verbose' : 'default',
+      rendererOptions: {
+        showTimer: isVerbose,
+        clearOutput: false,
+        collapse: false,
+        showSubtasks: true,
+      },
+    });
 
     try {
       await tasks.run({
         preset,
+        nodeType,
         nodeCount,
         debugLogs,
         minerInterval,
+        externalIp,
+        operatorBlsPrivateKey,
+        fundingPrivateKeyString,
         isVerbose,
       });
     } catch (e) {
@@ -168,3 +109,33 @@ I will assist you with setting up a Dash node on mainnet or testnet. I can also 
     }
   }
 }
+
+SetupCommand.description = `Set up node config
+
+Set up node config
+`;
+
+SetupCommand.args = [{
+  name: 'preset',
+  required: false,
+  description: 'Node configuration preset',
+  options: PRESETS,
+},
+{
+  name: 'node-type',
+  required: false,
+  description: 'Node type',
+  options: NODE_TYPES,
+}];
+
+SetupCommand.flags = {
+  'debug-logs': Flags.boolean({ char: 'd', description: 'enable debug logs', allowNo: true }),
+  'external-ip': Flags.string({ char: 'i', description: 'external ip' }),
+  'operator-bls-private-key': Flags.string({ char: 'k', description: 'operator bls private key' }),
+  'funding-private-key': Flags.string({ char: 'p', description: `private key with more than ${MASTERNODE_GOBYTE_AMOUNT} gobyte for funding collateral` }),
+  'node-count': Flags.integer({ description: 'number of nodes to setup' }),
+  'miner-interval': Flags.string({ char: 'm', description: 'interval between blocks' }),
+  verbose: Flags.boolean({ char: 'v', description: 'use verbose mode for output', default: false }),
+};
+
+module.exports = SetupCommand;

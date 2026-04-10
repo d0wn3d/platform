@@ -8,7 +8,7 @@ async function fetchStatus() {
     throw new ValidTransportLayerRequired('fetchStatus');
   }
 
-  return this.transport.getBlockchainStatus();
+  return this.transport.getStatus();
 }
 
 module.exports = fetchStatus;

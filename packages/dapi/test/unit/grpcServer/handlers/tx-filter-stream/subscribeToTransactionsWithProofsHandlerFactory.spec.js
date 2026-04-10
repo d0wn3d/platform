@@ -3,7 +3,7 @@ const sinon = require('sinon');
 const sinonChai = require('sinon-chai');
 const dirtyChai = require('dirty-chai');
 const chaiAsPromised = require('chai-as-promised');
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 const {
   server: {
@@ -15,7 +15,7 @@ const {
       AcknowledgingWritable,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
@@ -24,9 +24,9 @@ const {
     RawTransactions,
     BloomFilter,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const { BloomFilter: CoreBloomFilter } = require('@dashevo/dashcore-lib');
+const { BloomFilter: CoreBloomFilter } = require('@gobyteevo/gobytecore-lib');
 
 const GrpcCallMock = require('../../../../../lib/test/mock/GrpcCallMock');
 const subscribeToTransactionsWithProofsHandlerFactory = require(
@@ -34,7 +34,6 @@ const subscribeToTransactionsWithProofsHandlerFactory = require(
 );
 
 const ProcessMediator = require('../../../../../lib/transactionsFilter/ProcessMediator');
-const ChainDataProvider = require('../../../../../lib/chainDataProvider/ChainDataProvider');
 
 use(sinonChai);
 use(chaiAsPromised);
@@ -62,8 +61,6 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
   let testTransactionAgainstFilterMock;
   let coreAPIMock;
   let getMemPoolTransactionsMock;
-  let chainDataProvider;
-  let zmqClientMock;
 
   beforeEach(function beforeEach() {
     const bloomFilterMessage = new BloomFilter();
@@ -96,14 +93,11 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
     coreAPIMock = {
       getBlock: this.sinon.stub(),
       getBlockStats: this.sinon.stub(),
+      getBestBlockHeight: this.sinon.stub(),
       getBlockHash: this.sinon.stub(),
     };
 
     getMemPoolTransactionsMock = this.sinon.stub().returns([]);
-
-    zmqClientMock = { on: this.sinon.stub(), topics: { hashblock: 'fake' } };
-
-    chainDataProvider = new ChainDataProvider(coreAPIMock, zmqClientMock);
 
     subscribeToTransactionsWithProofsHandler = subscribeToTransactionsWithProofsHandlerFactory(
       getHistoricalTransactionsIteratorMock,
@@ -112,7 +106,6 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
       testTransactionAgainstFilterMock,
       coreAPIMock,
       getMemPoolTransactionsMock,
-      chainDataProvider,
     );
 
     this.sinon.spy(ProcessMediator.prototype, 'emit');
@@ -158,7 +151,7 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
     call.request = TransactionsWithProofsRequest.deserializeBinary(call.request.serializeBinary());
 
     coreAPIMock.getBlockStats.resolves({ height: 1 });
-    chainDataProvider.chainHeight = 10;
+    coreAPIMock.getBestBlockHeight.resolves(10);
 
     try {
       await subscribeToTransactionsWithProofsHandler(call);
@@ -191,7 +184,7 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
     call = new GrpcCallMock(this.sinon, call.request);
 
     coreAPIMock.getBlockStats.resolves({ height: 1 });
-    chainDataProvider.chainHeight = 10;
+    coreAPIMock.getBestBlockHeight.resolves(10);
 
     historicalTxData.push({
       merkleBlock: {
@@ -202,7 +195,9 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
       },
       transactions: [
         {
-          toBuffer: () => Buffer.from('edefad1c70ee6736a0a0c2f9be7f22cfcf77ae2c120704a98cdc9aebdab7ffc5', 'hex'),
+          toBuffer: () => Buffer.from(
+            'edefad1c70ee6736a0a0c2f9be7f22cfcf77ae2c120704a98cdc9aebdab7ffc5', 'hex',
+          ),
         },
       ],
     });
@@ -279,13 +274,7 @@ describe('subscribeToTransactionsWithProofsHandlerFactory', () => {
       blockHash.toString('hex'),
       ['height'],
     );
-
-    // Send empty response as a workaround for Rust tonic that expects at least one message
-    // to be sent to establish a stream connection
-    // https://github.com/hyperium/tonic/issues/515
-    expect(call.write).to.have.been.calledOnce();
-
-    // expect(call.write).to.not.have.been.called();
+    expect(call.write).to.not.have.been.called();
     expect(call.end).to.have.been.calledOnce();
     expect(getMemPoolTransactionsMock).to.have.been.calledOnce();
   });

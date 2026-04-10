@@ -1,6 +1,6 @@
 {
-  "name": "@dashevo/masternode-reward-shares-contract",
-  "version": "3.1.0-dev.1",
+  "name": "@gobyteevo/masternode-reward-shares-contract",
+  "version": "0.23.2",
   "description": "A contract and helper scripts for reward sharing",
   "scripts": {
     "lint": "eslint .",
@@ -15,28 +15,30 @@
     },
     {
       "name": "Djavid Gabibiyan",
-      "email": "djavid@dash.org",
+      "email": "djavid@gobyte.org",
       "url": "https://github.com/jawid-h"
     },
     {
       "name": "Anton Suprunchuk",
-      "email": "anton.suprunchuk@dash.org",
+      "email": "anton.suprunchuk@gobyte.org",
       "url": "https://github.com/antouhou"
     },
     {
       "name": "Konstantin Shuplenkov",
-      "email": "konstantin.shuplenkov@dash.org",
+      "email": "konstantin.shuplenkov@gobyte.org",
       "url": "https://github.com/shuplenkov"
     }
   ],
   "license": "MIT",
   "devDependencies": {
-    "@dashevo/wasm-dpp": "workspace:*",
-    "chai": "^4.3.10",
+    "@gobyteevo/dpp": "workspace:*",
+    "chai": "^4.3.4",
     "dirty-chai": "^2.0.1",
-    "eslint": "^9.18.0",
-    "mocha": "^11.1.0",
-    "sinon": "^18.0.1",
+    "eslint": "^7.32.0",
+    "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-plugin-import": "^2.24.2",
+    "mocha": "^9.1.2",
+    "sinon": "^11.1.2",
     "sinon-chai": "^3.7.0"
   }
 }

@@ -1,7 +1,8 @@
-import util from 'util';
-import AbstractError from '../../errors/AbstractError.js';
+const util = require('util');
 
-export default class DockerComposeError extends AbstractError {
+const AbstractError = require('../../errors/AbstractError');
+
+class DockerComposeError extends AbstractError {
   /**
    * @param {{err: string, out: string, exitCode: number}} dockerComposeExecutionResult
    */
@@ -25,3 +26,5 @@ export default class DockerComposeError extends AbstractError {
     return this.dockerComposeExecutionResult;
   }
 }
+
+module.exports = DockerComposeError;

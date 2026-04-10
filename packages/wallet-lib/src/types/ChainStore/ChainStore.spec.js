@@ -1,8 +1,8 @@
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 const { expect } = require('chai');
 const ChainStore = require('./ChainStore');
 const fixtures1 = require('../../../fixtures/wallets/2a331817b9d6bf85100ef0/chain-store.json');
-const { mockHeadersChain } = require("../../test/mocks/dashcore/block");
+const { mockHeadersChain } = require("../../test/mocks/gobytecore/block");
 
 describe('ChainStore - class', () => {
   let testnetChainStore;

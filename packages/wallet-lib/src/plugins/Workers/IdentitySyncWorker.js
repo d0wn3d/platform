@@ -1,7 +1,9 @@
-const { default: loadDpp, Identity } = require('@dashevo/wasm-dpp');
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const Identity = require('@gobyteevo/dpp/lib/identity/Identity');
+const decodeProtocolEntityFactory = require('@gobyteevo/dpp/lib/decodeProtocolEntityFactory');
 
 const Worker = require('../Worker');
+
+const decodeProtocolEntity = decodeProtocolEntityFactory();
 
 /**
  * @property {number} gapLimit
@@ -23,12 +25,6 @@ class IdentitySyncWorker extends Worker {
       ],
       ...options,
     });
-  }
-
-  // eslint-disable-next-line
-  async onStart() {
-    // Load DPP to make sure Identity and decodeProtocolEntity are available
-    await loadDpp();
   }
 
   async execute() {
@@ -69,28 +65,25 @@ class IdentitySyncWorker extends Worker {
       const { privateKey } = this.identities.getIdentityHDKeyByIndex(index, 0);
       const publicKey = privateKey.toPublicKey();
 
-      let identityBuffer;
-      try {
-        // eslint-disable-next-line no-await-in-loop
-        identityBuffer = await this.transport.getIdentityByPublicKeyHash(
-          publicKey.hash,
-        );
-      } catch (e) {
-        // if identity is not preset then increment gap count
-        // and stop sync if gap limit is reached
-        if (e.code === GrpcErrorCodes.NOT_FOUND) {
-          gapCount += 1;
+      // eslint-disable-next-line no-await-in-loop
+      const identityBuffers = await this.transport.getIdentitiesByPublicKeyHashes(
+        [publicKey.hash],
+      );
 
-          if (gapCount >= this.gapLimit) {
-            break;
-          }
+      // if identity is not preset then increment gap count
+      // and stop sync if gap limit is reached
+      if (identityBuffers.length === 0) {
+        gapCount += 1;
 
-          // eslint-disable-next-line no-continue
-          continue;
-        } else {
-          throw e;
+        if (gapCount >= this.gapLimit) {
+          break;
         }
+
+        // eslint-disable-next-line no-continue
+        continue;
       }
+
+      const [identityBuffer] = identityBuffers;
 
       // If it's not an undefined and not a buffer or Identifier (which inherits Buffer),
       // this method will loop forever.
@@ -103,7 +96,13 @@ class IdentitySyncWorker extends Worker {
       // it means gaps are not sequential
       gapCount = 0;
 
-      const identity = Identity.fromBuffer(identityBuffer);
+      const [protocolVersion, rawIdentity] = decodeProtocolEntity(
+        identityBuffer,
+      );
+
+      rawIdentity.protocolVersion = protocolVersion;
+
+      const identity = new Identity(rawIdentity);
 
       // eslint-disable-next-line no-await-in-loop
       await this.storage

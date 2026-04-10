@@ -1,6 +1,6 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Observable } from 'rxjs';
+const { Observable } = require('rxjs');
 
 /**
  *
@@ -11,7 +11,7 @@ import { Observable } from 'rxjs';
  * @param {waitForBalanceToConfirm} waitForBalanceToConfirm
  * @return {generateToAddressTask}
  */
-export default function generateToAddressTaskFactory(
+function generateToAddressTaskFactory(
   startCore,
   createNewAddress,
   generateToAddress,
@@ -59,7 +59,7 @@ export default function generateToAddressTaskFactory(
         options: { persistentOutput: true },
       },
       {
-        title: `Generate ≈${amount} dash to address`,
+        title: `Generate ≈${amount} gobyte to address`,
         task: (ctx, task) => {
           // eslint-disable-next-line no-param-reassign
           task.title += ` ${ctx.address}`;
@@ -71,12 +71,12 @@ export default function generateToAddressTaskFactory(
               ctx.address,
               (balance) => {
                 ctx.balance = balance;
-                observer.next(`${balance} dash generated`);
+                observer.next(`${balance} gobyte generated`);
               },
             );
 
             // eslint-disable-next-line no-param-reassign
-            task.output = `Generated ${ctx.balance} dash`;
+            task.output = `Generated ${ctx.balance} gobyte`;
 
             // Set for further tasks
             ctx.fundingAddress = ctx.address;
@@ -98,7 +98,7 @@ export default function generateToAddressTaskFactory(
               config.get('network'),
               ctx.address,
               (balance) => {
-                observer.next(`${balance} dash to confirm`);
+                observer.next(`${balance} gobyte to confirm`);
               },
             );
 
@@ -118,3 +118,5 @@ export default function generateToAddressTaskFactory(
 
   return generateToAddressTask;
 }
+
+module.exports = generateToAddressTaskFactory;

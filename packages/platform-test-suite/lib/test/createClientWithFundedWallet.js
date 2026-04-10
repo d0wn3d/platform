@@ -1,10 +1,10 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
-const fundWallet = require('@dashevo/wallet-lib/src/utils/fundWallet');
+const fundWallet = require('@gobyteevo/wallet-lib/src/utils/fundWallet');
 
 const {
   contractId: dpnsContractId,
-} = require('@dashevo/dpns-contract/lib/systemIds');
+} = require('@gobyteevo/dpns-contract/lib/systemIds');
 
 const getDAPISeeds = require('./getDAPISeeds');
 
@@ -13,34 +13,24 @@ const createFaucetClient = require('./createFaucetClient');
 let faucetClient;
 
 /**
- * Create and fund DashJS client
- * @param {number} amount - amount of Duffs to fund wallet with
+ * Create and fund GoByteJS client
+ * @param {number} amount - amount of Gobits to fund wallet with
  * @param {string} [HDPrivateKey]
  * @returns {Promise<Client>}
  */
 async function createClientWithFundedWallet(amount, HDPrivateKey = undefined) {
   const useFaucetWalletStorage = process.env.FAUCET_WALLET_USE_STORAGE === 'true';
-
-  const dapiAddresses = (process.env.DAPI_ADDRESSES || '')
-    .split(',')
-    .map((address) => address.trim())
-    .filter(Boolean);
+  const seeds = getDAPISeeds();
 
   const clientOpts = {
+    seeds,
     network: process.env.NETWORK,
-    timeout: 25000,
     apps: {
       dpns: {
         contractId: dpnsContractId,
       },
     },
   };
-
-  if (dapiAddresses.length > 0) {
-    clientOpts.dapiAddresses = dapiAddresses;
-  } else {
-    clientOpts.seeds = getDAPISeeds();
-  }
 
   if (!faucetClient || (faucetClient && useFaucetWalletStorage)) {
     faucetClient = createFaucetClient();
@@ -62,7 +52,7 @@ async function createClientWithFundedWallet(amount, HDPrivateKey = undefined) {
     walletOptions.mnemonic = null;
   }
 
-  const client = new Dash.Client({
+  const client = new GoByte.Client({
     ...clientOpts,
     wallet: walletOptions,
   });
@@ -70,7 +60,7 @@ async function createClientWithFundedWallet(amount, HDPrivateKey = undefined) {
   await fundWallet(faucetClient.wallet, client.wallet, amount);
 
   if (useFaucetWalletStorage) {
-    await faucetClient.disconnect();
+    await faucetClient.wallet.disconnect();
   }
 
   return client;

@@ -1,4 +1,4 @@
-const { MerkleBlock, Transaction } = require('@dashevo/dashcore-lib');
+const { MerkleBlock, Transaction } = require('@gobyteevo/gobytecore-lib');
 const should = require('should');
 
 const Blockchain = require('../lib/spvchain');
@@ -15,11 +15,9 @@ let chain = null;
 let merkleBlock = null;
 let merkleBlock2 = null;
 
-describe('SPV-DASH (forks & re-orgs) deserialized headers', () => {
-  before(async () => {
+describe('SPV-GOBYTE (forks & re-orgs) deserialized headers', () => {
+  before(() => {
     chain = new Blockchain('testnet');
-    await Blockchain.wasmX11Ready();
-    chain.initialize();
   });
 
   it('should get 26 testnet headers', () => {
@@ -84,10 +82,9 @@ describe('SPV-DASH (forks & re-orgs) deserialized headers', () => {
   });
 });
 
-describe('SPV-DASH (forks & re-orgs) serialized raw headers for mainnet', () => {
-  before(async () => {
-    chain = new Blockchain('mainnet', 10000);
-    chain.initialize(utils.normalizeHeader(mainnet[0]), 1);
+describe('SPV-GOBYTE (forks & re-orgs) serialized raw headers for mainnet', () => {
+  before(() => {
+    chain = new Blockchain('mainnet', 10000, utils.normalizeHeader(mainnet[0]));
   });
 
   it('should get 2000 mainnet headers', () => {
@@ -109,7 +106,7 @@ describe('SPV-DASH (forks & re-orgs) serialized raw headers for mainnet', () => 
     chain.getLongestChain().length.should.equal(2);
   });
 
-  it('should discard adding of duplicate block', () => {
+  it('should discard addding of duplicate block', () => {
     chain.addHeaders([mainnet[1]]);
     chain.getOrphanChunks().length.should.equal(0);
     chain.getLongestChain().length.should.equal(2);
@@ -129,10 +126,9 @@ describe('SPV-DASH (forks & re-orgs) serialized raw headers for mainnet', () => 
   });
 });
 
-describe('SPV-DASH (addHeaders) add many headers for testnet', () => {
-  before(async () => {
-    chain = new Blockchain('testnet', 10000);
-    chain.initialize(utils.normalizeHeader(testnet[0]), 1);
+describe('SPV-GOBYTE (addHeaders) add many headers for testnet', () => {
+  before(() => {
+    chain = new Blockchain('testnet', 10000, utils.normalizeHeader(testnet[0]));
   });
 
   it('should add the 1st 250 testnet headers', () => {
@@ -150,8 +146,7 @@ describe('SPV-DASH (addHeaders) add many headers for testnet', () => {
   });
 
   it('should add the 1st 250 testnet2 headers', () => {
-    chain = new Blockchain('testnet', 10000);
-    chain.initialize(utils.normalizeHeader(testnet2[0]), 1);
+    chain = new Blockchain('testnet', 10000, utils.normalizeHeader(testnet2[0]));
     chain.addHeaders(testnet2.slice(1, 250));
     chain.getOrphanChunks().length.should.equal(0);
     chain.getAllBranches().length.should.equal(1);
@@ -166,8 +161,7 @@ describe('SPV-DASH (addHeaders) add many headers for testnet', () => {
   });
 
   it('should add the 1st 250 testnet3 headers', () => {
-    chain = new Blockchain('testnet', 10000);
-    chain.initialize(utils.normalizeHeader(testnet3[0]), 1);
+    chain = new Blockchain('testnet', 10000, utils.normalizeHeader(testnet3[0]));
     chain.addHeaders(testnet3.slice(1, 250));
     chain.getOrphanChunks().length.should.equal(0);
     chain.getAllBranches().length.should.equal(1);
@@ -203,10 +197,9 @@ describe('SPV-DASH (addHeaders) add many headers for testnet', () => {
   });
 });
 
-describe('SPV-DASH (addHeaders) add testnet headers out of order', () => {
+describe('SPV-GOBYTE (addHeaders) add testnet headers out of order', () => {
   before(() => {
-    chain = new Blockchain('testnet', 10000);
-    chain.initialize(utils.normalizeHeader(testnet[0]), 1);
+    chain = new Blockchain('testnet', 10000, utils.normalizeHeader(testnet[0]));
   });
 
   it('should add the 1st 100 testnet headers', () => {
@@ -247,10 +240,9 @@ describe('SPV-DASH (addHeaders) add testnet headers out of order', () => {
   });
 });
 
-describe('SPV-DASH (addHeaders) add many headers for mainnet', () => {
+describe('SPV-GOBYTE (addHeaders) add many headers for mainnet', () => {
   before(() => {
-    chain = new Blockchain('mainnet', 10000);
-    chain.initialize(utils.normalizeHeader(mainnet[0]), 1);
+    chain = new Blockchain('mainnet', 10000, utils.normalizeHeader(mainnet[0]));
   });
 
   it('should add the 1st 500 mainnet headers', () => {
@@ -296,10 +288,9 @@ describe('SPV-DASH (addHeaders) add many headers for mainnet', () => {
   });
 });
 
-describe('SPV-DASH (addHeaders) add mainnet headers out of order', () => {
+describe('SPV-GOBYTE (addHeaders) add mainnet headers out of order', () => {
   before(() => {
-    chain = new Blockchain('mainnet', 10000);
-    chain.initialize(utils.normalizeHeader(mainnet[0]), 1);
+    chain = new Blockchain('mainnet', 10000, utils.normalizeHeader(mainnet[0]));
   });
 
   it('should add the 1st 100 mainnet headers', () => {
@@ -372,7 +363,7 @@ describe.skip('Blockstore', () => {
 // TODO:
 // Create scenarios where chain splits occur to form competing branches
 // Difficult with current chain provided by chainmanager as this is actually hardcoded
-// Dash testnet headers which requires significant CPU power to create forked chains from
+// GoByte testnet headers which requires significant CPU power to create forked chains from
 
 describe('MerkleProofs', () => {
   it('should validate tx inclusion in merkleblock', () => {
@@ -386,8 +377,7 @@ describe('MerkleProofs', () => {
 
 describe('Transaction validation', () => {
   before(() => {
-    chain = new Blockchain('testnet', 10000);
-    chain.initialize(utils.normalizeHeader(testnet[0]), 1);
+    chain = new Blockchain('testnet', 10000, utils.normalizeHeader(testnet[0]));
     chain.addHeaders(testnet.slice(1, 500));
   });
 

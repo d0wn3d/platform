@@ -1,0 +1,14 @@
+- Usage
+    - [new GoBytePlatformProtocol()](usage/GoBytePlatformProtocol.md)
+    - [dpp.dataContract](usage/dataContract.md)
+    - [dpp.document](usage/document.md)
+    - [dpp.identity](usage/identity.md)
+    - [dpp.stateTransition](usage/stateTransition.md)
+- Primitives
+    - [AbstractStateTransition](primitives/AbstractStateTransition.md)
+    - [DataContract](primitives/DataContract.md)
+    - [DataTrigger](primitives/DataTrigger.md)
+    - [Document](primitives/Document.md)
+    - [Identifier](primitives/Identifier.md)
+    - [Identity](primitives/Identity.md)
+- [License](https://github.com/gobyteevo/js-dpp/blob/master/LICENSE)

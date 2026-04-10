@@ -3,7 +3,7 @@ const {
     BroadcastStateTransitionRequest,
     PlatformPromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 const BroadcastStateTransitionResponse = require('./BroadcastStateTransitionResponse');
 const InvalidResponseError = require('../response/errors/InvalidResponseError');
 
@@ -14,6 +14,7 @@ const InvalidResponseError = require('../response/errors/InvalidResponseError');
 function broadcastStateTransitionFactory(grpcTransport) {
   /**
    * Broadcast State Transaction
+   *
    * @typedef {broadcastStateTransition}
    * @param {Buffer} stateTransition
    * @param {DAPIClientOptions} [options]

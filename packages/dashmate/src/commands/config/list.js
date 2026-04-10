@@ -1,9 +1,8 @@
-import { table } from 'table';
-import BaseCommand from '../../oclif/command/BaseCommand.js';
+const { table } = require('table');
 
-export default class ConfigListCommand extends BaseCommand {
-  static description = 'List available configs';
+const BaseCommand = require('../../oclif/command/BaseCommand');
 
+class ConfigListCommand extends BaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -24,3 +23,7 @@ export default class ConfigListCommand extends BaseCommand {
     console.log(output);
   }
 }
+
+ConfigListCommand.description = 'List available configs';
+
+module.exports = ConfigListCommand;

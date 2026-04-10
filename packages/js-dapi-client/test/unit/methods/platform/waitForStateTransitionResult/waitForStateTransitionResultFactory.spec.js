@@ -7,7 +7,7 @@ const {
     Proof,
     ResponseMetadata,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 const cbor = require('cbor');
 
 const waitForStateTransitionResultFactory = require('../../../../../lib/methods/platform/waitForStateTransitionResult/waitForStateTransitionResultFactory');
@@ -28,14 +28,9 @@ describe('waitForStateTransitionResultFactory', () => {
     const metadata = new ResponseMetadata();
     metadata.setHeight(metadataFixture.height);
     metadata.setCoreChainLockedHeight(metadataFixture.coreChainLockedHeight);
-    metadata.setTimeMs(metadataFixture.timeMs);
-    metadata.setProtocolVersion(metadataFixture.protocolVersion);
 
     response = new WaitForStateTransitionResultResponse();
-    response.setV0(
-      new WaitForStateTransitionResultResponse.WaitForStateTransitionResultResponseV0()
-        .setMetadata(metadata),
-    );
+    response.setMetadata(metadata);
 
     grpcTransportMock = {
       request: this.sinon.stub().resolves(response),
@@ -55,25 +50,13 @@ describe('waitForStateTransitionResultFactory', () => {
 
     const result = await waitForStateTransitionResult(hash, options);
 
-    expect(result.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
-    expect(result.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(result.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(result.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
-
+    expect(result.getMetadata()).to.deep.equal(metadataFixture);
     expect(result.getError()).to.equal(undefined);
     expect(result.getProof()).to.equal(undefined);
 
-    const { WaitForStateTransitionResultRequestV0 } = WaitForStateTransitionResultRequest;
     const request = new WaitForStateTransitionResultRequest();
-    request.setV0(
-      new WaitForStateTransitionResultRequestV0()
-        .setStateTransitionHash(hash)
-        .setProve(false),
-    );
+    request.setStateTransitionHash(hash);
+    request.setProve(false);
 
     expect(grpcTransportMock.request).to.be.calledOnceWithExactly(
       PlatformPromiseClient,
@@ -86,45 +69,30 @@ describe('waitForStateTransitionResultFactory', () => {
   it('should return response with proof', async () => {
     const proof = new Proof();
 
-    proof.setGrovedbProof(Buffer.from('merkleProof'));
-    proof.setQuorumHash(Buffer.from('quorumHash'));
+    proof.setMerkleProof(Buffer.from('merkleProof'));
+    proof.setSignatureLlmqHash(Buffer.from('signatureLlmqHash'));
     proof.setSignature(Buffer.from('signature'));
-    proof.setRound(42);
 
-    response.getV0().setProof(proof);
+    response.setProof(proof);
 
     options.prove = true;
 
     const result = await waitForStateTransitionResult(hash, options);
 
-    expect(result.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
-    expect(result.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(result.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(result.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
-
+    expect(result.getMetadata()).to.deep.equal(metadataFixture);
     expect(result.getError()).to.equal(undefined);
     expect(result.getProof()).to.be.deep.equal({
       merkleProof: Buffer.from('merkleProof'),
-      quorumHash: Buffer.from('quorumHash'),
+      signatureLLMQHash: Buffer.from('signatureLlmqHash'),
       signature: Buffer.from('signature'),
-      round: 42,
     });
     expect(result.getProof().getSignature()).to.deep.equal(Buffer.from('signature'));
-    expect(result.getProof().getGrovedbProof()).to.deep.equal(Buffer.from('merkleProof'));
-    expect(result.getProof().getQuorumHash()).to.deep.equal(Buffer.from('quorumHash'));
-    expect(result.getProof().getRound()).to.deep.equal(42);
+    expect(result.getProof().getMerkleProof()).to.deep.equal(Buffer.from('merkleProof'));
+    expect(result.getProof().getSignatureLLMQHash()).to.deep.equal(Buffer.from('signatureLlmqHash'));
 
-    const { WaitForStateTransitionResultRequestV0 } = WaitForStateTransitionResultRequest;
     const request = new WaitForStateTransitionResultRequest();
-    request.setV0(
-      new WaitForStateTransitionResultRequestV0()
-        .setStateTransitionHash(hash)
-        .setProve(true),
-    );
+    request.setStateTransitionHash(hash);
+    request.setProve(true);
 
     expect(grpcTransportMock.request).to.be.calledOnceWithExactly(
       PlatformPromiseClient,
@@ -135,42 +103,28 @@ describe('waitForStateTransitionResultFactory', () => {
   });
 
   it('should return response with error', async () => {
-    const data = cbor.encode({ data: 'error data' });
-
     const error = new StateTransitionBroadcastError();
     error.setCode(2);
     error.setMessage('Some error');
-    error.setData(data);
+    error.setData(cbor.encode({ data: 'error data' }));
 
-    response.getV0().setError(error);
+    response.setError(error);
 
     options.prove = true;
 
     const result = await waitForStateTransitionResult(hash, options);
 
-    expect(result.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
-    expect(result.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(result.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(result.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
-
+    expect(result.getMetadata()).to.deep.equal(metadataFixture);
     expect(result.getProof()).to.equal(undefined);
     expect(result.getError()).to.be.deep.equal({
       code: 2,
       message: 'Some error',
-      data: Buffer.from(data),
+      data: { data: 'error data' },
     });
 
-    const { WaitForStateTransitionResultRequestV0 } = WaitForStateTransitionResultRequest;
     const request = new WaitForStateTransitionResultRequest();
-    request.setV0(
-      new WaitForStateTransitionResultRequestV0()
-        .setStateTransitionHash(hash)
-        .setProve(true),
-    );
+    request.setStateTransitionHash(hash);
+    request.setProve(true);
 
     expect(grpcTransportMock.request).to.be.calledOnceWithExactly(
       PlatformPromiseClient,

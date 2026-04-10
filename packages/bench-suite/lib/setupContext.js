@@ -1,4 +1,4 @@
-const { convertCreditsToSatoshi } = require('@dashevo/wasm-dpp/lib/utils/creditsConverter');
+const { convertCreditsToSatoshi } = require('@gobyteevo/dpp/lib/identity/creditsConverter');
 
 const createClientWithFundedWallet = require('./client/createClientWithFundedWallet');
 
@@ -24,19 +24,19 @@ function setupContext(mocha, benchmarks, options) {
     }
 
     mocha.suite.beforeAll('Create and connect client', async () => {
-      context.dash = await createClientWithFundedWallet(
+      context.gobyte = await createClientWithFundedWallet(
         satoshis + 5000,
         options.client,
       );
     });
 
     mocha.suite.beforeAll('Create identity', async () => {
-      context.identity = await context.dash.platform.identities.register(satoshis);
+      context.identity = await context.gobyte.platform.identities.register(satoshis);
     });
 
     mocha.suite.afterAll('Disconnect client', async () => {
-      if (context.dash) {
-        await context.dash.disconnect();
+      if (context.gobyte) {
+        await context.gobyte.disconnect();
       }
     });
   }

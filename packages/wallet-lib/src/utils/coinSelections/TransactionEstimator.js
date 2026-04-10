@@ -1,12 +1,12 @@
 const _ = require('lodash');
 const {
   Address, Script, Transaction,
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 const logger = require('../../logger');
 const {
   FEES,
   VERSION_BYTES,
-  TXOUT_DUFFS_VALUE_BYTES,
+  TXOUT_GOBITS_VALUE_BYTES,
   N_LOCKTIME_BYTES,
   TXIN_OUTPOINT_TXID_BYTES,
   TXIN_OUTPOINT_INDEX_BYTES,
@@ -48,7 +48,7 @@ const calculateOutputsSize = (outputs, tx) => {
       script: pkScript,
     }));
 
-    outputsBytes += (TXOUT_DUFFS_VALUE_BYTES
+    outputsBytes += (TXOUT_GOBITS_VALUE_BYTES
       + pkScriptLengthBytes
       + pkScriptSigBytes);
   });
@@ -68,9 +68,9 @@ class TransactionEstimator {
     this.feeCategory = feeCategory;
   }
 
-  reduceFeeFromOutput(amountToReduce) {
+  reduceFeeFromOutput(amoutToReduce) {
     const output = this.state.outputs[0];
-    output.satoshis -= amountToReduce;
+    output.satoshis -= amoutToReduce;
   }
 
   getOutputs() {

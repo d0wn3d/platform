@@ -11,7 +11,7 @@ const WorkerFailedOnExecute = require('./WorkerFailedOnExecute');
 const InvalidAddress = require('./InvalidAddress');
 const InvalidAddressObject = require('./InvalidAddressObject');
 const InvalidOutput = require('./InvalidOutput');
-const InvalidDashcoreTransaction = require('./InvalidDashcoreTransaction');
+const InvalidGoBytecoreTransaction = require('./InvalidGoBytecoreTransaction');
 const InvalidRawTransaction = require('./InvalidRawTransaction');
 const InvalidStrategy = require('./InvalidStrategy');
 const InvalidStorageAdapter = require('./InvalidStorageAdapter');
@@ -44,7 +44,7 @@ module.exports = {
   InvalidAddressObject,
   InvalidOutput,
   InvalidStrategy,
-  InvalidDashcoreTransaction,
+  InvalidGoBytecoreTransaction,
   InvalidRawTransaction,
   InvalidStorageAdapter,
   InvalidTransactionObject,

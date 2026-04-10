@@ -1,17 +1,16 @@
 const EventEmitter = require('events');
-const NotFoundError = require('@dashevo/dapi-client/lib/transport/GrpcTransport/errors/NotFoundError');
-const getBlockchainStatus = require('../../transport/FixtureTransport/methods/getBlockchainStatus');
+const getStatus = require('../../transport/FixtureTransport/methods/getStatus');
 
 class TransportMock extends EventEmitter {
-  constructor(sinon, transactionStreamMock) {
+  constructor(sinonSandbox, transactionStreamMock) {
     super();
-    this.sinon = sinon;
+    this.sinonSandbox = sinonSandbox;
 
     this.height = 42;
 
-    this.getBestBlockHeight = sinon.stub().returns(42);
-    this.subscribeToTransactionsWithProofs = sinon.stub().returns(transactionStreamMock);
-    this.getBlockHeaderByHeight = sinon.stub()
+    this.getBestBlockHeight = sinonSandbox.stub().returns(42);
+    this.subscribeToTransactionsWithProofs = sinonSandbox.stub().returns(transactionStreamMock);
+    this.getBlockHeaderByHeight = sinonSandbox.stub()
       .returns({
         hash: '000000059885815cfc06ba74b814200d29658394dbe5d1e93948a8587947747b',
         version: 536870912,
@@ -21,21 +20,19 @@ class TransportMock extends EventEmitter {
         bits: 503385436,
         nonce: 351770,
       });
-    this.subscribeToBlocks = sinon.stub();
-    this.getIdentityByPublicKeyHash = sinon.stub()
-      .rejects(new NotFoundError('Identity not found', {}, null));
-    this.sendTransaction = sinon.stub();
-    this.getTransaction = sinon.stub();
-    this.getBlockHeaderByHash = sinon.stub();
-    this.getBlockchainStatus = sinon.stub().resolves(getBlockchainStatus.call(this));
+    this.subscribeToBlocks = sinonSandbox.stub();
+    this.getIdentitiesByPublicKeyHashes = sinonSandbox.stub().returns([]);
+    this.sendTransaction = sinonSandbox.stub();
+    this.getTransaction = sinonSandbox.stub();
+    this.getBlockHeaderByHash = sinonSandbox.stub();
+    this.getStatus = sinonSandbox.stub().resolves(getStatus.call(this));
 
     const provider = new EventEmitter();
-    provider.stop = sinon.stub().callsFake(() => {
+    provider.stop = sinonSandbox.stub().callsFake(() => {
       provider.emit('STOPPED');
     });
-    provider.initializeChainWith = sinon.spy();
-    provider.readHistorical = sinon.spy();
-    provider.startContinuousSync = sinon.spy();
+    provider.readHistorical = sinonSandbox.spy();
+    provider.startContinuousSync = sinonSandbox.spy();
     provider.spvChain = {
       getLongestChain() {
         return [];
@@ -47,7 +44,7 @@ class TransportMock extends EventEmitter {
     this.client = {
       blockHeadersProvider: provider,
       core: {
-        subscribeToTransactionsWithProofs: sinon.stub().returns(transactionStreamMock),
+        subscribeToTransactionsWithProofs: sinonSandbox.stub().returns(transactionStreamMock),
       },
     };
   }

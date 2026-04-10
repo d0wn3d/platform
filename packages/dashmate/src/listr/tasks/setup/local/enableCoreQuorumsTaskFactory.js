@@ -1,16 +1,21 @@
-import { Listr } from 'listr2';
-import { LLMQ_TYPE_TEST_PLATFORM, NETWORK_LOCAL } from '../../../../constants.js';
-import waitForNodesToHaveTheSameHeight from '../../../../core/waitForNodesToHaveTheSameHeight.js';
-import waitForQuorumPhase from '../../../../core/quorum/waitForQuorumPhase.js';
-import waitForQuorumConnections from '../../../../core/quorum/waitForQuorumConnections.js';
-import waitForQuorumCommitments from '../../../../core/quorum/waitForQuorumCommitements.js';
-import wait from '../../../../util/wait.js';
-import waitForMasternodeProbes from '../../../../core/quorum/waitForMasternodeProbes.js';
+const { Listr } = require('listr2');
+const isEqual = require('lodash.isequal');
+
+const wait = require('../../../../util/wait');
+
+const { LLMQ_TYPE_TEST, NETWORK_LOCAL } = require('../../../../constants');
+
+const waitForQuorumPhase = require('../../../../core/quorum/waitForQuorumPhase');
+const waitForNodesToHaveTheSameHeight = require('../../../../core/waitForNodesToHaveTheSameHeight');
+const waitForQuorumConnections = require('../../../../core/quorum/waitForQuorumConnections');
+const waitForMasternodeProbes = require('../../../../core/quorum/waitForMasternodeProbes');
+const waitForQuorumCommitments = require('../../../../core/quorum/waitForQuorumCommitements');
+
 /**
  * @param {generateBlocks} generateBlocks
  * @return {enableCoreQuorumsTask}
  */
-export default function enableCoreQuorumsTaskFactory(generateBlocks) {
+function enableCoreQuorumsTaskFactory(generateBlocks) {
   /**
    * @typedef {enableCoreQuorumsTask}
    * @return {Listr}
@@ -31,10 +36,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
           ctx.expectedJustifications = 0;
           ctx.expectedComplaints = 0;
 
-          ctx.masternodeCoreServices = ctx.coreServices
-            .filter((coreService) => coreService.getConfig().getName() !== 'local_seed');
-
-          ctx.masternodeRpcClients = ctx.masternodeCoreServices
+          ctx.masternodeRpcClients = ctx.coreServices
+            .filter((coreService) => coreService.getConfig().getName() !== 'local_seed')
             .map((coreService) => coreService.getRpcClient());
         },
       },
@@ -50,6 +53,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
           // move forward to next DKG
           const blocksUntilNextDKG = 24 - (bestBlockHeight % 24);
           if (blocksUntilNextDKG !== 0) {
+            await ctx.bumpMockTime();
+
             await generateBlocks(
               ctx.seedCoreService,
               blocksUntilNextDKG,
@@ -80,6 +85,7 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
           await waitForQuorumConnections(
             ctx.masternodeRpcClients,
             ctx.expectedConnections,
+            ctx.bumpMockTime,
           );
 
           const { result: sporks } = await ctx.seedRpcClient.spork('show');
@@ -88,8 +94,11 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
           if (isSpork21Active) {
             await waitForMasternodeProbes(
               ctx.masternodeRpcClients,
+              ctx.bumpMockTime,
             );
           }
+
+          await ctx.bumpMockTime();
 
           await generateBlocks(
             ctx.seedCoreService,
@@ -112,6 +121,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
             2,
             ctx.expectedMembers,
           );
+
+          await ctx.bumpMockTime();
 
           await generateBlocks(
             ctx.seedCoreService,
@@ -137,6 +148,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
             ctx.expectedComplaints,
           );
 
+          await ctx.bumpMockTime();
+
           await generateBlocks(
             ctx.seedCoreService,
             2,
@@ -161,6 +174,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
             ctx.expectedJustifications,
           );
 
+          await ctx.bumpMockTime();
+
           await generateBlocks(
             ctx.seedCoreService,
             2,
@@ -184,6 +199,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
             'receivedPrematureCommitments',
             ctx.expectedCommitments,
           );
+
+          await ctx.bumpMockTime();
 
           await generateBlocks(
             ctx.seedCoreService,
@@ -218,6 +235,8 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
       {
         title: 'Mining final commitment',
         task: async (ctx, task) => {
+          await ctx.bumpMockTime();
+
           await generateBlocks(
             ctx.seedCoreService,
             1,
@@ -225,10 +244,11 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
           );
 
           let { result: newQuorumList } = await ctx.seedRpcClient.quorum('list');
-          let testPlatformQuorumEnabled = !!newQuorumList[LLMQ_TYPE_TEST_PLATFORM][0];
 
-          while (!testPlatformQuorumEnabled) {
+          while (isEqual(ctx.initialQuorumList, newQuorumList)) {
             await wait(300);
+
+            await ctx.bumpMockTime();
 
             await generateBlocks(
               ctx.seedCoreService,
@@ -242,20 +262,17 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
             );
 
             ({ result: newQuorumList } = await ctx.seedRpcClient.quorum('list'));
-            testPlatformQuorumEnabled = !!newQuorumList[LLMQ_TYPE_TEST_PLATFORM][0];
           }
 
           const { result: quorumList } = await ctx.seedRpcClient.quorum('list', 1);
 
           // eslint-disable-next-line prefer-destructuring
-          ctx.quorumHash = quorumList[LLMQ_TYPE_TEST_PLATFORM][0];
+          ctx.quorumHash = quorumList[LLMQ_TYPE_TEST][0];
 
-          const llmqType = ctx.masternodeCoreServices[0].getConfig().get('platform.drive.abci.validatorSet.quorum.llmqType');
-
-          const { result: quorumInfo } = await ctx.seedRpcClient.quorum('info', llmqType, ctx.quorumHash);
+          const { result: quorumInfo } = await ctx.seedRpcClient.quorum('info', 100, ctx.quorumHash);
 
           // Mine 8 (SIGN_HEIGHT_OFFSET) more blocks to make sure
-          // that the new quorum gets eligible for signing sessions
+          // that the new quorum gets eligable for signing sessions
           await generateBlocks(
             ctx.seedCoreService,
             8,
@@ -276,3 +293,5 @@ export default function enableCoreQuorumsTaskFactory(generateBlocks) {
 
   return enableCoreQuorumsTask;
 }
+
+module.exports = enableCoreQuorumsTaskFactory;

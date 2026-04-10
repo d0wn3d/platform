@@ -1,9 +1,8 @@
-import DashCoreLib from '@dashevo/dashcore-lib';
-import { toDash } from '../../util/satoshiConverter.js';
-import { NETWORK_LOCAL } from '../../constants.js';
-import wait from '../../util/wait.js';
+const { PrivateKey } = require('@gobyteevo/gobytecore-lib');
+const wait = require('../../util/wait');
+const { toGoByte } = require('../../util/satoshiConverter');
+const { NETWORK_LOCAL } = require('../../constants');
 
-const { PrivateKey } = DashCoreLib;
 /**
  *
  * @typedef waitForBalanceToConfirm
@@ -13,7 +12,7 @@ const { PrivateKey } = DashCoreLib;
  * @param {function(balance: number)} [progressCallback]
  * @returns {Promise<void>}
  */
-export default async function waitForBalanceToConfirm(
+async function waitForBalanceToConfirm(
   coreService,
   network,
   address,
@@ -36,6 +35,8 @@ export default async function waitForBalanceToConfirm(
         addresses: [address],
       }));
 
-    await progressCallback(toDash(balanceImmature));
+    await progressCallback(toGoByte(balanceImmature));
   } while (balanceImmature > 0);
 }
+
+module.exports = waitForBalanceToConfirm;

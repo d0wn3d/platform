@@ -1,8 +1,9 @@
-import {Block, BlockHeader, Transaction} from "@dashevo/dashcore-lib";
-export declare interface Transport {
-    announce(eventName: string, args: any[]): void
+import {Block, BlockHeader, Transaction} from "@gobyteevo/gobytecore-lib";
 
-    disconnect(): void
+export declare interface Transport {
+    announce(eventName, args)
+
+    disconnect()
 
     getBestBlock(): Promise<Block>
 
@@ -12,21 +13,21 @@ export declare interface Transport {
 
     getBestBlockHeight(): Promise<number>
 
-    getBlockByHash(hash: string): Promise<Block>
+    getBlockByHash(hash): Promise<Block>
 
-    getBlockByHeight(height: number): Promise<Block>
+    getBlockByHeight(height): Promise<Block>
 
-    getBlockHeaderByHash(hash: string): Promise<BlockHeader>
+    getBlockHeaderByHash(hash): Promise<BlockHeader>
 
-    getBlockHeaderByHeight(height: number): Promise<BlockHeader>
+    getBlockHeaderByHeight(height): Promise<BlockHeader>
 
-    getIdentityByPublicKeyHash(publicKeyHash: Buffer): Promise<Buffer[]>
+    getIdentitiesByPublicKeyHashes(publicKeyHashes: Buffer[]): Promise<Buffer[]>
 
-    getBlockchainStatus(): Promise<object>
+    getStatus(): Promise<object>
 
-    getTransaction(txid: string): Promise<Transaction>
+    getTransaction(txid): Promise<Transaction>
 
-    sendTransaction(serializedTransaction: string): Promise<string>
+    sendTransaction(serializedTransaction): Promise<string>
 
-    subscribeToAddressesTransactions(): Promise<void>
+    subscribeToAddressesTransactions()
 }

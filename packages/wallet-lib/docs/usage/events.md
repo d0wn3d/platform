@@ -1,34 +1,34 @@
-## Events 
+## Events
 
 ```javascript
-const {EVENTS} = require('@dashevo/wallet-lib');
+const {EVENTS} = require('@gobyteevo/wallet-lib');
 const {FETCHED_CONFIRMED_TRANSACTION} = EVENTS;
 const doSomethingConfirmedTransactionFetched = (tx) => {...}
 account.on(FETCHED_CONFIRMED_TRANSACTION, doSomethingConfirmedTransactionFetched);
 ```
 
-Events types : 
+Events types :
 
 
 ### Storage
 
-| Event Name                 | Description                                             | 
+| Event Name                 | Description                                             |
 | -------------------------- |:-------------------------------------------------------:|
-| CONFIGURED                 |  thrown when Storage has configured the adapter.       |
+| CONFIGURED                 |  throwed when Storage has configured the adapter.       |
 | REHYDRATE_STATE_FAILED     | onFailedRehydrateState                                  |
-| REHYDRATE_STATE_SUCCESS    | thrown when Storage has successfully rehydrated the data|
+| REHYDRATE_STATE_SUCCESS    | throwed when Storage has succesfully rehydrated the data|
 
-### General 
+### General
 
-| Event Name                 | Description                          | 
+| Event Name                 | Description                          |
 | -------------------------- |:------------------------------------:|
-| READY                      |  thrown when ready to be used       |
+| READY                      |  throwed when ready to be used       |
 
 
 
 ### Sync Info
 
-| Event Name                       | Description                                                          | 
+| Event Name                       | Description                                                          |
 | -------------------------------- |:--------------------------------------------------------------------:|
 | BLOCKHEIGHT_CHANGED              | When the chain has moved from one block forward                      |
 | FETCHED_UNCONFIRMED_TRANSACTION  | When we got to fetch an unconfirmed transaction, we throw this event |
@@ -38,7 +38,9 @@ Events types :
 
 ### Balance
 
-| Event Name                   | Description                                                            | 
+| Event Name                   | Description                                                            |
 | ---------------------------- |:----------------------------------------------------------------------:|
 | UNCONFIRMED_BALANCE_CHANGED  | When unconfirmed balance change, we gives the delta + totalValue       |
 | BALANCE_CHANGED              | When the balance change, we gives the delta + totalValue               |
+
+

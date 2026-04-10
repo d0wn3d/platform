@@ -1,3 +1,4 @@
 exit: true
 timeout: 5000
-require: ./src/test/bootstrap.js
+file:
+  - ./src/test/bootstrap.js

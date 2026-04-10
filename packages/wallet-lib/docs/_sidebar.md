@@ -1,8 +1,8 @@
 - Getting started
     - [Quick start](getting-started/quickstart.md)
     - [Quick introduction to core concepts](getting-started/core-concepts.md)
-- Usage 
-    - [DAPI](usage/dapi.md)   
+- Usage
+    - [DAPI](usage/dapi.md)
     - [Examples](usage/examples.md)
     - [Coin Selection](usage/coinSelection.md)
     - Account
@@ -90,8 +90,8 @@
         - [`categorizeTransactions()`](utils/categorizeTransactions.md)
         - [`classifyAddresses()`](utils/classifyAddresses.md)
         - [`coinSelection()`](utils/coinSelection.md)
-        - [`dashToDuffs()`](utils/dashToDuffs.md)
-        - [`duffsToDash()`](utils/duffsToDash.md)
+        - [`gobyteToGobits()`](utils/gobyteToGobits.md)
+        - [`gobitsToGoByte()`](utils/gobitsToGoByte.md)
         - [`extendTransactionsWithMetadata()`](utils/extendTransactionsWithMetadata.md)
         - [`filterTransactions()`](utils/filterTransactions.md)
         - [`getBytesOf()`](utils/getBytesOf.md)
@@ -107,8 +107,8 @@
         - [`CONFIRMED_BALANCE_CHANGED`](events/confirmed_balance_changed.md)
         - [`UNCONFIRMED_BALANCE_CHANGED`](events/unconfirmed_balance_changed.md)
         - [`BLOCKHEIGHT_CHANGED`](events/blockheight_changed.md)
-    
-- Plugins 
+
+- Plugins
     - [Using a plugin](plugins/using-a-plugin.md)
     - [Writing a new plugin](plugins/writing-a-new-plugin.md)
     - [Wallet workers](plugins/wallet-workers.md)
@@ -116,4 +116,4 @@
 - Develop
     - [Logging](develop/logging.md)
     - [Persistence](develop/persistence.md)
-- [License](https://github.com/dashevo/wallet-lib/blob/master/LICENSE)
+- [License](https://github.com/gobyteevo/wallet-lib/blob/master/LICENSE)

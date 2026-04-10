@@ -1,4 +1,4 @@
-// const { hasValidTarget } = require('@dashevo/dark-gravity-wave');
+// const { hasValidTarget } = require('@gobyteevo/dark-gravity-wave');
 const merkleProofs = require('./merkleproofs');
 // const utils = require('./utils');
 
@@ -16,7 +16,7 @@ const merkleProofs = require('./merkleproofs');
 // }
 
 // Must be strictly greater than the median time of the previous 11 blocks.
-// https://dash-docs.github.io/en/developer-reference#block-headers
+// https://gobyte-docs.github.io/en/developer-reference#block-headers
 // function hasGreaterThanMedianTimestamp(newHeader, previousHeaders) {
 //   if (previousHeaders.length < MIN_TIMESTAMP_HEADERS) return true;
 //   const headerNormalised = utils.normalizeHeader(newHeader);
@@ -37,7 +37,7 @@ function isValidBlockHeader(/* newHeader, previousHeaders, network = 'mainnet' *
   //       utils.getDgwBlock(newHeader), previousHeaders.map((h) => utils.getDgwBlock(h)), network,
   //     );
   // }
-  // // TODO: eventually this check start failing in dashmate
+  // // TODO: eventually this check start failing in gobytemate
   // return newHeader.validProofOfWork()
   //   && newHeader.validTimestamp()
   //   && hasGreaterThanMedianTimestamp(newHeader, previousHeaders);

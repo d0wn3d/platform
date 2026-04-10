@@ -1,21 +1,17 @@
-import CoreService from './CoreService.js';
+const CoreService = require('./CoreService');
 
 /**
  * @param {createRpcClient} createRpcClient
  * @param {waitForCoreStart} waitForCoreStart
  * @param {waitForCoreSync} waitForCoreSync
  * @param {DockerCompose} dockerCompose
- * @param {getConnectionHost} getConnectionHost
- * @param {ensureFileMountExists} ensureFileMountExists
  * @return {startCore}
  */
-export default function startCoreFactory(
+function startCoreFactory(
   createRpcClient,
   waitForCoreStart,
   waitForCoreSync,
   dockerCompose,
-  getConnectionHost,
-  ensureFileMountExists,
 ) {
   /**
    * @typedef startCore
@@ -42,7 +38,7 @@ export default function startCoreFactory(
 
     // Run Core service
     const coreCommand = [
-      'dashd',
+      'gobyted',
     ];
 
     if (options.addressIndex) {
@@ -59,13 +55,8 @@ export default function startCoreFactory(
       coreCommand.push('--disablewallet=1');
     }
 
-    const logFilePath = config.get('core.log.filePath');
-    if (logFilePath !== null) {
-      ensureFileMountExists(logFilePath, 0o666);
-    }
-
     const coreContainer = await dockerCompose.runService(
-      config,
+      config.toEnvs(),
       'core',
       coreCommand,
       [
@@ -77,9 +68,8 @@ export default function startCoreFactory(
     const rpcClient = createRpcClient(
       {
         port: config.get('core.rpc.port'),
-        user: 'dashmate',
-        pass: config.get('core.rpc.users.dashmate.password'),
-        host: await getConnectionHost(config, 'core', 'core.rpc.host'),
+        user: config.get('core.rpc.user'),
+        pass: config.get('core.rpc.password'),
       },
     );
 
@@ -97,3 +87,5 @@ export default function startCoreFactory(
 
   return startCore;
 }
+
+module.exports = startCoreFactory;

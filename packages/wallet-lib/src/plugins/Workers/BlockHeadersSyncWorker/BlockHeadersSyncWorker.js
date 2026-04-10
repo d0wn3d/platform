@@ -1,4 +1,4 @@
-const BlockHeadersProvider = require('@dashevo/dapi-client/lib/BlockHeadersProvider/BlockHeadersProvider');
+const BlockHeadersProvider = require('@gobyteevo/dapi-client/lib/BlockHeadersProvider/BlockHeadersProvider');
 const Worker = require('../../Worker');
 const logger = require('../../../logger');
 const EVENTS = require('../../../EVENTS');

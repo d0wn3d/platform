@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class ContainerIsNotPresentError extends AbstractError {
+class ContainerIsNotPresentError extends AbstractError {
   /**
    * @param {string} serviceName
    */
@@ -19,3 +19,5 @@ export default class ContainerIsNotPresentError extends AbstractError {
     return this.serviceName;
   }
 }
+
+module.exports = ContainerIsNotPresentError;

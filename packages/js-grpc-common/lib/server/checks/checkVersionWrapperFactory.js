@@ -10,7 +10,7 @@ const {
 } = require('../../utils/semanticVersioningConversion');
 
 /**
- * Check version wrapper handler (factory)
+ * Check version wrapper hanldler (factory)
  *
  * @param {string} serverProtocolVersionString
  *
@@ -23,7 +23,9 @@ function checkVersionWrapperFactory(serverProtocolVersionString) {
   );
 
   const serverMetadata = new Metadata();
-  serverMetadata.set('protocolVersion', serverProtocolVersionNumber);
+  serverMetadata.set(
+    'protocolVersion', serverProtocolVersionNumber,
+  );
 
   /**
    *

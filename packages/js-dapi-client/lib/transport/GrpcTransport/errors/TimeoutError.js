@@ -1,4 +1,4 @@
-const grpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const grpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
 
 const RetriableResponseError = require('../../errors/response/RetriableResponseError');
 

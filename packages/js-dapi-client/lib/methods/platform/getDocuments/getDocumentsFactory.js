@@ -5,7 +5,7 @@ const {
     PlatformPromiseClient,
     GetDocumentsRequest,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const GetDocumentsResponse = require('./GetDocumentsResponse');
 const InvalidResponseError = require('../response/errors/InvalidResponseError');
@@ -17,6 +17,7 @@ const InvalidResponseError = require('../response/errors/InvalidResponseError');
 function getDocumentsFactory(grpcTransport) {
   /**
    * Fetch Documents from Drive
+   *
    * @typedef {getDocuments}
    * @param {Buffer} contractId - Data Contract ID
    * @param {string} type - Document type
@@ -42,7 +43,6 @@ function getDocumentsFactory(grpcTransport) {
       orderBySerialized = cbor.encode(orderBy);
     }
 
-    const { GetDocumentsRequestV0 } = GetDocumentsRequest;
     const getDocumentsRequest = new GetDocumentsRequest();
     // need to convert Identifier to pure buffer as google protobuf doesn't support extended buffers
     // https://github.com/protocolbuffers/protobuf/blob/master/js/binary/utils.js#L1049
@@ -55,17 +55,14 @@ function getDocumentsFactory(grpcTransport) {
       contractId = Buffer.from(contractId);
     }
 
-    getDocumentsRequest.setV0(
-      new GetDocumentsRequestV0()
-        .setDataContractId(contractId)
-        .setDocumentType(type)
-        .setWhere(whereSerialized)
-        .setOrderBy(orderBySerialized)
-        .setLimit(limit)
-        .setStartAfter(startAfter)
-        .setStartAt(startAt)
-        .setProve(!!options.prove),
-    );
+    getDocumentsRequest.setDataContractId(contractId);
+    getDocumentsRequest.setDocumentType(type);
+    getDocumentsRequest.setWhere(whereSerialized);
+    getDocumentsRequest.setOrderBy(orderBySerialized);
+    getDocumentsRequest.setLimit(limit);
+    getDocumentsRequest.setStartAfter(startAfter);
+    getDocumentsRequest.setStartAt(startAt);
+    getDocumentsRequest.setProve(!!options.prove);
 
     let lastError;
 

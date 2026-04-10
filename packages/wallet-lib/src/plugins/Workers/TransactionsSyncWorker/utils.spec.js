@@ -2,9 +2,9 @@ const { expect } = require('chai');
 
 const {
   PrivateKey, Transaction,
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 
-const { mockUtxo } = require('../../../test/mocks/dashcore/transaction');
+const { mockUtxo } = require('../../../test/mocks/gobytecore/transaction');
 
 const utils = require('./utils');
 

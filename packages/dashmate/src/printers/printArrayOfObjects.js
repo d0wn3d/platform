@@ -1,8 +1,9 @@
-import { table } from 'table';
+const stripAnsi = require('strip-ansi');
+const { table } = require('table');
 
-import { OUTPUT_FORMATS } from '../constants.js';
+const { OUTPUT_FORMATS } = require('../constants');
 
-import UnsupportedFormatError from './errors/UnsupportedFormatError.js';
+const UnsupportedFormatError = require('./errors/UnsupportedFormatError');
 
 /**
  * Prints object using specified output format
@@ -10,7 +11,7 @@ import UnsupportedFormatError from './errors/UnsupportedFormatError.js';
  * @param {[Object[]]} array
  * @param {string} format
  */
-export default function printArrayOfObjects(array, format) {
+function printArrayofObjects(array, format) {
   let output;
   switch (format) {
     case OUTPUT_FORMATS.PLAIN: {
@@ -26,7 +27,15 @@ export default function printArrayOfObjects(array, format) {
       break;
     }
     case OUTPUT_FORMATS.JSON: {
-      output = JSON.stringify(array);
+      const cleanArray = [];
+      array.forEach((outputRow, i) => {
+        const cleanRow = {};
+        Object.keys(outputRow).forEach((key) => {
+          cleanRow[key] = stripAnsi(outputRow[key]);
+        });
+        cleanArray[i] = cleanRow;
+      });
+      output = JSON.stringify(cleanArray);
       break;
     }
     default: {
@@ -36,6 +45,6 @@ export default function printArrayOfObjects(array, format) {
 
   // eslint-disable-next-line no-console
   console.log(output);
-
-  return output;
 }
+
+module.exports = printArrayofObjects;

@@ -1,4 +1,4 @@
-import { Platform } from '../../Platform';
+import {Platform} from "../../Platform";
 
 /**
  * Create and prepare contracts for the platform
@@ -8,25 +8,10 @@ import { Platform } from '../../Platform';
  * @param identity - identity
  * @returns created contracts
  */
-export async function create(
-  this: Platform,
-  contractDefinitions: any,
-  identity: any,
-): Promise<any> {
-  this.logger.debug('[Contracts#create] create data contract');
+export async function create(this: Platform, contractDefinitions: any, identity: any): Promise<any> {
+    await this.initialize();
 
-  await this.initialize();
-
-  const identityNonce = await this.nonceManager.bumpIdentityNonce(identity.getId());
-  const dataContract = this.dpp.dataContract.create(
-    identity.getId(),
-    BigInt(identityNonce),
-    contractDefinitions,
-  );
-
-  this.logger.debug(`[Contracts#create] created data contract "${dataContract.getId()}"`);
-
-  return dataContract;
+    return this.dpp.dataContract.create(identity.getId(), contractDefinitions);
 }
 
 export default create;

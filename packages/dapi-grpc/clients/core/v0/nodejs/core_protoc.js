@@ -15,42 +15,37 @@ var jspb = require('google-protobuf');
 var goog = jspb;
 const proto = {};
 
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BlockHeaders', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BloomFilter', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockRequest.BlockCase', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Status', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetTransactionRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.GetTransactionResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.InstantSendLockMessages', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.MasternodeListRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.MasternodeListResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.RawTransactions', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse', null, { proto });
-goog.exportSymbol('proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BlockHeaders', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BloomFilter', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetBlockRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetBlockRequest.BlockCase', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetBlockResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.Status', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Status', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetTransactionRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.GetTransactionResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.RawTransactions', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse', null, { proto });
+goog.exportSymbol('proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase', null, { proto });
 /**
  * Generated by JsPbCodeGenerator.
  * @param {Array=} opt_data Optional initial data array, typically from a
@@ -61,16 +56,16 @@ goog.exportSymbol('proto.org.dash.platform.dapi.v0.TransactionsWithProofsRespons
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusRequest, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest';
+  proto.org.gobyte.platform.dapi.v0.GetStatusRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusRequest';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -82,16 +77,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -103,16 +98,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -124,16 +119,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -145,16 +140,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -166,16 +161,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -187,16 +182,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -208,16 +203,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.displayName = 'proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest';
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.displayName = 'proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -229,16 +224,37 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_);
+};
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetBlockRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.org.gobyte.platform.dapi.v0.GetBlockRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.GetBlockRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetBlockResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.displayName = 'proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse';
+  proto.org.gobyte.platform.dapi.v0.GetBlockResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.GetBlockResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -250,37 +266,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockRequest, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.GetBlockRequest.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockRequest';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.GetBlockResponse = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBlockResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBlockResponse.displayName = 'proto.org.dash.platform.dapi.v0.GetBlockResponse';
+  proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -292,16 +287,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.displayName = 'proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest';
+  proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -313,16 +308,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetTransactionRequest, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.displayName = 'proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse';
+  proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.GetTransactionRequest';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -334,16 +329,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetTransactionResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.displayName = 'proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest';
+  proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.GetTransactionResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -355,16 +350,79 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_);
+};
+goog.inherits(proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_);
+};
+goog.inherits(proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.org.gobyte.platform.dapi.v0.BlockHeaders = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.org.gobyte.platform.dapi.v0.BlockHeaders.repeatedFields_, null);
+};
+goog.inherits(proto.org.gobyte.platform.dapi.v0.BlockHeaders, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.org.gobyte.platform.dapi.v0.BlockHeaders.displayName = 'proto.org.gobyte.platform.dapi.v0.BlockHeaders';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.displayName = 'proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse';
+  proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -376,16 +434,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetTransactionRequest, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetTransactionRequest.displayName = 'proto.org.dash.platform.dapi.v0.GetTransactionRequest';
+  proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -397,16 +455,37 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse = function(opt_data) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_);
+};
+goog.inherits(proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest, jspb.Message);
+if (goog.DEBUG && !COMPILED) {
+  /**
+   * @public
+   * @override
+   */
+  proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.displayName = 'proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest';
+}
+/**
+ * Generated by JsPbCodeGenerator.
+ * @param {Array=} opt_data Optional initial data array, typically from a
+ * server response, or constructed directly in Javascript. The array is used
+ * in place and becomes part of the constructed object. It is not cloned.
+ * If no data is provided, the constructed object will be empty, but still
+ * valid.
+ * @extends {jspb.Message}
+ * @constructor
+ */
+proto.org.gobyte.platform.dapi.v0.BloomFilter = function(opt_data) {
   jspb.Message.initialize(this, opt_data, 0, -1, null, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.GetTransactionResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.BloomFilter, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.GetTransactionResponse.displayName = 'proto.org.dash.platform.dapi.v0.GetTransactionResponse';
+  proto.org.gobyte.platform.dapi.v0.BloomFilter.displayName = 'proto.org.gobyte.platform.dapi.v0.BloomFilter';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -418,16 +497,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.displayName = 'proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest';
+  proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.displayName = 'proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -439,16 +518,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_);
+proto.org.gobyte.platform.dapi.v0.RawTransactions = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.org.gobyte.platform.dapi.v0.RawTransactions.repeatedFields_, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.RawTransactions, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.displayName = 'proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse';
+  proto.org.gobyte.platform.dapi.v0.RawTransactions.displayName = 'proto.org.gobyte.platform.dapi.v0.RawTransactions';
 }
 /**
  * Generated by JsPbCodeGenerator.
@@ -460,205 +539,16 @@ if (goog.DEBUG && !COMPILED) {
  * @extends {jspb.Message}
  * @constructor
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, proto.org.dash.platform.dapi.v0.BlockHeaders.repeatedFields_, null);
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages = function(opt_data) {
+  jspb.Message.initialize(this, opt_data, 0, -1, proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.repeatedFields_, null);
 };
-goog.inherits(proto.org.dash.platform.dapi.v0.BlockHeaders, jspb.Message);
+goog.inherits(proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages, jspb.Message);
 if (goog.DEBUG && !COMPILED) {
   /**
    * @public
    * @override
    */
-  proto.org.dash.platform.dapi.v0.BlockHeaders.displayName = 'proto.org.dash.platform.dapi.v0.BlockHeaders';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.displayName = 'proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.displayName = 'proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.displayName = 'proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.BloomFilter = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.BloomFilter, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.BloomFilter.displayName = 'proto.org.dash.platform.dapi.v0.BloomFilter';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.displayName = 'proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.RawTransactions = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, proto.org.dash.platform.dapi.v0.RawTransactions.repeatedFields_, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.RawTransactions, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.RawTransactions.displayName = 'proto.org.dash.platform.dapi.v0.RawTransactions';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, proto.org.dash.platform.dapi.v0.InstantSendLockMessages.repeatedFields_, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.InstantSendLockMessages, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.InstantSendLockMessages.displayName = 'proto.org.dash.platform.dapi.v0.InstantSendLockMessages';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.MasternodeListRequest, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.MasternodeListRequest.displayName = 'proto.org.dash.platform.dapi.v0.MasternodeListRequest';
-}
-/**
- * Generated by JsPbCodeGenerator.
- * @param {Array=} opt_data Optional initial data array, typically from a
- * server response, or constructed directly in Javascript. The array is used
- * in place and becomes part of the constructed object. It is not cloned.
- * If no data is provided, the constructed object will be empty, but still
- * valid.
- * @extends {jspb.Message}
- * @constructor
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse = function(opt_data) {
-  jspb.Message.initialize(this, opt_data, 0, -1, null, null);
-};
-goog.inherits(proto.org.dash.platform.dapi.v0.MasternodeListResponse, jspb.Message);
-if (goog.DEBUG && !COMPILED) {
-  /**
-   * @public
-   * @override
-   */
-  proto.org.dash.platform.dapi.v0.MasternodeListResponse.displayName = 'proto.org.dash.platform.dapi.v0.MasternodeListResponse';
+  proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.displayName = 'proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages';
 }
 
 
@@ -676,8 +566,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -686,11 +576,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.prototype.toObject = 
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
 
   };
@@ -706,23 +596,23 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.toObject = function(i
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusRequest}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusRequest;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusRequest}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -742,9 +632,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.deserializeBinaryFrom
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetStatusRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -752,11 +642,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.prototype.serializeBi
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetStatusRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
 };
 
@@ -777,8 +667,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -787,18 +677,19 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.toObject =
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    version: (f = msg.getVersion()) && proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.toObject(includeInstance, f),
-    time: (f = msg.getTime()) && proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.toObject(includeInstance, f),
+    version: (f = msg.getVersion()) && proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.toObject(includeInstance, f),
+    time: (f = msg.getTime()) && proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.toObject(includeInstance, f),
     status: jspb.Message.getFieldWithDefault(msg, 3, 0),
     syncProgress: jspb.Message.getFloatingPointFieldWithDefault(msg, 4, 0.0),
-    chain: (f = msg.getChain()) && proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.toObject(includeInstance, f),
-    network: (f = msg.getNetwork()) && proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.toObject(includeInstance, f)
+    chain: (f = msg.getChain()) && proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.toObject(includeInstance, f),
+    masternode: (f = msg.getMasternode()) && proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.toObject(includeInstance, f),
+    network: (f = msg.getNetwork()) && proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -812,23 +703,23 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.toObject = function(
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -836,17 +727,17 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.deserializeBinaryFro
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.deserializeBinaryFromReader);
       msg.setVersion(value);
       break;
     case 2:
-      var value = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.deserializeBinaryFromReader);
       msg.setTime(value);
       break;
     case 3:
-      var value = /** @type {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Status} */ (reader.readEnum());
+      var value = /** @type {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Status} */ (reader.readEnum());
       msg.setStatus(value);
       break;
     case 4:
@@ -854,13 +745,18 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.deserializeBinaryFro
       msg.setSyncProgress(value);
       break;
     case 5:
-      var value = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.deserializeBinaryFromReader);
       msg.setChain(value);
       break;
+    case 6:
+      var value = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.deserializeBinaryFromReader);
+      msg.setMasternode(value);
+      break;
     case 7:
-      var value = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.deserializeBinaryFromReader);
       msg.setNetwork(value);
       break;
     default:
@@ -876,9 +772,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.deserializeBinaryFro
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -886,18 +782,18 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.serializeB
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getVersion();
   if (f != null) {
     writer.writeMessage(
       1,
       f,
-      proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.serializeBinaryToWriter
     );
   }
   f = message.getTime();
@@ -905,7 +801,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.serializeBinaryToWri
     writer.writeMessage(
       2,
       f,
-      proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.serializeBinaryToWriter
     );
   }
   f = message.getStatus();
@@ -927,7 +823,15 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.serializeBinaryToWri
     writer.writeMessage(
       5,
       f,
-      proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.serializeBinaryToWriter
+    );
+  }
+  f = message.getMasternode();
+  if (f != null) {
+    writer.writeMessage(
+      6,
+      f,
+      proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.serializeBinaryToWriter
     );
   }
   f = message.getNetwork();
@@ -935,7 +839,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.serializeBinaryToWri
     writer.writeMessage(
       7,
       f,
-      proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.serializeBinaryToWriter
     );
   }
 };
@@ -944,7 +848,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.serializeBinaryToWri
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Status = {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Status = {
   NOT_STARTED: 0,
   SYNCING: 1,
   READY: 2,
@@ -967,8 +871,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.toObject(opt_includeInstance, this);
 };
 
 
@@ -977,11 +881,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.to
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.toObject = function(includeInstance, msg) {
   var f, obj = {
     protocol: jspb.Message.getFieldWithDefault(msg, 1, 0),
     software: jspb.Message.getFieldWithDefault(msg, 2, 0),
@@ -999,23 +903,23 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.toObject = f
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -1047,9 +951,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.deserializeB
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -1057,11 +961,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.se
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getProtocol();
   if (f !== 0) {
@@ -1091,16 +995,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.serializeBin
  * optional uint32 protocol = 1;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.getProtocol = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.getProtocol = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.setProtocol = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.setProtocol = function(value) {
   return jspb.Message.setProto3IntField(this, 1, value);
 };
 
@@ -1109,16 +1013,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.se
  * optional uint32 software = 2;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.getSoftware = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.getSoftware = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.setSoftware = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.setSoftware = function(value) {
   return jspb.Message.setProto3IntField(this, 2, value);
 };
 
@@ -1127,16 +1031,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.se
  * optional string agent = 3;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.getAgent = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.getAgent = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 3, ""));
 };
 
 
 /**
  * @param {string} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version.prototype.setAgent = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version.prototype.setAgent = function(value) {
   return jspb.Message.setProto3StringField(this, 3, value);
 };
 
@@ -1157,8 +1061,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.toObject(opt_includeInstance, this);
 };
 
 
@@ -1167,11 +1071,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.toObj
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.toObject = function(includeInstance, msg) {
   var f, obj = {
     now: jspb.Message.getFieldWithDefault(msg, 1, 0),
     offset: jspb.Message.getFieldWithDefault(msg, 2, 0),
@@ -1189,23 +1093,23 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.toObject = func
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -1237,9 +1141,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.deserializeBina
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -1247,11 +1151,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.seria
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getNow();
   if (f !== 0) {
@@ -1281,16 +1185,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.serializeBinary
  * optional uint32 now = 1;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.getNow = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.getNow = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.setNow = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.setNow = function(value) {
   return jspb.Message.setProto3IntField(this, 1, value);
 };
 
@@ -1299,16 +1203,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.setNo
  * optional int32 offset = 2;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.getOffset = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.getOffset = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.setOffset = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.setOffset = function(value) {
   return jspb.Message.setProto3IntField(this, 2, value);
 };
 
@@ -1317,16 +1221,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.setOf
  * optional uint32 median = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.getMedian = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.getMedian = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time.prototype.setMedian = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time.prototype.setMedian = function(value) {
   return jspb.Message.setProto3IntField(this, 3, value);
 };
 
@@ -1347,8 +1251,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.toObject(opt_includeInstance, this);
 };
 
 
@@ -1357,11 +1261,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.toOb
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.toObject = function(includeInstance, msg) {
   var f, obj = {
     name: jspb.Message.getFieldWithDefault(msg, 1, ""),
     headersCount: jspb.Message.getFieldWithDefault(msg, 2, 0),
@@ -1384,23 +1288,23 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.toObject = fun
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -1452,9 +1356,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.deserializeBin
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -1462,11 +1366,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.seri
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getName();
   if (f.length > 0) {
@@ -1531,16 +1435,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.serializeBinar
  * optional string name = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getName = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getName = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
  * @param {string} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setName = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setName = function(value) {
   return jspb.Message.setProto3StringField(this, 1, value);
 };
 
@@ -1549,16 +1453,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setN
  * optional uint32 headers_count = 2;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getHeadersCount = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getHeadersCount = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setHeadersCount = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setHeadersCount = function(value) {
   return jspb.Message.setProto3IntField(this, 2, value);
 };
 
@@ -1567,16 +1471,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setH
  * optional uint32 blocks_count = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getBlocksCount = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getBlocksCount = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setBlocksCount = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setBlocksCount = function(value) {
   return jspb.Message.setProto3IntField(this, 3, value);
 };
 
@@ -1585,7 +1489,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setB
  * optional bytes best_block_hash = 4;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getBestBlockHash = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getBestBlockHash = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
 };
 
@@ -1595,7 +1499,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getB
  * This is a type-conversion wrapper around `getBestBlockHash()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getBestBlockHash_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getBestBlockHash_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getBestBlockHash()));
 };
@@ -1608,7 +1512,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getB
  * This is a type-conversion wrapper around `getBestBlockHash()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getBestBlockHash_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getBestBlockHash_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getBestBlockHash()));
 };
@@ -1616,9 +1520,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getB
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setBestBlockHash = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setBestBlockHash = function(value) {
   return jspb.Message.setProto3BytesField(this, 4, value);
 };
 
@@ -1627,16 +1531,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setB
  * optional double difficulty = 5;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getDifficulty = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getDifficulty = function() {
   return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 5, 0.0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setDifficulty = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setDifficulty = function(value) {
   return jspb.Message.setProto3FloatField(this, 5, value);
 };
 
@@ -1645,7 +1549,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setD
  * optional bytes chain_work = 6;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getChainWork = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getChainWork = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
 };
 
@@ -1655,7 +1559,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getC
  * This is a type-conversion wrapper around `getChainWork()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getChainWork_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getChainWork_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getChainWork()));
 };
@@ -1668,7 +1572,7 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getC
  * This is a type-conversion wrapper around `getChainWork()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getChainWork_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getChainWork_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getChainWork()));
 };
@@ -1676,9 +1580,9 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getC
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setChainWork = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setChainWork = function(value) {
   return jspb.Message.setProto3BytesField(this, 6, value);
 };
 
@@ -1687,16 +1591,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setC
  * optional bool is_synced = 7;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getIsSynced = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getIsSynced = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 7, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setIsSynced = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setIsSynced = function(value) {
   return jspb.Message.setProto3BooleanField(this, 7, value);
 };
 
@@ -1705,16 +1609,16 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setI
  * optional double sync_progress = 8;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.getSyncProgress = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.getSyncProgress = function() {
   return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 8, 0.0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain.prototype.setSyncProgress = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain.prototype.setSyncProgress = function(value) {
   return jspb.Message.setProto3FloatField(this, 8, value);
 };
 
@@ -1735,8 +1639,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.toObject(opt_includeInstance, this);
 };
 
 
@@ -1745,637 +1649,11 @@ proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.toObject = function(includeInstance, msg) {
-  var f, obj = {
-    relay: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0),
-    incremental: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    case 1:
-      var value = /** @type {number} */ (reader.readDouble());
-      msg.setRelay(value);
-      break;
-    case 2:
-      var value = /** @type {number} */ (reader.readDouble());
-      msg.setIncremental(value);
-      break;
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-  f = message.getRelay();
-  if (f !== 0.0) {
-    writer.writeDouble(
-      1,
-      f
-    );
-  }
-  f = message.getIncremental();
-  if (f !== 0.0) {
-    writer.writeDouble(
-      2,
-      f
-    );
-  }
-};
-
-
-/**
- * optional double relay = 1;
- * @return {number}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype.getRelay = function() {
-  return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 1, 0.0));
-};
-
-
-/**
- * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype.setRelay = function(value) {
-  return jspb.Message.setProto3FloatField(this, 1, value);
-};
-
-
-/**
- * optional double incremental = 2;
- * @return {number}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype.getIncremental = function() {
-  return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 2, 0.0));
-};
-
-
-/**
- * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.prototype.setIncremental = function(value) {
-  return jspb.Message.setProto3FloatField(this, 2, value);
-};
-
-
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.toObject = function(includeInstance, msg) {
-  var f, obj = {
-    peersCount: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    fee: (f = msg.getFee()) && proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.toObject(includeInstance, f)
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network;
-  return proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    case 1:
-      var value = /** @type {number} */ (reader.readUint32());
-      msg.setPeersCount(value);
-      break;
-    case 2:
-      var value = new proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.deserializeBinaryFromReader);
-      msg.setFee(value);
-      break;
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-  f = message.getPeersCount();
-  if (f !== 0) {
-    writer.writeUint32(
-      1,
-      f
-    );
-  }
-  f = message.getFee();
-  if (f != null) {
-    writer.writeMessage(
-      2,
-      f,
-      proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee.serializeBinaryToWriter
-    );
-  }
-};
-
-
-/**
- * optional uint32 peers_count = 1;
- * @return {number}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.getPeersCount = function() {
-  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
-};
-
-
-/**
- * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.setPeersCount = function(value) {
-  return jspb.Message.setProto3IntField(this, 1, value);
-};
-
-
-/**
- * optional NetworkFee fee = 2;
- * @return {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.getFee = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee, 2));
-};
-
-
-/**
- * @param {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.NetworkFee|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} returns this
-*/
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.setFee = function(value) {
-  return jspb.Message.setWrapperField(this, 2, value);
-};
-
-
-/**
- * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.clearFee = function() {
-  return this.setFee(undefined);
-};
-
-
-/**
- * Returns whether this field is set.
- * @return {boolean}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network.prototype.hasFee = function() {
-  return jspb.Message.getField(this, 2) != null;
-};
-
-
-/**
- * optional Version version = 1;
- * @return {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.getVersion = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version, 1));
-};
-
-
-/**
- * @param {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Version|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
-*/
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.setVersion = function(value) {
-  return jspb.Message.setWrapperField(this, 1, value);
-};
-
-
-/**
- * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.clearVersion = function() {
-  return this.setVersion(undefined);
-};
-
-
-/**
- * Returns whether this field is set.
- * @return {boolean}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.hasVersion = function() {
-  return jspb.Message.getField(this, 1) != null;
-};
-
-
-/**
- * optional Time time = 2;
- * @return {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.getTime = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time, 2));
-};
-
-
-/**
- * @param {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Time|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
-*/
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.setTime = function(value) {
-  return jspb.Message.setWrapperField(this, 2, value);
-};
-
-
-/**
- * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.clearTime = function() {
-  return this.setTime(undefined);
-};
-
-
-/**
- * Returns whether this field is set.
- * @return {boolean}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.hasTime = function() {
-  return jspb.Message.getField(this, 2) != null;
-};
-
-
-/**
- * optional Status status = 3;
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Status}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.getStatus = function() {
-  return /** @type {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Status} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
-};
-
-
-/**
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Status} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.setStatus = function(value) {
-  return jspb.Message.setProto3EnumField(this, 3, value);
-};
-
-
-/**
- * optional double sync_progress = 4;
- * @return {number}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.getSyncProgress = function() {
-  return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 4, 0.0));
-};
-
-
-/**
- * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.setSyncProgress = function(value) {
-  return jspb.Message.setProto3FloatField(this, 4, value);
-};
-
-
-/**
- * optional Chain chain = 5;
- * @return {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.getChain = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain, 5));
-};
-
-
-/**
- * @param {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Chain|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
-*/
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.setChain = function(value) {
-  return jspb.Message.setWrapperField(this, 5, value);
-};
-
-
-/**
- * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.clearChain = function() {
-  return this.setChain(undefined);
-};
-
-
-/**
- * Returns whether this field is set.
- * @return {boolean}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.hasChain = function() {
-  return jspb.Message.getField(this, 5) != null;
-};
-
-
-/**
- * optional Network network = 7;
- * @return {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.getNetwork = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network, 7));
-};
-
-
-/**
- * @param {?proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.Network|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
-*/
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.setNetwork = function(value) {
-  return jspb.Message.setWrapperField(this, 7, value);
-};
-
-
-/**
- * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.clearNetwork = function() {
-  return this.setNetwork(undefined);
-};
-
-
-/**
- * Returns whether this field is set.
- * @return {boolean}
- */
-proto.org.dash.platform.dapi.v0.GetBlockchainStatusResponse.prototype.hasNetwork = function() {
-  return jspb.Message.getField(this, 7) != null;
-};
-
-
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.toObject = function(includeInstance, msg) {
-  var f, obj = {
-
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest}
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest;
-  return proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest}
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusRequest.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-};
-
-
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.toObject = function(includeInstance, msg) {
   var f, obj = {
     status: jspb.Message.getFieldWithDefault(msg, 1, 0),
     proTxHash: msg.getProTxHash_asB64(),
@@ -2395,23 +1673,23 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.toObject = function(
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse;
-  return proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -2419,7 +1697,7 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.deserializeBinaryFro
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status} */ (reader.readEnum());
+      var value = /** @type {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.Status} */ (reader.readEnum());
       msg.setStatus(value);
       break;
     case 2:
@@ -2451,9 +1729,9 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.deserializeBinaryFro
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -2461,11 +1739,11 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.serializeB
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getStatus();
   if (f !== 0.0) {
@@ -2508,7 +1786,7 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.serializeBinaryToWri
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status = {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.Status = {
   UNKNOWN: 0,
   WAITING_FOR_PROTX: 1,
   POSE_BANNED: 2,
@@ -2521,18 +1799,18 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status = {
 
 /**
  * optional Status status = 1;
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.Status}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getStatus = function() {
-  return /** @type {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getStatus = function() {
+  return /** @type {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.Status} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
 };
 
 
 /**
- * @param {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.Status} value
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} returns this
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.Status} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} returns this
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setStatus = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.setStatus = function(value) {
   return jspb.Message.setProto3EnumField(this, 1, value);
 };
 
@@ -2541,7 +1819,7 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setStatus 
  * optional bytes pro_tx_hash = 2;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getProTxHash = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getProTxHash = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
@@ -2551,7 +1829,7 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getProTxHa
  * This is a type-conversion wrapper around `getProTxHash()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getProTxHash_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getProTxHash_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getProTxHash()));
 };
@@ -2564,7 +1842,7 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getProTxHa
  * This is a type-conversion wrapper around `getProTxHash()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getProTxHash_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getProTxHash_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getProTxHash()));
 };
@@ -2572,9 +1850,9 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getProTxHa
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} returns this
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setProTxHash = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.setProTxHash = function(value) {
   return jspb.Message.setProto3BytesField(this, 2, value);
 };
 
@@ -2583,16 +1861,16 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setProTxHa
  * optional uint32 pose_penalty = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getPosePenalty = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getPosePenalty = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} returns this
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setPosePenalty = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.setPosePenalty = function(value) {
   return jspb.Message.setProto3IntField(this, 3, value);
 };
 
@@ -2601,16 +1879,16 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setPosePen
  * optional bool is_synced = 4;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getIsSynced = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getIsSynced = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 4, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} returns this
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setIsSynced = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.setIsSynced = function(value) {
   return jspb.Message.setProto3BooleanField(this, 4, value);
 };
 
@@ -2619,17 +1897,579 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setIsSynce
  * optional double sync_progress = 5;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.getSyncProgress = function() {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.getSyncProgress = function() {
   return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 5, 0.0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} returns this
  */
-proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setSyncProgress = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode.prototype.setSyncProgress = function(value) {
   return jspb.Message.setProto3FloatField(this, 5, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    relay: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0),
+    incremental: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {number} */ (reader.readDouble());
+      msg.setRelay(value);
+      break;
+    case 2:
+      var value = /** @type {number} */ (reader.readDouble());
+      msg.setIncremental(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getRelay();
+  if (f !== 0.0) {
+    writer.writeDouble(
+      1,
+      f
+    );
+  }
+  f = message.getIncremental();
+  if (f !== 0.0) {
+    writer.writeDouble(
+      2,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional double relay = 1;
+ * @return {number}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.prototype.getRelay = function() {
+  return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 1, 0.0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.prototype.setRelay = function(value) {
+  return jspb.Message.setProto3FloatField(this, 1, value);
+};
+
+
+/**
+ * optional double incremental = 2;
+ * @return {number}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.prototype.getIncremental = function() {
+  return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 2, 0.0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.prototype.setIncremental = function(value) {
+  return jspb.Message.setProto3FloatField(this, 2, value);
+};
+
+
+
+
+
+if (jspb.Message.GENERATE_TO_OBJECT) {
+/**
+ * Creates an object representation of this proto.
+ * Field names that are reserved in JavaScript and will be renamed to pb_name.
+ * Optional fields that are not set will be set to undefined.
+ * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
+ * For the list of reserved names please see:
+ *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
+ * @param {boolean=} opt_includeInstance Deprecated. whether to include the
+ *     JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @return {!Object}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.toObject(opt_includeInstance, this);
+};
+
+
+/**
+ * Static version of the {@see toObject} method.
+ * @param {boolean|undefined} includeInstance Deprecated. Whether to include
+ *     the JSPB instance for transitional soy proto support:
+ *     http://goto/soy-param-migration
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} msg The msg instance to transform.
+ * @return {!Object}
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.toObject = function(includeInstance, msg) {
+  var f, obj = {
+    peersCount: jspb.Message.getFieldWithDefault(msg, 1, 0),
+    fee: (f = msg.getFee()) && proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.toObject(includeInstance, f)
+  };
+
+  if (includeInstance) {
+    obj.$jspbMessageInstance = msg;
+  }
+  return obj;
+};
+}
+
+
+/**
+ * Deserializes binary data (in protobuf wire format).
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.deserializeBinary = function(bytes) {
+  var reader = new jspb.BinaryReader(bytes);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network;
+  return proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.deserializeBinaryFromReader(msg, reader);
+};
+
+
+/**
+ * Deserializes binary data (in protobuf wire format) from the
+ * given reader into the given message object.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} msg The message object to deserialize into.
+ * @param {!jspb.BinaryReader} reader The BinaryReader to use.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.deserializeBinaryFromReader = function(msg, reader) {
+  while (reader.nextField()) {
+    if (reader.isEndGroup()) {
+      break;
+    }
+    var field = reader.getFieldNumber();
+    switch (field) {
+    case 1:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setPeersCount(value);
+      break;
+    case 2:
+      var value = new proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.deserializeBinaryFromReader);
+      msg.setFee(value);
+      break;
+    default:
+      reader.skipField();
+      break;
+    }
+  }
+  return msg;
+};
+
+
+/**
+ * Serializes the message to binary data (in protobuf wire format).
+ * @return {!Uint8Array}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.serializeBinary = function() {
+  var writer = new jspb.BinaryWriter();
+  proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.serializeBinaryToWriter(this, writer);
+  return writer.getResultBuffer();
+};
+
+
+/**
+ * Serializes the given message to binary data (in protobuf wire
+ * format), writing to the given BinaryWriter.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} message
+ * @param {!jspb.BinaryWriter} writer
+ * @suppress {unusedLocalVariables} f is only used for nested messages
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.serializeBinaryToWriter = function(message, writer) {
+  var f = undefined;
+  f = message.getPeersCount();
+  if (f !== 0) {
+    writer.writeUint32(
+      1,
+      f
+    );
+  }
+  f = message.getFee();
+  if (f != null) {
+    writer.writeMessage(
+      2,
+      f,
+      proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee.serializeBinaryToWriter
+    );
+  }
+};
+
+
+/**
+ * optional uint32 peers_count = 1;
+ * @return {number}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.getPeersCount = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.setPeersCount = function(value) {
+  return jspb.Message.setProto3IntField(this, 1, value);
+};
+
+
+/**
+ * optional NetworkFee fee = 2;
+ * @return {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.getFee = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee, 2));
+};
+
+
+/**
+ * @param {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.NetworkFee|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} returns this
+*/
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.setFee = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.clearFee = function() {
+  return this.setFee(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network.prototype.hasFee = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional Version version = 1;
+ * @return {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getVersion = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version, 1));
+};
+
+
+/**
+ * @param {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Version|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+*/
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setVersion = function(value) {
+  return jspb.Message.setWrapperField(this, 1, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.clearVersion = function() {
+  return this.setVersion(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.hasVersion = function() {
+  return jspb.Message.getField(this, 1) != null;
+};
+
+
+/**
+ * optional Time time = 2;
+ * @return {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getTime = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time, 2));
+};
+
+
+/**
+ * @param {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Time|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+*/
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setTime = function(value) {
+  return jspb.Message.setWrapperField(this, 2, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.clearTime = function() {
+  return this.setTime(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.hasTime = function() {
+  return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional Status status = 3;
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Status}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getStatus = function() {
+  return /** @type {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Status} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Status} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setStatus = function(value) {
+  return jspb.Message.setProto3EnumField(this, 3, value);
+};
+
+
+/**
+ * optional double sync_progress = 4;
+ * @return {number}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getSyncProgress = function() {
+  return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 4, 0.0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setSyncProgress = function(value) {
+  return jspb.Message.setProto3FloatField(this, 4, value);
+};
+
+
+/**
+ * optional Chain chain = 5;
+ * @return {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getChain = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain, 5));
+};
+
+
+/**
+ * @param {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Chain|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+*/
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setChain = function(value) {
+  return jspb.Message.setWrapperField(this, 5, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.clearChain = function() {
+  return this.setChain(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.hasChain = function() {
+  return jspb.Message.getField(this, 5) != null;
+};
+
+
+/**
+ * optional Masternode masternode = 6;
+ * @return {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getMasternode = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode, 6));
+};
+
+
+/**
+ * @param {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Masternode|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+*/
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setMasternode = function(value) {
+  return jspb.Message.setWrapperField(this, 6, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.clearMasternode = function() {
+  return this.setMasternode(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.hasMasternode = function() {
+  return jspb.Message.getField(this, 6) != null;
+};
+
+
+/**
+ * optional Network network = 7;
+ * @return {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.getNetwork = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network, 7));
+};
+
+
+/**
+ * @param {?proto.org.gobyte.platform.dapi.v0.GetStatusResponse.Network|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+*/
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.setNetwork = function(value) {
+  return jspb.Message.setWrapperField(this, 7, value);
+};
+
+
+/**
+ * Clears the message field making it undefined.
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetStatusResponse} returns this
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.clearNetwork = function() {
+  return this.setNetwork(undefined);
+};
+
+
+/**
+ * Returns whether this field is set.
+ * @return {boolean}
+ */
+proto.org.gobyte.platform.dapi.v0.GetStatusResponse.prototype.hasNetwork = function() {
+  return jspb.Message.getField(this, 7) != null;
 };
 
 
@@ -2642,22 +2482,22 @@ proto.org.dash.platform.dapi.v0.GetMasternodeStatusResponse.prototype.setSyncPro
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_ = [[1,2]];
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_ = [[1,2]];
 
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.BlockCase = {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.BlockCase = {
   BLOCK_NOT_SET: 0,
   HEIGHT: 1,
   HASH: 2
 };
 
 /**
- * @return {proto.org.dash.platform.dapi.v0.GetBlockRequest.BlockCase}
+ * @return {proto.org.gobyte.platform.dapi.v0.GetBlockRequest.BlockCase}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.getBlockCase = function() {
-  return /** @type {proto.org.dash.platform.dapi.v0.GetBlockRequest.BlockCase} */(jspb.Message.computeOneofCase(this, proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_[0]));
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.getBlockCase = function() {
+  return /** @type {proto.org.gobyte.platform.dapi.v0.GetBlockRequest.BlockCase} */(jspb.Message.computeOneofCase(this, proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_[0]));
 };
 
 
@@ -2675,8 +2515,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetBlockRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -2685,11 +2525,11 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.toObject = function(op
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     height: jspb.Message.getFieldWithDefault(msg, 1, 0),
     hash: jspb.Message.getFieldWithDefault(msg, 2, "")
@@ -2706,23 +2546,23 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.toObject = function(includeInsta
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockRequest;
-  return proto.org.dash.platform.dapi.v0.GetBlockRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetBlockRequest;
+  return proto.org.gobyte.platform.dapi.v0.GetBlockRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -2750,9 +2590,9 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.deserializeBinaryFromReader = fu
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetBlockRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -2760,11 +2600,11 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.serializeBinary = func
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = /** @type {number} */ (jspb.Message.getField(message, 1));
   if (f != null) {
@@ -2787,26 +2627,26 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.serializeBinaryToWriter = functi
  * optional uint32 height = 1;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.getHeight = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.getHeight = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.setHeight = function(value) {
-  return jspb.Message.setOneofField(this, 1, proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.setHeight = function(value) {
+  return jspb.Message.setOneofField(this, 1, proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.clearHeight = function() {
-  return jspb.Message.setOneofField(this, 1, proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.clearHeight = function() {
+  return jspb.Message.setOneofField(this, 1, proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], undefined);
 };
 
 
@@ -2814,7 +2654,7 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.clearHeight = function
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.hasHeight = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.hasHeight = function() {
   return jspb.Message.getField(this, 1) != null;
 };
 
@@ -2823,26 +2663,26 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.hasHeight = function()
  * optional string hash = 2;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.getHash = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.getHash = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
 
 /**
  * @param {string} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.setHash = function(value) {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.setHash = function(value) {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.clearHash = function() {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.clearHash = function() {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.GetBlockRequest.oneofGroups_[0], undefined);
 };
 
 
@@ -2850,7 +2690,7 @@ proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.clearHash = function()
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.GetBlockRequest.prototype.hasHash = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockRequest.prototype.hasHash = function() {
   return jspb.Message.getField(this, 2) != null;
 };
 
@@ -2871,8 +2711,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBlockResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetBlockResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -2881,11 +2721,11 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.toObject = function(o
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetBlockResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
     block: msg.getBlock_asB64()
   };
@@ -2901,23 +2741,23 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.toObject = function(includeInst
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockResponse}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBlockResponse;
-  return proto.org.dash.platform.dapi.v0.GetBlockResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetBlockResponse;
+  return proto.org.gobyte.platform.dapi.v0.GetBlockResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetBlockResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockResponse}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -2941,9 +2781,9 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.deserializeBinaryFromReader = f
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBlockResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetBlockResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -2951,11 +2791,11 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.serializeBinary = fun
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBlockResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetBlockResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getBlock_asU8();
   if (f.length > 0) {
@@ -2971,7 +2811,7 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.serializeBinaryToWriter = funct
  * optional bytes block = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.getBlock = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.prototype.getBlock = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
@@ -2981,7 +2821,7 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.getBlock = function()
  * This is a type-conversion wrapper around `getBlock()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.getBlock_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.prototype.getBlock_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getBlock()));
 };
@@ -2994,7 +2834,7 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.getBlock_asB64 = func
  * This is a type-conversion wrapper around `getBlock()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.getBlock_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.prototype.getBlock_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getBlock()));
 };
@@ -3002,9 +2842,9 @@ proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.getBlock_asU8 = funct
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBlockResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetBlockResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetBlockResponse.prototype.setBlock = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetBlockResponse.prototype.setBlock = function(value) {
   return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
@@ -3025,8 +2865,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -3035,242 +2875,11 @@ proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.prototype.toObject = f
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.toObject = function(includeInstance, msg) {
-  var f, obj = {
-
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest;
-  return proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightRequest.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-};
-
-
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.toObject = function(includeInstance, msg) {
-  var f, obj = {
-    height: jspb.Message.getFieldWithDefault(msg, 1, 0)
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse;
-  return proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    case 1:
-      var value = /** @type {number} */ (reader.readUint32());
-      msg.setHeight(value);
-      break;
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-  f = message.getHeight();
-  if (f !== 0) {
-    writer.writeUint32(
-      1,
-      f
-    );
-  }
-};
-
-
-/**
- * optional uint32 height = 1;
- * @return {number}
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.prototype.getHeight = function() {
-  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
-};
-
-
-/**
- * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.GetBestBlockHeightResponse.prototype.setHeight = function(value) {
-  return jspb.Message.setProto3IntField(this, 1, value);
-};
-
-
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     transaction: msg.getTransaction_asB64(),
     allowHighFees: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
@@ -3288,23 +2897,23 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.toObject = function(
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest;
-  return proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest;
+  return proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -3336,9 +2945,9 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.deserializeBinaryFro
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -3346,11 +2955,11 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.serializeB
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getTransaction_asU8();
   if (f.length > 0) {
@@ -3380,7 +2989,7 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.serializeBinaryToWri
  * optional bytes transaction = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransaction = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransaction = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
@@ -3390,7 +2999,7 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransac
  * This is a type-conversion wrapper around `getTransaction()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransaction_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransaction_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getTransaction()));
 };
@@ -3403,7 +3012,7 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransac
  * This is a type-conversion wrapper around `getTransaction()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransaction_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransaction_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getTransaction()));
 };
@@ -3411,9 +3020,9 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getTransac
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.setTransaction = function(value) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.setTransaction = function(value) {
   return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
@@ -3422,16 +3031,16 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.setTransac
  * optional bool allow_high_fees = 2;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getAllowHighFees = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.getAllowHighFees = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 2, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.setAllowHighFees = function(value) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.setAllowHighFees = function(value) {
   return jspb.Message.setProto3BooleanField(this, 2, value);
 };
 
@@ -3440,16 +3049,16 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.setAllowHi
  * optional bool bypass_limits = 3;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.getBypassLimits = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.getBypassLimits = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 3, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionRequest.prototype.setBypassLimits = function(value) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionRequest.prototype.setBypassLimits = function(value) {
   return jspb.Message.setProto3BooleanField(this, 3, value);
 };
 
@@ -3470,8 +3079,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -3480,11 +3089,11 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.prototype.toObject 
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
     transactionId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
@@ -3500,23 +3109,23 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.toObject = function
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse;
-  return proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse;
+  return proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -3540,9 +3149,9 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.deserializeBinaryFr
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -3550,11 +3159,11 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.prototype.serialize
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getTransactionId();
   if (f.length > 0) {
@@ -3570,16 +3179,16 @@ proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.serializeBinaryToWr
  * optional string transaction_id = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.prototype.getTransactionId = function() {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.prototype.getTransactionId = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
  * @param {string} value
- * @return {!proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.BroadcastTransactionResponse.prototype.setTransactionId = function(value) {
+proto.org.gobyte.platform.dapi.v0.BroadcastTransactionResponse.prototype.setTransactionId = function(value) {
   return jspb.Message.setProto3StringField(this, 1, value);
 };
 
@@ -3600,8 +3209,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetTransactionRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -3610,11 +3219,11 @@ proto.org.dash.platform.dapi.v0.GetTransactionRequest.prototype.toObject = funct
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetTransactionRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetTransactionRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     id: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
@@ -3630,23 +3239,23 @@ proto.org.dash.platform.dapi.v0.GetTransactionRequest.toObject = function(includ
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionRequest}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetTransactionRequest;
-  return proto.org.dash.platform.dapi.v0.GetTransactionRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetTransactionRequest;
+  return proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetTransactionRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetTransactionRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionRequest}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -3670,9 +3279,9 @@ proto.org.dash.platform.dapi.v0.GetTransactionRequest.deserializeBinaryFromReade
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetTransactionRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -3680,11 +3289,11 @@ proto.org.dash.platform.dapi.v0.GetTransactionRequest.prototype.serializeBinary 
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetTransactionRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetTransactionRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getId();
   if (f.length > 0) {
@@ -3700,16 +3309,16 @@ proto.org.dash.platform.dapi.v0.GetTransactionRequest.serializeBinaryToWriter = 
  * optional string id = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.prototype.getId = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.prototype.getId = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
  * @param {string} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionRequest.prototype.setId = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionRequest.prototype.setId = function(value) {
   return jspb.Message.setProto3StringField(this, 1, value);
 };
 
@@ -3730,8 +3339,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetTransactionResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -3740,11 +3349,11 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.toObject = func
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
     transaction: msg.getTransaction_asB64(),
     blockHash: msg.getBlockHash_asB64(),
@@ -3765,23 +3374,23 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.toObject = function(inclu
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetTransactionResponse;
-  return proto.org.dash.platform.dapi.v0.GetTransactionResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetTransactionResponse;
+  return proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -3825,9 +3434,9 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.deserializeBinaryFromRead
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetTransactionResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -3835,11 +3444,11 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.serializeBinary
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getTransaction_asU8();
   if (f.length > 0) {
@@ -3890,7 +3499,7 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.serializeBinaryToWriter =
  * optional bytes transaction = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
@@ -3900,7 +3509,7 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction 
  * This is a type-conversion wrapper around `getTransaction()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getTransaction()));
 };
@@ -3913,7 +3522,7 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction_
  * This is a type-conversion wrapper around `getTransaction()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getTransaction()));
 };
@@ -3921,9 +3530,9 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getTransaction_
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setTransaction = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.setTransaction = function(value) {
   return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
@@ -3932,7 +3541,7 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setTransaction 
  * optional bytes block_hash = 2;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
@@ -3942,7 +3551,7 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash = 
  * This is a type-conversion wrapper around `getBlockHash()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getBlockHash()));
 };
@@ -3955,7 +3564,7 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash_as
  * This is a type-conversion wrapper around `getBlockHash()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getBlockHash()));
 };
@@ -3963,9 +3572,9 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getBlockHash_as
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setBlockHash = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.setBlockHash = function(value) {
   return jspb.Message.setProto3BytesField(this, 2, value);
 };
 
@@ -3974,16 +3583,16 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setBlockHash = 
  * optional uint32 height = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getHeight = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getHeight = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setHeight = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.setHeight = function(value) {
   return jspb.Message.setProto3IntField(this, 3, value);
 };
 
@@ -3992,16 +3601,16 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setHeight = fun
  * optional uint32 confirmations = 4;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getConfirmations = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getConfirmations = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 4, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setConfirmations = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.setConfirmations = function(value) {
   return jspb.Message.setProto3IntField(this, 4, value);
 };
 
@@ -4010,16 +3619,16 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setConfirmation
  * optional bool is_instant_locked = 5;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getIsInstantLocked = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getIsInstantLocked = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 5, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setIsInstantLocked = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.setIsInstantLocked = function(value) {
   return jspb.Message.setProto3BooleanField(this, 5, value);
 };
 
@@ -4028,16 +3637,16 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setIsInstantLoc
  * optional bool is_chain_locked = 6;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.getIsChainLocked = function() {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.getIsChainLocked = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 6, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.GetTransactionResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetTransactionResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setIsChainLocked = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetTransactionResponse.prototype.setIsChainLocked = function(value) {
   return jspb.Message.setProto3BooleanField(this, 6, value);
 };
 
@@ -4051,22 +3660,22 @@ proto.org.dash.platform.dapi.v0.GetTransactionResponse.prototype.setIsChainLocke
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_ = [[1,2]];
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_ = [[1,2]];
 
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase = {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase = {
   FROM_BLOCK_NOT_SET: 0,
   FROM_BLOCK_HASH: 1,
   FROM_BLOCK_HEIGHT: 2
 };
 
 /**
- * @return {proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase}
+ * @return {proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockCase = function() {
-  return /** @type {proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase} */(jspb.Message.computeOneofCase(this, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0]));
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockCase = function() {
+  return /** @type {proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.FromBlockCase} */(jspb.Message.computeOneofCase(this, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0]));
 };
 
 
@@ -4084,8 +3693,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -4094,11 +3703,11 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.toOb
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     fromBlockHash: msg.getFromBlockHash_asB64(),
     fromBlockHeight: jspb.Message.getFieldWithDefault(msg, 2, 0),
@@ -4116,23 +3725,23 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.toObject = fun
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest;
-  return proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest;
+  return proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -4164,9 +3773,9 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.deserializeBin
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -4174,11 +3783,11 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.seri
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = /** @type {!(string|Uint8Array)} */ (jspb.Message.getField(message, 1));
   if (f != null) {
@@ -4208,7 +3817,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.serializeBinar
  * optional bytes from_block_hash = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHash = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHash = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
@@ -4218,7 +3827,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getF
  * This is a type-conversion wrapper around `getFromBlockHash()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHash_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHash_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getFromBlockHash()));
 };
@@ -4231,7 +3840,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getF
  * This is a type-conversion wrapper around `getFromBlockHash()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHash_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHash_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getFromBlockHash()));
 };
@@ -4239,19 +3848,19 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getF
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setFromBlockHash = function(value) {
-  return jspb.Message.setOneofField(this, 1, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setFromBlockHash = function(value) {
+  return jspb.Message.setOneofField(this, 1, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.clearFromBlockHash = function() {
-  return jspb.Message.setOneofField(this, 1, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.clearFromBlockHash = function() {
+  return jspb.Message.setOneofField(this, 1, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], undefined);
 };
 
 
@@ -4259,7 +3868,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.clea
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.hasFromBlockHash = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.hasFromBlockHash = function() {
   return jspb.Message.getField(this, 1) != null;
 };
 
@@ -4268,26 +3877,26 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.hasF
  * optional uint32 from_block_height = 2;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHeight = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getFromBlockHeight = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setFromBlockHeight = function(value) {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setFromBlockHeight = function(value) {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.clearFromBlockHeight = function() {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.clearFromBlockHeight = function() {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.oneofGroups_[0], undefined);
 };
 
 
@@ -4295,7 +3904,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.clea
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.hasFromBlockHeight = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.hasFromBlockHeight = function() {
   return jspb.Message.getField(this, 2) != null;
 };
 
@@ -4304,16 +3913,16 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.hasF
  * optional uint32 count = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getCount = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.getCount = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setCount = function(value) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setCount = function(value) {
   return jspb.Message.setProto3IntField(this, 3, value);
 };
 
@@ -4327,22 +3936,22 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksRequest.prototype.setC
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_ = [[1,2]];
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_ = [[1,2]];
 
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase = {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase = {
   RESPONSES_NOT_SET: 0,
   BLOCK_HEADERS: 1,
   CHAIN_LOCK: 2
 };
 
 /**
- * @return {proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase}
+ * @return {proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getResponsesCase = function() {
-  return /** @type {proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase} */(jspb.Message.computeOneofCase(this, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0]));
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getResponsesCase = function() {
+  return /** @type {proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.ResponsesCase} */(jspb.Message.computeOneofCase(this, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0]));
 };
 
 
@@ -4360,8 +3969,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -4370,13 +3979,13 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.toO
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    blockHeaders: (f = msg.getBlockHeaders()) && proto.org.dash.platform.dapi.v0.BlockHeaders.toObject(includeInstance, f),
+    blockHeaders: (f = msg.getBlockHeaders()) && proto.org.gobyte.platform.dapi.v0.BlockHeaders.toObject(includeInstance, f),
     chainLock: msg.getChainLock_asB64()
   };
 
@@ -4391,23 +4000,23 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.toObject = fu
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse;
-  return proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse;
+  return proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -4415,8 +4024,8 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBi
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = new proto.org.dash.platform.dapi.v0.BlockHeaders;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.BlockHeaders;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader);
       msg.setBlockHeaders(value);
       break;
     case 2:
@@ -4436,9 +4045,9 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.deserializeBi
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -4446,18 +4055,18 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.ser
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getBlockHeaders();
   if (f != null) {
     writer.writeMessage(
       1,
       f,
-      proto.org.dash.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter
     );
   }
   f = /** @type {!(string|Uint8Array)} */ (jspb.Message.getField(message, 2));
@@ -4472,28 +4081,28 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.serializeBina
 
 /**
  * optional BlockHeaders block_headers = 1;
- * @return {?proto.org.dash.platform.dapi.v0.BlockHeaders}
+ * @return {?proto.org.gobyte.platform.dapi.v0.BlockHeaders}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getBlockHeaders = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.BlockHeaders} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.BlockHeaders, 1));
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getBlockHeaders = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.BlockHeaders} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.BlockHeaders, 1));
 };
 
 
 /**
- * @param {?proto.org.dash.platform.dapi.v0.BlockHeaders|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
+ * @param {?proto.org.gobyte.platform.dapi.v0.BlockHeaders|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
 */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.setBlockHeaders = function(value) {
-  return jspb.Message.setOneofWrapperField(this, 1, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.setBlockHeaders = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 1, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.clearBlockHeaders = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.clearBlockHeaders = function() {
   return this.setBlockHeaders(undefined);
 };
 
@@ -4502,7 +4111,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.cle
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.hasBlockHeaders = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.hasBlockHeaders = function() {
   return jspb.Message.getField(this, 1) != null;
 };
 
@@ -4511,7 +4120,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.has
  * optional bytes chain_lock = 2;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getChainLock = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getChainLock = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
@@ -4521,7 +4130,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.get
  * This is a type-conversion wrapper around `getChainLock()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getChainLock_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getChainLock_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getChainLock()));
 };
@@ -4534,7 +4143,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.get
  * This is a type-conversion wrapper around `getChainLock()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getChainLock_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.getChainLock_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getChainLock()));
 };
@@ -4542,19 +4151,19 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.get
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.setChainLock = function(value) {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.setChainLock = function(value) {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.clearChainLock = function() {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.clearChainLock = function() {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.oneofGroups_[0], undefined);
 };
 
 
@@ -4562,7 +4171,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.cle
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.hasChainLock = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.hasChainLock = function() {
   return jspb.Message.getField(this, 2) != null;
 };
 
@@ -4573,7 +4182,7 @@ proto.org.dash.platform.dapi.v0.BlockHeadersWithChainLocksResponse.prototype.has
  * @private {!Array<number>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.repeatedFields_ = [1];
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.repeatedFields_ = [1];
 
 
 
@@ -4590,8 +4199,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.BlockHeaders.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.BlockHeaders.toObject(opt_includeInstance, this);
 };
 
 
@@ -4600,11 +4209,11 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.toObject = function(opt_i
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeaders} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeaders} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.toObject = function(includeInstance, msg) {
   var f, obj = {
     headersList: msg.getHeadersList_asB64()
   };
@@ -4620,23 +4229,23 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.toObject = function(includeInstance
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeaders}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeaders}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.BlockHeaders;
-  return proto.org.dash.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.BlockHeaders;
+  return proto.org.gobyte.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeaders} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeaders} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeaders}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeaders}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -4660,9 +4269,9 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.deserializeBinaryFromReader = funct
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -4670,11 +4279,11 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.serializeBinary = functio
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.BlockHeaders} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.BlockHeaders} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getHeadersList_asU8();
   if (f.length > 0) {
@@ -4690,7 +4299,7 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.serializeBinaryToWriter = function(
  * repeated bytes headers = 1;
  * @return {!Array<string>}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.getHeadersList = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.getHeadersList = function() {
   return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 1));
 };
 
@@ -4700,7 +4309,7 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.getHeadersList = function
  * This is a type-conversion wrapper around `getHeadersList()`
  * @return {!Array<string>}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.getHeadersList_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.getHeadersList_asB64 = function() {
   return /** @type {!Array<string>} */ (jspb.Message.bytesListAsB64(
       this.getHeadersList()));
 };
@@ -4713,7 +4322,7 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.getHeadersList_asB64 = fu
  * This is a type-conversion wrapper around `getHeadersList()`
  * @return {!Array<!Uint8Array>}
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.getHeadersList_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.getHeadersList_asU8 = function() {
   return /** @type {!Array<!Uint8Array>} */ (jspb.Message.bytesListAsU8(
       this.getHeadersList()));
 };
@@ -4721,9 +4330,9 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.getHeadersList_asU8 = fun
 
 /**
  * @param {!(Array<!Uint8Array>|Array<string>)} value
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeaders} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeaders} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.setHeadersList = function(value) {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.setHeadersList = function(value) {
   return jspb.Message.setField(this, 1, value || []);
 };
 
@@ -4731,18 +4340,18 @@ proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.setHeadersList = function
 /**
  * @param {!(string|Uint8Array)} value
  * @param {number=} opt_index
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeaders} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeaders} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.addHeaders = function(value, opt_index) {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.addHeaders = function(value, opt_index) {
   return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
 };
 
 
 /**
  * Clears the list making it empty but non-null.
- * @return {!proto.org.dash.platform.dapi.v0.BlockHeaders} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BlockHeaders} returns this
  */
-proto.org.dash.platform.dapi.v0.BlockHeaders.prototype.clearHeadersList = function() {
+proto.org.gobyte.platform.dapi.v0.BlockHeaders.prototype.clearHeadersList = function() {
   return this.setHeadersList([]);
 };
 
@@ -4763,8 +4372,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -4773,11 +4382,11 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.toOb
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     blocks: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
@@ -4793,23 +4402,23 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.toObject = fun
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest;
-  return proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest;
+  return proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -4833,9 +4442,9 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.deserializeBin
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -4843,11 +4452,11 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.seri
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getBlocks();
   if (f !== 0) {
@@ -4863,16 +4472,16 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.serializeBinar
  * optional uint32 blocks = 1;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.getBlocks = function() {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.getBlocks = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.setBlocks = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeRequest.prototype.setBlocks = function(value) {
   return jspb.Message.setProto3IntField(this, 1, value);
 };
 
@@ -4893,8 +4502,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -4903,11 +4512,11 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.toO
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
     fee: jspb.Message.getFloatingPointFieldWithDefault(msg, 1, 0.0)
   };
@@ -4923,23 +4532,23 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.toObject = fu
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse;
-  return proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse;
+  return proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -4963,9 +4572,9 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.deserializeBi
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -4973,11 +4582,11 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.ser
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getFee();
   if (f !== 0.0) {
@@ -4993,16 +4602,16 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.serializeBina
  * optional double fee = 1;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.getFee = function() {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.getFee = function() {
   return /** @type {number} */ (jspb.Message.getFloatingPointFieldWithDefault(this, 1, 0.0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.setFee = function(value) {
+proto.org.gobyte.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.setFee = function(value) {
   return jspb.Message.setProto3FloatField(this, 1, value);
 };
 
@@ -5016,22 +4625,22 @@ proto.org.dash.platform.dapi.v0.GetEstimatedTransactionFeeResponse.prototype.set
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_ = [[2,3]];
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_ = [[2,3]];
 
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase = {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase = {
   FROM_BLOCK_NOT_SET: 0,
   FROM_BLOCK_HASH: 2,
   FROM_BLOCK_HEIGHT: 3
 };
 
 /**
- * @return {proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase}
+ * @return {proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockCase = function() {
-  return /** @type {proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase} */(jspb.Message.computeOneofCase(this, proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0]));
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockCase = function() {
+  return /** @type {proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.FromBlockCase} */(jspb.Message.computeOneofCase(this, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0]));
 };
 
 
@@ -5049,8 +4658,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.toObject(opt_includeInstance, this);
 };
 
 
@@ -5059,13 +4668,13 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.toObject
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    bloomFilter: (f = msg.getBloomFilter()) && proto.org.dash.platform.dapi.v0.BloomFilter.toObject(includeInstance, f),
+    bloomFilter: (f = msg.getBloomFilter()) && proto.org.gobyte.platform.dapi.v0.BloomFilter.toObject(includeInstance, f),
     fromBlockHash: msg.getFromBlockHash_asB64(),
     fromBlockHeight: jspb.Message.getFieldWithDefault(msg, 3, 0),
     count: jspb.Message.getFieldWithDefault(msg, 4, 0),
@@ -5083,23 +4692,23 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.toObject = functio
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest;
-  return proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest;
+  return proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest}
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -5107,8 +4716,8 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinaryF
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = new proto.org.dash.platform.dapi.v0.BloomFilter;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.BloomFilter;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader);
       msg.setBloomFilter(value);
       break;
     case 2:
@@ -5140,9 +4749,9 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.deserializeBinaryF
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -5150,18 +4759,18 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.serializ
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getBloomFilter();
   if (f != null) {
     writer.writeMessage(
       1,
       f,
-      proto.org.dash.platform.dapi.v0.BloomFilter.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.BloomFilter.serializeBinaryToWriter
     );
   }
   f = /** @type {!(string|Uint8Array)} */ (jspb.Message.getField(message, 2));
@@ -5197,28 +4806,28 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.serializeBinaryToW
 
 /**
  * optional BloomFilter bloom_filter = 1;
- * @return {?proto.org.dash.platform.dapi.v0.BloomFilter}
+ * @return {?proto.org.gobyte.platform.dapi.v0.BloomFilter}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getBloomFilter = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.BloomFilter} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.BloomFilter, 1));
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getBloomFilter = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.BloomFilter} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.BloomFilter, 1));
 };
 
 
 /**
- * @param {?proto.org.dash.platform.dapi.v0.BloomFilter|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @param {?proto.org.gobyte.platform.dapi.v0.BloomFilter|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
 */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setBloomFilter = function(value) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setBloomFilter = function(value) {
   return jspb.Message.setWrapperField(this, 1, value);
 };
 
 
 /**
  * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearBloomFilter = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearBloomFilter = function() {
   return this.setBloomFilter(undefined);
 };
 
@@ -5227,7 +4836,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearBlo
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasBloomFilter = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasBloomFilter = function() {
   return jspb.Message.getField(this, 1) != null;
 };
 
@@ -5236,7 +4845,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasBloom
  * optional bytes from_block_hash = 2;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHash = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHash = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
@@ -5246,7 +4855,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromB
  * This is a type-conversion wrapper around `getFromBlockHash()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHash_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHash_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getFromBlockHash()));
 };
@@ -5259,7 +4868,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromB
  * This is a type-conversion wrapper around `getFromBlockHash()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHash_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHash_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getFromBlockHash()));
 };
@@ -5267,19 +4876,19 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromB
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setFromBlockHash = function(value) {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setFromBlockHash = function(value) {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearFromBlockHash = function() {
-  return jspb.Message.setOneofField(this, 2, proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearFromBlockHash = function() {
+  return jspb.Message.setOneofField(this, 2, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], undefined);
 };
 
 
@@ -5287,7 +4896,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearFro
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasFromBlockHash = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasFromBlockHash = function() {
   return jspb.Message.getField(this, 2) != null;
 };
 
@@ -5296,26 +4905,26 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasFromB
  * optional uint32 from_block_height = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHeight = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getFromBlockHeight = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setFromBlockHeight = function(value) {
-  return jspb.Message.setOneofField(this, 3, proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setFromBlockHeight = function(value) {
+  return jspb.Message.setOneofField(this, 3, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearFromBlockHeight = function() {
-  return jspb.Message.setOneofField(this, 3, proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearFromBlockHeight = function() {
+  return jspb.Message.setOneofField(this, 3, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.oneofGroups_[0], undefined);
 };
 
 
@@ -5323,7 +4932,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.clearFro
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasFromBlockHeight = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasFromBlockHeight = function() {
   return jspb.Message.getField(this, 3) != null;
 };
 
@@ -5332,16 +4941,16 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.hasFromB
  * optional uint32 count = 4;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getCount = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getCount = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 4, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setCount = function(value) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setCount = function(value) {
   return jspb.Message.setProto3IntField(this, 4, value);
 };
 
@@ -5350,16 +4959,16 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setCount
  * optional bool send_transaction_hashes = 5;
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getSendTransactionHashes = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.getSendTransactionHashes = function() {
   return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 5, false));
 };
 
 
 /**
  * @param {boolean} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setSendTransactionHashes = function(value) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsRequest.prototype.setSendTransactionHashes = function(value) {
   return jspb.Message.setProto3BooleanField(this, 5, value);
 };
 
@@ -5380,8 +4989,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.BloomFilter.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.BloomFilter.toObject(opt_includeInstance, this);
 };
 
 
@@ -5390,11 +4999,11 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.toObject = function(opt_in
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.BloomFilter} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BloomFilter} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.toObject = function(includeInstance, msg) {
   var f, obj = {
     vData: msg.getVData_asB64(),
     nHashFuncs: jspb.Message.getFieldWithDefault(msg, 2, 0),
@@ -5413,23 +5022,23 @@ proto.org.dash.platform.dapi.v0.BloomFilter.toObject = function(includeInstance,
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.BloomFilter}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BloomFilter}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.BloomFilter;
-  return proto.org.dash.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.BloomFilter;
+  return proto.org.gobyte.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.BloomFilter} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.BloomFilter} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.BloomFilter}
+ * @return {!proto.org.gobyte.platform.dapi.v0.BloomFilter}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -5465,9 +5074,9 @@ proto.org.dash.platform.dapi.v0.BloomFilter.deserializeBinaryFromReader = functi
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.BloomFilter.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.BloomFilter.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -5475,11 +5084,11 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.serializeBinary = function
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.BloomFilter} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.BloomFilter} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getVData_asU8();
   if (f.length > 0) {
@@ -5516,7 +5125,7 @@ proto.org.dash.platform.dapi.v0.BloomFilter.serializeBinaryToWriter = function(m
  * optional bytes v_data = 1;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getVData = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.getVData = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
@@ -5526,7 +5135,7 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getVData = function() {
  * This is a type-conversion wrapper around `getVData()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getVData_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.getVData_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getVData()));
 };
@@ -5539,7 +5148,7 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getVData_asB64 = function(
  * This is a type-conversion wrapper around `getVData()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getVData_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.getVData_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getVData()));
 };
@@ -5547,9 +5156,9 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getVData_asU8 = function()
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.BloomFilter} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BloomFilter} returns this
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setVData = function(value) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.setVData = function(value) {
   return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
@@ -5558,16 +5167,16 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setVData = function(value)
  * optional uint32 n_hash_funcs = 2;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getNHashFuncs = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.getNHashFuncs = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 2, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.BloomFilter} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BloomFilter} returns this
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setNHashFuncs = function(value) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.setNHashFuncs = function(value) {
   return jspb.Message.setProto3IntField(this, 2, value);
 };
 
@@ -5576,16 +5185,16 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setNHashFuncs = function(v
  * optional uint32 n_tweak = 3;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getNTweak = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.getNTweak = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.BloomFilter} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BloomFilter} returns this
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setNTweak = function(value) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.setNTweak = function(value) {
   return jspb.Message.setProto3IntField(this, 3, value);
 };
 
@@ -5594,16 +5203,16 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setNTweak = function(value
  * optional uint32 n_flags = 4;
  * @return {number}
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.getNFlags = function() {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.getNFlags = function() {
   return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 4, 0));
 };
 
 
 /**
  * @param {number} value
- * @return {!proto.org.dash.platform.dapi.v0.BloomFilter} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.BloomFilter} returns this
  */
-proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setNFlags = function(value) {
+proto.org.gobyte.platform.dapi.v0.BloomFilter.prototype.setNFlags = function(value) {
   return jspb.Message.setProto3IntField(this, 4, value);
 };
 
@@ -5617,12 +5226,12 @@ proto.org.dash.platform.dapi.v0.BloomFilter.prototype.setNFlags = function(value
  * @private {!Array<!Array<number>>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_ = [[1,2,3]];
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_ = [[1,2,3]];
 
 /**
  * @enum {number}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase = {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase = {
   RESPONSES_NOT_SET: 0,
   RAW_TRANSACTIONS: 1,
   INSTANT_SEND_LOCK_MESSAGES: 2,
@@ -5630,10 +5239,10 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase = {
 };
 
 /**
- * @return {proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase}
+ * @return {proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getResponsesCase = function() {
-  return /** @type {proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase} */(jspb.Message.computeOneofCase(this, proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0]));
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getResponsesCase = function() {
+  return /** @type {proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.ResponsesCase} */(jspb.Message.computeOneofCase(this, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0]));
 };
 
 
@@ -5651,8 +5260,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.toObject(opt_includeInstance, this);
 };
 
 
@@ -5661,14 +5270,14 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.toObjec
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    rawTransactions: (f = msg.getRawTransactions()) && proto.org.dash.platform.dapi.v0.RawTransactions.toObject(includeInstance, f),
-    instantSendLockMessages: (f = msg.getInstantSendLockMessages()) && proto.org.dash.platform.dapi.v0.InstantSendLockMessages.toObject(includeInstance, f),
+    rawTransactions: (f = msg.getRawTransactions()) && proto.org.gobyte.platform.dapi.v0.RawTransactions.toObject(includeInstance, f),
+    instantSendLockMessages: (f = msg.getInstantSendLockMessages()) && proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.toObject(includeInstance, f),
     rawMerkleBlock: msg.getRawMerkleBlock_asB64()
   };
 
@@ -5683,23 +5292,23 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.toObject = functi
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse;
-  return proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse;
+  return proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse}
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -5707,13 +5316,13 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinary
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = new proto.org.dash.platform.dapi.v0.RawTransactions;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.RawTransactions;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader);
       msg.setRawTransactions(value);
       break;
     case 2:
-      var value = new proto.org.dash.platform.dapi.v0.InstantSendLockMessages;
-      reader.readMessage(value,proto.org.dash.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromReader);
+      var value = new proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages;
+      reader.readMessage(value,proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromReader);
       msg.setInstantSendLockMessages(value);
       break;
     case 3:
@@ -5733,9 +5342,9 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.deserializeBinary
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -5743,18 +5352,18 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.seriali
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getRawTransactions();
   if (f != null) {
     writer.writeMessage(
       1,
       f,
-      proto.org.dash.platform.dapi.v0.RawTransactions.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.RawTransactions.serializeBinaryToWriter
     );
   }
   f = message.getInstantSendLockMessages();
@@ -5762,7 +5371,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.serializeBinaryTo
     writer.writeMessage(
       2,
       f,
-      proto.org.dash.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter
+      proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter
     );
   }
   f = /** @type {!(string|Uint8Array)} */ (jspb.Message.getField(message, 3));
@@ -5777,28 +5386,28 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.serializeBinaryTo
 
 /**
  * optional RawTransactions raw_transactions = 1;
- * @return {?proto.org.dash.platform.dapi.v0.RawTransactions}
+ * @return {?proto.org.gobyte.platform.dapi.v0.RawTransactions}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawTransactions = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.RawTransactions} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.RawTransactions, 1));
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawTransactions = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.RawTransactions} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.RawTransactions, 1));
 };
 
 
 /**
- * @param {?proto.org.dash.platform.dapi.v0.RawTransactions|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} returns this
+ * @param {?proto.org.gobyte.platform.dapi.v0.RawTransactions|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} returns this
 */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.setRawTransactions = function(value) {
-  return jspb.Message.setOneofWrapperField(this, 1, proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.setRawTransactions = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 1, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearRawTransactions = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearRawTransactions = function() {
   return this.setRawTransactions(undefined);
 };
 
@@ -5807,35 +5416,35 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearRa
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasRawTransactions = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasRawTransactions = function() {
   return jspb.Message.getField(this, 1) != null;
 };
 
 
 /**
  * optional InstantSendLockMessages instant_send_lock_messages = 2;
- * @return {?proto.org.dash.platform.dapi.v0.InstantSendLockMessages}
+ * @return {?proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getInstantSendLockMessages = function() {
-  return /** @type{?proto.org.dash.platform.dapi.v0.InstantSendLockMessages} */ (
-    jspb.Message.getWrapperField(this, proto.org.dash.platform.dapi.v0.InstantSendLockMessages, 2));
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getInstantSendLockMessages = function() {
+  return /** @type{?proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} */ (
+    jspb.Message.getWrapperField(this, proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages, 2));
 };
 
 
 /**
- * @param {?proto.org.dash.platform.dapi.v0.InstantSendLockMessages|undefined} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} returns this
+ * @param {?proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages|undefined} value
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} returns this
 */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.setInstantSendLockMessages = function(value) {
-  return jspb.Message.setOneofWrapperField(this, 2, proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.setInstantSendLockMessages = function(value) {
+  return jspb.Message.setOneofWrapperField(this, 2, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the message field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearInstantSendLockMessages = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearInstantSendLockMessages = function() {
   return this.setInstantSendLockMessages(undefined);
 };
 
@@ -5844,7 +5453,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearIn
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasInstantSendLockMessages = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasInstantSendLockMessages = function() {
   return jspb.Message.getField(this, 2) != null;
 };
 
@@ -5853,7 +5462,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasInst
  * optional bytes raw_merkle_block = 3;
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawMerkleBlock = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawMerkleBlock = function() {
   return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 3, ""));
 };
 
@@ -5863,7 +5472,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawM
  * This is a type-conversion wrapper around `getRawMerkleBlock()`
  * @return {string}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawMerkleBlock_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawMerkleBlock_asB64 = function() {
   return /** @type {string} */ (jspb.Message.bytesAsB64(
       this.getRawMerkleBlock()));
 };
@@ -5876,7 +5485,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawM
  * This is a type-conversion wrapper around `getRawMerkleBlock()`
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawMerkleBlock_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawMerkleBlock_asU8 = function() {
   return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
       this.getRawMerkleBlock()));
 };
@@ -5884,19 +5493,19 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.getRawM
 
 /**
  * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.setRawMerkleBlock = function(value) {
-  return jspb.Message.setOneofField(this, 3, proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], value);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.setRawMerkleBlock = function(value) {
+  return jspb.Message.setOneofField(this, 3, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], value);
 };
 
 
 /**
  * Clears the field making it undefined.
- * @return {!proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse} returns this
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearRawMerkleBlock = function() {
-  return jspb.Message.setOneofField(this, 3, proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], undefined);
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearRawMerkleBlock = function() {
+  return jspb.Message.setOneofField(this, 3, proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.oneofGroups_[0], undefined);
 };
 
 
@@ -5904,7 +5513,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.clearRa
  * Returns whether this field is set.
  * @return {boolean}
  */
-proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasRawMerkleBlock = function() {
+proto.org.gobyte.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasRawMerkleBlock = function() {
   return jspb.Message.getField(this, 3) != null;
 };
 
@@ -5915,7 +5524,7 @@ proto.org.dash.platform.dapi.v0.TransactionsWithProofsResponse.prototype.hasRawM
  * @private {!Array<number>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.repeatedFields_ = [1];
+proto.org.gobyte.platform.dapi.v0.RawTransactions.repeatedFields_ = [1];
 
 
 
@@ -5932,8 +5541,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.RawTransactions.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.RawTransactions.toObject(opt_includeInstance, this);
 };
 
 
@@ -5942,11 +5551,11 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.toObject = function(op
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.RawTransactions} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.RawTransactions} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.toObject = function(includeInstance, msg) {
   var f, obj = {
     transactionsList: msg.getTransactionsList_asB64()
   };
@@ -5962,23 +5571,23 @@ proto.org.dash.platform.dapi.v0.RawTransactions.toObject = function(includeInsta
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.RawTransactions}
+ * @return {!proto.org.gobyte.platform.dapi.v0.RawTransactions}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.RawTransactions;
-  return proto.org.dash.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.RawTransactions;
+  return proto.org.gobyte.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.RawTransactions} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.RawTransactions} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.RawTransactions}
+ * @return {!proto.org.gobyte.platform.dapi.v0.RawTransactions}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -6002,9 +5611,9 @@ proto.org.dash.platform.dapi.v0.RawTransactions.deserializeBinaryFromReader = fu
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.RawTransactions.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.RawTransactions.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -6012,11 +5621,11 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.serializeBinary = func
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.RawTransactions} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.RawTransactions} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getTransactionsList_asU8();
   if (f.length > 0) {
@@ -6032,7 +5641,7 @@ proto.org.dash.platform.dapi.v0.RawTransactions.serializeBinaryToWriter = functi
  * repeated bytes transactions = 1;
  * @return {!Array<string>}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.getTransactionsList = function() {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.getTransactionsList = function() {
   return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 1));
 };
 
@@ -6042,7 +5651,7 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.getTransactionsList = 
  * This is a type-conversion wrapper around `getTransactionsList()`
  * @return {!Array<string>}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.getTransactionsList_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.getTransactionsList_asB64 = function() {
   return /** @type {!Array<string>} */ (jspb.Message.bytesListAsB64(
       this.getTransactionsList()));
 };
@@ -6055,7 +5664,7 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.getTransactionsList_as
  * This is a type-conversion wrapper around `getTransactionsList()`
  * @return {!Array<!Uint8Array>}
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.getTransactionsList_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.getTransactionsList_asU8 = function() {
   return /** @type {!Array<!Uint8Array>} */ (jspb.Message.bytesListAsU8(
       this.getTransactionsList()));
 };
@@ -6063,9 +5672,9 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.getTransactionsList_as
 
 /**
  * @param {!(Array<!Uint8Array>|Array<string>)} value
- * @return {!proto.org.dash.platform.dapi.v0.RawTransactions} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.RawTransactions} returns this
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.setTransactionsList = function(value) {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.setTransactionsList = function(value) {
   return jspb.Message.setField(this, 1, value || []);
 };
 
@@ -6073,18 +5682,18 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.setTransactionsList = 
 /**
  * @param {!(string|Uint8Array)} value
  * @param {number=} opt_index
- * @return {!proto.org.dash.platform.dapi.v0.RawTransactions} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.RawTransactions} returns this
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.addTransactions = function(value, opt_index) {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.addTransactions = function(value, opt_index) {
   return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
 };
 
 
 /**
  * Clears the list making it empty but non-null.
- * @return {!proto.org.dash.platform.dapi.v0.RawTransactions} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.RawTransactions} returns this
  */
-proto.org.dash.platform.dapi.v0.RawTransactions.prototype.clearTransactionsList = function() {
+proto.org.gobyte.platform.dapi.v0.RawTransactions.prototype.clearTransactionsList = function() {
   return this.setTransactionsList([]);
 };
 
@@ -6095,7 +5704,7 @@ proto.org.dash.platform.dapi.v0.RawTransactions.prototype.clearTransactionsList 
  * @private {!Array<number>}
  * @const
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.repeatedFields_ = [1];
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.repeatedFields_ = [1];
 
 
 
@@ -6112,8 +5721,8 @@ if (jspb.Message.GENERATE_TO_OBJECT) {
  *     http://goto/soy-param-migration
  * @return {!Object}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.InstantSendLockMessages.toObject(opt_includeInstance, this);
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.toObject = function(opt_includeInstance) {
+  return proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.toObject(opt_includeInstance, this);
 };
 
 
@@ -6122,11 +5731,11 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.toObject = fun
  * @param {boolean|undefined} includeInstance Deprecated. Whether to include
  *     the JSPB instance for transitional soy proto support:
  *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages} msg The msg instance to transform.
+ * @param {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} msg The msg instance to transform.
  * @return {!Object}
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.toObject = function(includeInstance, msg) {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.toObject = function(includeInstance, msg) {
   var f, obj = {
     messagesList: msg.getMessagesList_asB64()
   };
@@ -6142,23 +5751,23 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.toObject = function(incl
 /**
  * Deserializes binary data (in protobuf wire format).
  * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages}
+ * @return {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.deserializeBinary = function(bytes) {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.deserializeBinary = function(bytes) {
   var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.InstantSendLockMessages;
-  return proto.org.dash.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromReader(msg, reader);
+  var msg = new proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages;
+  return proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromReader(msg, reader);
 };
 
 
 /**
  * Deserializes binary data (in protobuf wire format) from the
  * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages} msg The message object to deserialize into.
+ * @param {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} msg The message object to deserialize into.
  * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages}
+ * @return {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromReader = function(msg, reader) {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromReader = function(msg, reader) {
   while (reader.nextField()) {
     if (reader.isEndGroup()) {
       break;
@@ -6182,9 +5791,9 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.deserializeBinaryFromRea
  * Serializes the message to binary data (in protobuf wire format).
  * @return {!Uint8Array}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.serializeBinary = function() {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.serializeBinary = function() {
   var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter(this, writer);
+  proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter(this, writer);
   return writer.getResultBuffer();
 };
 
@@ -6192,11 +5801,11 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.serializeBinar
 /**
  * Serializes the given message to binary data (in protobuf wire
  * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages} message
+ * @param {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} message
  * @param {!jspb.BinaryWriter} writer
  * @suppress {unusedLocalVariables} f is only used for nested messages
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter = function(message, writer) {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
   f = message.getMessagesList_asU8();
   if (f.length > 0) {
@@ -6212,7 +5821,7 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.serializeBinaryToWriter 
  * repeated bytes messages = 1;
  * @return {!Array<string>}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesList = function() {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesList = function() {
   return /** @type {!Array<string>} */ (jspb.Message.getRepeatedField(this, 1));
 };
 
@@ -6222,7 +5831,7 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesLis
  * This is a type-conversion wrapper around `getMessagesList()`
  * @return {!Array<string>}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesList_asB64 = function() {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesList_asB64 = function() {
   return /** @type {!Array<string>} */ (jspb.Message.bytesListAsB64(
       this.getMessagesList()));
 };
@@ -6235,7 +5844,7 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesLis
  * This is a type-conversion wrapper around `getMessagesList()`
  * @return {!Array<!Uint8Array>}
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesList_asU8 = function() {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesList_asU8 = function() {
   return /** @type {!Array<!Uint8Array>} */ (jspb.Message.bytesListAsU8(
       this.getMessagesList()));
 };
@@ -6243,9 +5852,9 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.getMessagesLis
 
 /**
  * @param {!(Array<!Uint8Array>|Array<string>)} value
- * @return {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} returns this
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.setMessagesList = function(value) {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.setMessagesList = function(value) {
   return jspb.Message.setField(this, 1, value || []);
 };
 
@@ -6253,275 +5862,20 @@ proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.setMessagesLis
 /**
  * @param {!(string|Uint8Array)} value
  * @param {number=} opt_index
- * @return {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} returns this
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.addMessages = function(value, opt_index) {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.addMessages = function(value, opt_index) {
   return jspb.Message.addToRepeatedField(this, 1, value, opt_index);
 };
 
 
 /**
  * Clears the list making it empty but non-null.
- * @return {!proto.org.dash.platform.dapi.v0.InstantSendLockMessages} returns this
+ * @return {!proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} returns this
  */
-proto.org.dash.platform.dapi.v0.InstantSendLockMessages.prototype.clearMessagesList = function() {
+proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages.prototype.clearMessagesList = function() {
   return this.setMessagesList([]);
 };
 
 
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.MasternodeListRequest.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.MasternodeListRequest} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest.toObject = function(includeInstance, msg) {
-  var f, obj = {
-
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.MasternodeListRequest}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.MasternodeListRequest;
-  return proto.org.dash.platform.dapi.v0.MasternodeListRequest.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.MasternodeListRequest} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.MasternodeListRequest}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.MasternodeListRequest.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.MasternodeListRequest} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.MasternodeListRequest.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-};
-
-
-
-
-
-if (jspb.Message.GENERATE_TO_OBJECT) {
-/**
- * Creates an object representation of this proto.
- * Field names that are reserved in JavaScript and will be renamed to pb_name.
- * Optional fields that are not set will be set to undefined.
- * To access a reserved field use, foo.pb_<name>, eg, foo.pb_default.
- * For the list of reserved names please see:
- *     net/proto2/compiler/js/internal/generator.cc#kKeyword.
- * @param {boolean=} opt_includeInstance Deprecated. whether to include the
- *     JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @return {!Object}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.prototype.toObject = function(opt_includeInstance) {
-  return proto.org.dash.platform.dapi.v0.MasternodeListResponse.toObject(opt_includeInstance, this);
-};
-
-
-/**
- * Static version of the {@see toObject} method.
- * @param {boolean|undefined} includeInstance Deprecated. Whether to include
- *     the JSPB instance for transitional soy proto support:
- *     http://goto/soy-param-migration
- * @param {!proto.org.dash.platform.dapi.v0.MasternodeListResponse} msg The msg instance to transform.
- * @return {!Object}
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.toObject = function(includeInstance, msg) {
-  var f, obj = {
-    masternodeListDiff: msg.getMasternodeListDiff_asB64()
-  };
-
-  if (includeInstance) {
-    obj.$jspbMessageInstance = msg;
-  }
-  return obj;
-};
-}
-
-
-/**
- * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
- * @return {!proto.org.dash.platform.dapi.v0.MasternodeListResponse}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.deserializeBinary = function(bytes) {
-  var reader = new jspb.BinaryReader(bytes);
-  var msg = new proto.org.dash.platform.dapi.v0.MasternodeListResponse;
-  return proto.org.dash.platform.dapi.v0.MasternodeListResponse.deserializeBinaryFromReader(msg, reader);
-};
-
-
-/**
- * Deserializes binary data (in protobuf wire format) from the
- * given reader into the given message object.
- * @param {!proto.org.dash.platform.dapi.v0.MasternodeListResponse} msg The message object to deserialize into.
- * @param {!jspb.BinaryReader} reader The BinaryReader to use.
- * @return {!proto.org.dash.platform.dapi.v0.MasternodeListResponse}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.deserializeBinaryFromReader = function(msg, reader) {
-  while (reader.nextField()) {
-    if (reader.isEndGroup()) {
-      break;
-    }
-    var field = reader.getFieldNumber();
-    switch (field) {
-    case 1:
-      var value = /** @type {!Uint8Array} */ (reader.readBytes());
-      msg.setMasternodeListDiff(value);
-      break;
-    default:
-      reader.skipField();
-      break;
-    }
-  }
-  return msg;
-};
-
-
-/**
- * Serializes the message to binary data (in protobuf wire format).
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.prototype.serializeBinary = function() {
-  var writer = new jspb.BinaryWriter();
-  proto.org.dash.platform.dapi.v0.MasternodeListResponse.serializeBinaryToWriter(this, writer);
-  return writer.getResultBuffer();
-};
-
-
-/**
- * Serializes the given message to binary data (in protobuf wire
- * format), writing to the given BinaryWriter.
- * @param {!proto.org.dash.platform.dapi.v0.MasternodeListResponse} message
- * @param {!jspb.BinaryWriter} writer
- * @suppress {unusedLocalVariables} f is only used for nested messages
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.serializeBinaryToWriter = function(message, writer) {
-  var f = undefined;
-  f = message.getMasternodeListDiff_asU8();
-  if (f.length > 0) {
-    writer.writeBytes(
-      1,
-      f
-    );
-  }
-};
-
-
-/**
- * optional bytes masternode_list_diff = 1;
- * @return {string}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.prototype.getMasternodeListDiff = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
-};
-
-
-/**
- * optional bytes masternode_list_diff = 1;
- * This is a type-conversion wrapper around `getMasternodeListDiff()`
- * @return {string}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.prototype.getMasternodeListDiff_asB64 = function() {
-  return /** @type {string} */ (jspb.Message.bytesAsB64(
-      this.getMasternodeListDiff()));
-};
-
-
-/**
- * optional bytes masternode_list_diff = 1;
- * Note that Uint8Array is not supported on all browsers.
- * @see http://caniuse.com/Uint8Array
- * This is a type-conversion wrapper around `getMasternodeListDiff()`
- * @return {!Uint8Array}
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.prototype.getMasternodeListDiff_asU8 = function() {
-  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
-      this.getMasternodeListDiff()));
-};
-
-
-/**
- * @param {!(string|Uint8Array)} value
- * @return {!proto.org.dash.platform.dapi.v0.MasternodeListResponse} returns this
- */
-proto.org.dash.platform.dapi.v0.MasternodeListResponse.prototype.setMasternodeListDiff = function(value) {
-  return jspb.Message.setProto3BytesField(this, 1, value);
-};
-
-
-goog.object.extend(exports, proto.org.dash.platform.dapi.v0);
+goog.object.extend(exports, proto.org.gobyte.platform.dapi.v0);

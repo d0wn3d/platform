@@ -5,12 +5,11 @@ const {
     BroadcastTransactionResponse,
     GetBlockResponse,
     GetTransactionResponse,
-    GetBlockchainStatusResponse,
-    GetMasternodeStatusResponse,
+    GetStatusResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const BloomFilter = require('@dashevo/dashcore-lib/lib/bloomfilter');
+const BloomFilter = require('@gobyteevo/gobytecore-lib/lib/bloomfilter');
 
 const CoreMethodsFacade = require('../../../../lib/methods/core/CoreMethodsFacade');
 
@@ -41,6 +40,17 @@ describe('CoreMethodsFacade', () => {
 
       expect(grpcTransportMock.request).to.be.calledOnce();
       expect(jsonRpcTransportMock.request).to.be.not.called();
+    });
+  });
+
+  describe('#generateToAddress', () => {
+    it('should generate address', async () => {
+      const response = 'response';
+      jsonRpcTransportMock.request.resolves(response);
+      await coreMethods.generateToAddress(1, 'yTMDce5yEpiPqmgPrPmTj7yAmQPJERUSVy');
+
+      expect(grpcTransportMock.request).to.be.not.called();
+      expect(jsonRpcTransportMock.request).to.be.calledOnce();
     });
   });
 
@@ -92,30 +102,40 @@ describe('CoreMethodsFacade', () => {
     });
   });
 
-  describe('#getBlockchainStatus', () => {
-    it('should get status', async () => {
-      const response = new GetBlockchainStatusResponse();
+  describe('#getMnListDiff', () => {
+    it('should get mn list diff', async () => {
+      const baseBlockHash = '0000047d24635e347be3aaaeb66c26be94901a2f962feccd4f95090191f208c1';
+      const blockHash = '000000000b0339e07bce8b3186a6a57a3c45d10e16c4bce18ef81b667bc822b2';
 
-      response.setStatus(GetBlockchainStatusResponse.Status.READY);
+      const response = {
+        baseBlockHash,
+        blockHash,
+        deletedMNs: [],
+        mnList: [],
+      };
+      jsonRpcTransportMock.request.resolves(response);
+      await coreMethods.getMnListDiff(baseBlockHash, blockHash);
 
-      grpcTransportMock.request.resolves(response);
-
-      await coreMethods.getBlockchainStatus();
-
-      expect(jsonRpcTransportMock.request).to.be.not.called();
-      expect(grpcTransportMock.request).to.be.calledOnce();
+      expect(grpcTransportMock.request).to.be.not.called();
+      expect(jsonRpcTransportMock.request).to.be.calledOnce();
     });
   });
 
-  describe('#getMasternodeStatus', () => {
-    it('should get masternode status', async () => {
-      const response = new GetMasternodeStatusResponse();
+  describe('#getStatus', () => {
+    it('should get status', async () => {
+      const response = new GetStatusResponse();
 
-      response.setStatus(GetMasternodeStatusResponse.Status.READY);
+      response.setStatus(GetStatusResponse.Status.READY);
+
+      const masternode = new GetStatusResponse.Masternode();
+
+      masternode.setStatus(GetStatusResponse.Masternode.Status.READY);
+
+      response.setMasternode(masternode);
 
       grpcTransportMock.request.resolves(response);
 
-      await coreMethods.getMasternodeStatus();
+      await coreMethods.getStatus();
 
       expect(jsonRpcTransportMock.request).to.be.not.called();
       expect(grpcTransportMock.request).to.be.calledOnce();

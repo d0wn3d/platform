@@ -1,30 +1,27 @@
-import { Listr } from 'listr2';
-import {
+const { Listr } = require('listr2');
+
+const path = require('path');
+
+const {
   PRESET_LOCAL,
-} from '../../../constants.js';
-import deriveTenderdashNodeId from '../../../tenderdash/deriveTenderdashNodeId.js';
-import generateTenderdashNodeKey from '../../../tenderdash/generateTenderdashNodeKey.js';
-import generateRandomString from '../../../util/generateRandomString.js';
+  HOME_DIR_PATH,
+} = require('../../../constants');
 
 /**
  * @param {ConfigFile} configFile
  * @param {configureCoreTask} configureCoreTask
- * @param {configureTenderdashTask} configureTenderdashTask
- * @param {obtainSelfSignedCertificateTask} obtainSelfSignedCertificateTask
+ * @param {configureTendergobyteTask} configureTendergobyteTask
  * @param {resolveDockerHostIp} resolveDockerHostIp
+ * @param {configFileRepository} configFileRepository
  * @param {generateHDPrivateKeys} generateHDPrivateKeys
- * @param {HomeDir} homeDir
- * @param {DockerCompose} dockerCompose
  */
-export default function setupLocalPresetTaskFactory(
+function setupLocalPresetTaskFactory(
   configFile,
   configureCoreTask,
-  obtainSelfSignedCertificateTask,
-  configureTenderdashTask,
+  configureTendergobyteTask,
   resolveDockerHostIp,
+  configFileRepository,
   generateHDPrivateKeys,
-  homeDir,
-  dockerCompose,
 ) {
   /**
    * @typedef {setupLocalPresetTask}
@@ -33,33 +30,22 @@ export default function setupLocalPresetTaskFactory(
   function setupLocalPresetTask() {
     return new Listr([
       {
-        title: 'System requirements',
-        task: async () => dockerCompose.throwErrorIfNotInstalled(),
-      },
-      {
         title: 'Set the number of nodes',
         enabled: (ctx) => ctx.nodeCount === undefined,
         task: async (ctx, task) => {
           ctx.nodeCount = await task.prompt({
-            type: 'input',
+            type: 'Numeral',
             message: 'Enter the number of masternodes',
             initial: 3,
+            float: false,
+            min: 3,
             validate: (state) => {
-              if (Number.isNaN(+state)) {
-                return 'You must set a number of masternodes';
-              }
-
-              if (!Number.isInteger(+state)) {
-                return 'Must be an integer';
-              }
-
               if (+state < 3) {
                 return 'You must set not less than 3';
               }
 
               return true;
             },
-            result: (value) => Number(value),
           });
         },
       },
@@ -83,10 +69,9 @@ export default function setupLocalPresetTaskFactory(
           ctx.minerInterval = await task.prompt({
             type: 'input',
             message: 'Enter the interval between core blocks',
-            initial: configFile.getConfig('base')
-              .get('core.miner.interval'),
+            initial: configFile.getConfig('base').options.core.miner.interval,
             validate: (state) => {
-              if (state.match(/\d+(\.\d+)?([ms])/)) {
+              if (state.match(/\d+(\.\d+)?(m|s)/)) {
                 return true;
               }
 
@@ -97,7 +82,7 @@ export default function setupLocalPresetTaskFactory(
       },
       {
         title: 'Create local group configs',
-        task: async (ctx) => {
+        task: async (ctx, task) => {
           ctx.configGroup = new Array(ctx.nodeCount)
             .fill(undefined)
             .map((value, i) => `local_${i + 1}`)
@@ -109,11 +94,53 @@ export default function setupLocalPresetTaskFactory(
                 : configFile.createConfig(configName, PRESET_LOCAL)
             ));
 
-          ctx.configGroup.forEach((config) => config.set('group', 'local'));
-
-          configFile.setDefaultGroupName(PRESET_LOCAL);
-
           const hostDockerInternalIp = await resolveDockerHostIp();
+
+          const network = ctx.configGroup[0].get('network');
+
+          const {
+            hdPrivateKey: dpnsPrivateKey,
+            derivedPrivateKeys: [
+              dpnsDerivedMasterPrivateKey,
+              dpnsDerivedSecondPrivateKey,
+            ],
+          } = await generateHDPrivateKeys(network, [0, 1]);
+
+          const {
+            hdPrivateKey: featureFlagsPrivateKey,
+            derivedPrivateKeys: [
+              featureFlagsDerivedMasterPrivateKey,
+              featureFlagsDerivedSecondPrivateKey,
+            ],
+          } = await generateHDPrivateKeys(network, [0, 1]);
+
+          const {
+            hdPrivateKey: gobytepayPrivateKey,
+            derivedPrivateKeys: [
+              gobytepayDerivedMasterPrivateKey,
+              gobytepayDerivedSecondPrivateKey,
+            ],
+          } = await generateHDPrivateKeys(network, [0, 1]);
+
+          const {
+            hdPrivateKey: masternodeRewardSharesPrivateKey,
+            derivedPrivateKeys: [
+              masternodeRewardSharesDerivedMasterPrivateKey,
+              masternodeRewardSharesDerivedSecondPrivateKey,
+            ],
+          } = await generateHDPrivateKeys(network, [0, 1]);
+
+          // eslint-disable-next-line no-param-reassign
+          task.output = `DPNS Private Key: ${dpnsPrivateKey.toString()}`;
+
+          // eslint-disable-next-line no-param-reassign
+          task.output = `Feature Flags Private Key: ${featureFlagsPrivateKey.toString()}`;
+
+          // eslint-disable-next-line no-param-reassign
+          task.output = `GoBytepay Private Key: ${gobytepayPrivateKey.toString()}`;
+
+          // eslint-disable-next-line no-param-reassign
+          task.output = `Masternode Reward Shares Private Key: ${masternodeRewardSharesPrivateKey.toString()}`;
 
           const subTasks = ctx.configGroup.map((config, i) => (
             {
@@ -122,87 +149,78 @@ export default function setupLocalPresetTaskFactory(
                 const nodeIndex = i + 1;
 
                 config.set('group', 'local');
-                config.set('core.p2p.port', config.get('core.p2p.port') + (i * 100));
-                config.set('core.rpc.port', config.get('core.rpc.port') + (i * 100));
-                config.set('core.zmq.port', config.get('core.zmq.port') + (i * 100));
-
-                Object.values(config.get('core.rpc.users')).forEach((options) => {
-                  // eslint-disable-next-line no-param-reassign
-                  options.password = generateRandomString(12);
-                });
-
+                config.set('core.p2p.port', 20001 + (i * 100));
+                config.set('core.rpc.port', 20002 + (i * 100));
                 config.set('externalIp', hostDockerInternalIp);
 
-                const subnet = config.get('docker.network.subnet')
-                  .split('.');
-                subnet[2] = nodeIndex;
-
-                config.set('docker.network.subnet', subnet.join('.'));
+                config.set('docker.network.subnet', `172.24.${nodeIndex}.0/24`);
 
                 // Setup Core debug logs
                 if (ctx.debugLogs) {
-                  config.set('core.log.debug.enabled', true);
+                  config.set('core.debug', 1);
                 }
 
-                config.set('dashmate.helper.api.port', config.get('dashmate.helper.api.port') + (i * 100));
+                // Although not all nodes are miners, all nodes should be aware of
+                // the miner interval to be able to sync mocked time
+                config.set('core.miner.interval', ctx.minerInterval);
 
                 if (config.getName() === 'local_seed') {
-                  config.set('core.miner.interval', ctx.minerInterval);
-
                   config.set('description', 'seed node for local network');
 
                   config.set('core.masternode.enable', false);
+                  config.set('core.miner.enable', true);
 
                   // Enable miner for the seed node
                   config.set('core.miner.enable', true);
 
-                  // We need them to register masternodes
-                  config.set('core.indexes', ['tx', 'address', 'timestamp', 'spent']);
-
                   // Disable platform for the seed node
-                  config.set('platform.enable', false);
-                  config.set('platform.drive.tenderdash.mode', 'seed');
-
-                  // Enable quorum list sidecar for SDK local testing
-                  config.set('platform.quorumList.enabled', true);
-                  config.set('platform.quorumList.versionCheckHost', 'host.docker.internal');
-                  config.set('platform.quorumList.addressHostOverride', '127.0.0.1');
+                  config.set('platform', undefined);
                 } else {
                   config.set('description', `local node #${nodeIndex}`);
 
-                  config.set('platform.drive.tenderdash.mode', 'validator');
-
-                  const key = generateTenderdashNodeKey();
-                  const id = deriveTenderdashNodeId(key);
-
-                  config.set('platform.drive.tenderdash.node.id', id);
-                  config.set('platform.drive.tenderdash.node.key', key);
-
-                  config.set('platform.drive.abci.grovedbVisualizer.port', config.get('platform.drive.abci.grovedbVisualizer.port') + (i * 100));
-                  config.set('platform.drive.abci.tokioConsole.port', config.get('platform.drive.abci.tokioConsole.port') + (i * 100));
-                  config.set('platform.drive.abci.metrics.port', config.get('platform.drive.abci.metrics.port') + (i * 100));
-                  config.set('platform.dapi.rsDapi.metrics.port', config.get('platform.dapi.rsDapi.metrics.port') + (i * 100));
-                  config.set('platform.gateway.admin.port', config.get('platform.gateway.admin.port') + (i * 100));
-                  config.set('platform.gateway.listeners.dapiAndDrive.port', config.get('platform.gateway.listeners.dapiAndDrive.port') + (i * 100));
-                  config.set('platform.gateway.metrics.port', config.get('platform.gateway.metrics.port') + (i * 100));
-                  config.set('platform.gateway.rateLimiter.metrics.port', config.get('platform.gateway.rateLimiter.metrics.port') + (i * 100));
-                  config.set('platform.drive.tenderdash.p2p.port', config.get('platform.drive.tenderdash.p2p.port') + (i * 100));
-                  config.set('platform.drive.tenderdash.rpc.port', config.get('platform.drive.tenderdash.rpc.port') + (i * 100));
-                  config.set('platform.drive.tenderdash.pprof.port', config.get('platform.drive.tenderdash.pprof.port') + (i * 100));
-                  config.set('platform.drive.tenderdash.metrics.port', config.get('platform.drive.tenderdash.metrics.port') + (i * 100));
-                  config.set('platform.drive.tenderdash.moniker', config.name);
+                  config.set('platform.dapi.envoy.http.port', 3000 + (i * 100));
+                  config.set('platform.dapi.envoy.grpc.port', 3010 + (i * 100));
+                  config.set('platform.drive.tendergobyte.p2p.port', 26656 + (i * 100));
+                  config.set('platform.drive.tendergobyte.rpc.port', 26657 + (i * 100));
 
                   // Setup logs
                   if (ctx.debugLogs) {
-                    const stdoutLogger = config.get('platform.drive.abci.logs.stdout');
-                    if (stdoutLogger) {
-                      config.set('platform.drive.abci.logs.stdout.level', 'trace');
-                      config.set('platform.drive.abci.logs.stdout.format', 'full');
-                    }
+                    config.set('platform.drive.abci.log.stdout.level', 'trace');
+                    config.set('platform.drive.abci.log.prettyFile.level', 'trace');
 
-                    // TODO: Shall we use trace?
-                    config.set('platform.drive.tenderdash.log.level', 'debug');
+                    config.set('platform.drive.tendergobyte.log.level', {
+                      '*': 'debug',
+                    });
                   }
+
+                  if (!config.get('platform.drive.abci.log.prettyFile.path')) {
+                    const drivePrettyLogFile = path.join(HOME_DIR_PATH, 'logs', config.getName(), 'drive_pretty.log');
+                    config.set('platform.drive.abci.log.prettyFile.path', drivePrettyLogFile);
+                  }
+
+                  if (!config.get('platform.drive.abci.log.jsonFile.path')) {
+                    const driveJsonLogFile = path.join(HOME_DIR_PATH, 'logs', config.getName(), 'drive_json.log');
+                    config.set('platform.drive.abci.log.jsonFile.path', driveJsonLogFile);
+                  }
+
+                  config.set('platform.dpns.masterPublicKey', dpnsDerivedMasterPrivateKey.privateKey.toPublicKey().toString());
+                  config.set('platform.dpns.secondPublicKey', dpnsDerivedSecondPrivateKey.privateKey.toPublicKey().toString());
+
+                  config.set('platform.featureFlags.masterPublicKey', featureFlagsDerivedMasterPrivateKey.privateKey.toPublicKey().toString());
+                  config.set('platform.featureFlags.secondPublicKey', featureFlagsDerivedSecondPrivateKey.privateKey.toPublicKey().toString());
+
+                  config.set('platform.gobytepay.masterPublicKey', gobytepayDerivedMasterPrivateKey.privateKey.toPublicKey().toString());
+                  config.set('platform.gobytepay.secondPublicKey', gobytepayDerivedSecondPrivateKey.privateKey.toPublicKey().toString());
+
+                  config.set(
+                    'platform.masternodeRewardShares.masterPublicKey',
+                    masternodeRewardSharesDerivedMasterPrivateKey.privateKey
+                      .toPublicKey().toString(),
+                  ); config.set(
+                    'platform.masternodeRewardShares.secondPublicKey',
+                    masternodeRewardSharesDerivedSecondPrivateKey.privateKey
+                      .toPublicKey().toString(),
+                  );
                 }
               },
               options: {
@@ -210,6 +228,16 @@ export default function setupLocalPresetTaskFactory(
               },
             }
           ));
+
+          subTasks.push({
+            title: 'Save configs',
+            task: async () => {
+              configFile.setDefaultGroupName(PRESET_LOCAL);
+
+              // Persist configs
+              configFileRepository.write(configFile);
+            },
+          });
 
           return new Listr(subTasks);
         },
@@ -222,24 +250,13 @@ export default function setupLocalPresetTaskFactory(
         task: (ctx) => configureCoreTask(ctx.configGroup),
       },
       {
-        title: 'Configure Tenderdash nodes',
-        task: (ctx) => configureTenderdashTask(ctx.configGroup),
-      },
-      {
-        title: 'Configure SSL certificates',
-        task: (ctx) => {
-          const platformConfigs = ctx.configGroup.filter((config) => config.get('platform.enable'));
-
-          const subTasks = platformConfigs.map((config) => ({
-            title: `Generate certificate for ${config.getName()}`,
-            task: async () => obtainSelfSignedCertificateTask(config),
-          }));
-
-          return new Listr(subTasks);
-        },
+        title: 'Configure Tendergobyte nodes',
+        task: (ctx) => configureTendergobyteTask(ctx.configGroup),
       },
     ]);
   }
 
   return setupLocalPresetTask;
 }
+
+module.exports = setupLocalPresetTaskFactory;

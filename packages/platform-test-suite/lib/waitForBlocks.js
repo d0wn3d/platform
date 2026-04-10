@@ -7,11 +7,11 @@ const wait = require('./wait');
  * @return {Promise<void>}
  */
 module.exports = async function waitForBlocks(dapiClient, numberOfBlocks) {
-  let currentBlockHeight = await dapiClient.core.getBestBlockHeight();
+  let { chain: { blocksCount: currentBlockHeight } } = await dapiClient.core.getStatus();
 
   const desiredBlockHeight = currentBlockHeight + numberOfBlocks;
   do {
-    currentBlockHeight = await dapiClient.core.getBestBlockHeight();
+    ({ chain: { blocksCount: currentBlockHeight } } = await dapiClient.core.getStatus());
 
     if (currentBlockHeight < desiredBlockHeight) {
       await wait(5000);

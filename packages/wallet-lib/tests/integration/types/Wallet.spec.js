@@ -2,7 +2,7 @@ const {
   HDPrivateKey,
   Transaction,
   PrivateKey
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 
 const { expect } = require('chai');
 
@@ -11,12 +11,12 @@ const TransactionsSyncWorker = require("../../../src/plugins/Workers/Transaction
 const ChainPlugin = require("../../../src/plugins/Plugins/ChainPlugin");
 const LocalForageAdapterMock = require("../../../src/test/mocks/LocalForageAdapterMock");
 const {waitOneTick} = require("../../../src/test/utils");
-const {mockMerkleBlock} = require("../../../src/test/mocks/dashcore/block");
+const {mockMerkleBlock} = require("../../../src/test/mocks/gobytecore/block");
 const createTransportFromOptions = require("../../../src/transport/createTransportFromOptions");
 const TxStreamMock = require("../../../src/test/mocks/TxStreamMock");
 
 describe('Wallet', () => {
-  // TODO: write test that ensures that storage getting wiped after removing skipSynchronizationBeforeHeight flag
+  // TODO: write test that ensures that storage getting wiped after removing skipSynchronizationBeofreHeight flag
   describe('Storage', () => {
     let wallet;
     let txSyncWorker;
@@ -60,7 +60,7 @@ describe('Wallet', () => {
           return streamMock;
         });
 
-      this.sinon.stub(wallet.transport.client.core, 'getBlockchainStatus')
+      this.sinon.stub(wallet.transport.client.core, 'getStatus')
         .resolves({
           chain: { blocksCount: bestBlockHeight },
           network: { fee: 237 }

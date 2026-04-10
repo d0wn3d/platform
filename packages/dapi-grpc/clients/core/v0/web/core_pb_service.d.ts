@@ -1,25 +1,16 @@
-// package: org.dash.platform.dapi.v0
+// package: org.gobyte.platform.dapi.v0
 // file: core.proto
 
 import * as core_pb from "./core_pb";
 import {grpc} from "@improbable-eng/grpc-web";
 
-type CoregetBlockchainStatus = {
+type CoregetStatus = {
   readonly methodName: string;
   readonly service: typeof Core;
   readonly requestStream: false;
   readonly responseStream: false;
-  readonly requestType: typeof core_pb.GetBlockchainStatusRequest;
-  readonly responseType: typeof core_pb.GetBlockchainStatusResponse;
-};
-
-type CoregetMasternodeStatus = {
-  readonly methodName: string;
-  readonly service: typeof Core;
-  readonly requestStream: false;
-  readonly responseStream: false;
-  readonly requestType: typeof core_pb.GetMasternodeStatusRequest;
-  readonly responseType: typeof core_pb.GetMasternodeStatusResponse;
+  readonly requestType: typeof core_pb.GetStatusRequest;
+  readonly responseType: typeof core_pb.GetStatusResponse;
 };
 
 type CoregetBlock = {
@@ -29,15 +20,6 @@ type CoregetBlock = {
   readonly responseStream: false;
   readonly requestType: typeof core_pb.GetBlockRequest;
   readonly responseType: typeof core_pb.GetBlockResponse;
-};
-
-type CoregetBestBlockHeight = {
-  readonly methodName: string;
-  readonly service: typeof Core;
-  readonly requestStream: false;
-  readonly responseStream: false;
-  readonly requestType: typeof core_pb.GetBestBlockHeightRequest;
-  readonly responseType: typeof core_pb.GetBestBlockHeightResponse;
 };
 
 type CorebroadcastTransaction = {
@@ -85,27 +67,15 @@ type CoresubscribeToTransactionsWithProofs = {
   readonly responseType: typeof core_pb.TransactionsWithProofsResponse;
 };
 
-type CoresubscribeToMasternodeList = {
-  readonly methodName: string;
-  readonly service: typeof Core;
-  readonly requestStream: false;
-  readonly responseStream: true;
-  readonly requestType: typeof core_pb.MasternodeListRequest;
-  readonly responseType: typeof core_pb.MasternodeListResponse;
-};
-
 export class Core {
   static readonly serviceName: string;
-  static readonly getBlockchainStatus: CoregetBlockchainStatus;
-  static readonly getMasternodeStatus: CoregetMasternodeStatus;
+  static readonly getStatus: CoregetStatus;
   static readonly getBlock: CoregetBlock;
-  static readonly getBestBlockHeight: CoregetBestBlockHeight;
   static readonly broadcastTransaction: CorebroadcastTransaction;
   static readonly getTransaction: CoregetTransaction;
   static readonly getEstimatedTransactionFee: CoregetEstimatedTransactionFee;
   static readonly subscribeToBlockHeadersWithChainLocks: CoresubscribeToBlockHeadersWithChainLocks;
   static readonly subscribeToTransactionsWithProofs: CoresubscribeToTransactionsWithProofs;
-  static readonly subscribeToMasternodeList: CoresubscribeToMasternodeList;
 }
 
 export type ServiceError = { message: string, code: number; metadata: grpc.Metadata }
@@ -140,23 +110,14 @@ export class CoreClient {
   readonly serviceHost: string;
 
   constructor(serviceHost: string, options?: grpc.RpcOptions);
-  getBlockchainStatus(
-    requestMessage: core_pb.GetBlockchainStatusRequest,
+  getStatus(
+    requestMessage: core_pb.GetStatusRequest,
     metadata: grpc.Metadata,
-    callback: (error: ServiceError|null, responseMessage: core_pb.GetBlockchainStatusResponse|null) => void
+    callback: (error: ServiceError|null, responseMessage: core_pb.GetStatusResponse|null) => void
   ): UnaryResponse;
-  getBlockchainStatus(
-    requestMessage: core_pb.GetBlockchainStatusRequest,
-    callback: (error: ServiceError|null, responseMessage: core_pb.GetBlockchainStatusResponse|null) => void
-  ): UnaryResponse;
-  getMasternodeStatus(
-    requestMessage: core_pb.GetMasternodeStatusRequest,
-    metadata: grpc.Metadata,
-    callback: (error: ServiceError|null, responseMessage: core_pb.GetMasternodeStatusResponse|null) => void
-  ): UnaryResponse;
-  getMasternodeStatus(
-    requestMessage: core_pb.GetMasternodeStatusRequest,
-    callback: (error: ServiceError|null, responseMessage: core_pb.GetMasternodeStatusResponse|null) => void
+  getStatus(
+    requestMessage: core_pb.GetStatusRequest,
+    callback: (error: ServiceError|null, responseMessage: core_pb.GetStatusResponse|null) => void
   ): UnaryResponse;
   getBlock(
     requestMessage: core_pb.GetBlockRequest,
@@ -166,15 +127,6 @@ export class CoreClient {
   getBlock(
     requestMessage: core_pb.GetBlockRequest,
     callback: (error: ServiceError|null, responseMessage: core_pb.GetBlockResponse|null) => void
-  ): UnaryResponse;
-  getBestBlockHeight(
-    requestMessage: core_pb.GetBestBlockHeightRequest,
-    metadata: grpc.Metadata,
-    callback: (error: ServiceError|null, responseMessage: core_pb.GetBestBlockHeightResponse|null) => void
-  ): UnaryResponse;
-  getBestBlockHeight(
-    requestMessage: core_pb.GetBestBlockHeightRequest,
-    callback: (error: ServiceError|null, responseMessage: core_pb.GetBestBlockHeightResponse|null) => void
   ): UnaryResponse;
   broadcastTransaction(
     requestMessage: core_pb.BroadcastTransactionRequest,
@@ -205,6 +157,5 @@ export class CoreClient {
   ): UnaryResponse;
   subscribeToBlockHeadersWithChainLocks(requestMessage: core_pb.BlockHeadersWithChainLocksRequest, metadata?: grpc.Metadata): ResponseStream<core_pb.BlockHeadersWithChainLocksResponse>;
   subscribeToTransactionsWithProofs(requestMessage: core_pb.TransactionsWithProofsRequest, metadata?: grpc.Metadata): ResponseStream<core_pb.TransactionsWithProofsResponse>;
-  subscribeToMasternodeList(requestMessage: core_pb.MasternodeListRequest, metadata?: grpc.Metadata): ResponseStream<core_pb.MasternodeListResponse>;
 }
 

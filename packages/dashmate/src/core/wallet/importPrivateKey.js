@@ -6,6 +6,8 @@
  * @param {string} privateKey
  * @return {Promise<void>}
  */
-export default async function importPrivateKey(coreService, privateKey) {
+async function importPrivateKey(coreService, privateKey) {
   return coreService.getRpcClient().importPrivKey(privateKey, { wallet: 'main' });
 }
+
+module.exports = importPrivateKey;

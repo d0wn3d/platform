@@ -1,11 +1,10 @@
 const { expect } = require('chai');
-const { Transaction, PrivateKey } = require('@dashevo/dashcore-lib');
+const { Transaction, PrivateKey } = require('@gobyteevo/gobytecore-lib');
 
 const TransactionsReader = require('./TransactionsReader');
 const TxStreamMock = require('../../../test/mocks/TxStreamMock');
 const { createBloomFilter } = require('./utils');
-const { mockMerkleBlock } = require('../../../test/mocks/dashcore/block');
-const { mockInstantLock } = require('../../../test/mocks/dashcore/instantlock');
+const { mockMerkleBlock } = require('../../../test/mocks/gobytecore/block');
 const { waitOneTick } = require('../../../test/utils');
 
 describe('TransactionsReader - unit', () => {
@@ -21,7 +20,7 @@ describe('TransactionsReader - unit', () => {
 
   const DEFAULT_ADDRESSES = ['yfLBwbdPKpKd7bSZ9ABrzTiknu67nDMqTJ', 'yYcL6ezfPgUWNV8fEp2gkw69ArDn76vus2', 'yfLBwbdPKpKd7bSZ9ABrzTiknu67nDMqTJ'];
 
-  beforeEach(function it() {
+  beforeEach(function () {
     options = {
       network: NETWORK,
       maxRetries: 3,
@@ -179,7 +178,9 @@ describe('TransactionsReader - unit', () => {
           });
 
           it('should restart stream in case new addresses were generated', async () => {
-            await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+            await subscribeToHistoricalBatch(
+              fromBlockHeight, count, DEFAULT_ADDRESSES,
+            );
 
             transactionsReader
               .on(TransactionsReader.EVENTS.MERKLE_BLOCK, ({ acceptMerkleBlock }) => {
@@ -206,7 +207,9 @@ describe('TransactionsReader - unit', () => {
           });
 
           it('should not restart stream in case no new addresses were generated', async () => {
-            await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+            await subscribeToHistoricalBatch(
+              fromBlockHeight, count, DEFAULT_ADDRESSES,
+            );
 
             transactionsReader
               .on(TransactionsReader.EVENTS.MERKLE_BLOCK, ({ acceptMerkleBlock }) => {
@@ -220,7 +223,9 @@ describe('TransactionsReader - unit', () => {
 
           it('should not restart stream for the last merkle block in range in case new addresses were generated', async () => {
             merkleBlockHeight = 1000;
-            await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+            await subscribeToHistoricalBatch(
+              fromBlockHeight, count, DEFAULT_ADDRESSES,
+            );
 
             transactionsReader
               .on(TransactionsReader.EVENTS.MERKLE_BLOCK, ({ acceptMerkleBlock }) => {
@@ -234,7 +239,9 @@ describe('TransactionsReader - unit', () => {
           });
 
           it('should handle stream restart error', async () => {
-            await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+            await subscribeToHistoricalBatch(
+              fromBlockHeight, count, DEFAULT_ADDRESSES,
+            );
 
             const restartError = new Error('Error restarting stream');
             transactionsReader.createHistoricalSyncStream.throws(restartError);
@@ -257,7 +264,9 @@ describe('TransactionsReader - unit', () => {
           });
 
           it('should throw an error if invalid Merkle Block height provided', async () => {
-            await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+            await subscribeToHistoricalBatch(
+              fromBlockHeight, count, DEFAULT_ADDRESSES,
+            );
 
             let errorThrown = null;
             transactionsReader
@@ -291,7 +300,9 @@ describe('TransactionsReader - unit', () => {
           });
 
           it('should cancel and restart stream if Merkle Block rejected', async () => {
-            await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+            await subscribeToHistoricalBatch(
+              fromBlockHeight, count, DEFAULT_ADDRESSES,
+            );
 
             transactionsReader
               .on(TransactionsReader.EVENTS.MERKLE_BLOCK, ({ rejectMerkleBlock }) => {
@@ -439,7 +450,9 @@ describe('TransactionsReader - unit', () => {
       });
 
       it('should emit HISTORICAL_DATA_OBTAINED event', async () => {
-        await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+        await subscribeToHistoricalBatch(
+          fromBlockHeight, count, DEFAULT_ADDRESSES,
+        );
 
         historicalSyncStream.end();
 
@@ -448,7 +461,9 @@ describe('TransactionsReader - unit', () => {
       });
 
       it('should not emit HISTORICAL_DATA_OBTAINED event if stream ended, but needs to be restarted', async () => {
-        await subscribeToHistoricalBatch(fromBlockHeight, count, DEFAULT_ADDRESSES);
+        await subscribeToHistoricalBatch(
+          fromBlockHeight, count, DEFAULT_ADDRESSES,
+        );
 
         transactionsReader
           .on(TransactionsReader.EVENTS.MERKLE_BLOCK, ({ acceptMerkleBlock }) => {
@@ -481,11 +496,12 @@ describe('TransactionsReader - unit', () => {
         .startHistoricalSync(fromBlockHeight, toBlockHeight, DEFAULT_ADDRESSES);
 
       expect(transactionsReader.historicalSyncStream).to.exist();
-      expect(transactionsReader.createHistoricalSyncStream)
-        .to.have.been.calledOnceWith(createBloomFilter(DEFAULT_ADDRESSES), {
+      expect(transactionsReader.createHistoricalSyncStream).to.have.been.calledOnceWith(
+        createBloomFilter(DEFAULT_ADDRESSES), {
           fromBlockHeight,
           count,
-        });
+        },
+      );
     });
 
     it('should validate arguments', async () => {
@@ -596,44 +612,27 @@ describe('TransactionsReader - unit', () => {
             'XeTVfNCZVzLSFvPBXuKRE1R8XVjgKKwUy8',
           ];
 
-          // This test checks failsafe logic of bloom filter expansion
-          // In general, we are expanding bloom filters after instant locks arrival.
-          // If for some reason instant lock was delayed or missed, we expand bloom filter
-          // when the next batch of transactions is received
-          it('should trigger fail-safe mechanism to expand bloom filter in case it wasnt triggered by IS lock', async () => {
-            await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+          it('should expand bloom filter in case new addresses were generated', async () => {
+            await transactionsReader.startContinuousSync(
+              fromBlockHeight, DEFAULT_ADDRESSES,
+            );
 
-            // Handle new transactions
             transactionsReader
               .on(TransactionsReader.EVENTS.NEW_TRANSACTIONS, ({ handleNewAddresses }) => {
-                // and simulate new addresses generation in response
                 handleNewAddresses(newAddresses);
               });
 
-            // Sending a TX. This should trigger EVENTS.NEW_TRANSACTIONS
-            // and reader will memorize addresses generated
-            continuousSyncStream.sendTransactions([
+            const transactions = [
               new Transaction({}).to(DEFAULT_ADDRESSES[0], 1000),
-            ]);
-            await waitOneTick();
+            ];
 
-            // Sending second TX, it should trigger failsafe mechanism for
-            // bloom filter expansion
-            continuousSyncStream.sendTransactions([
-              new Transaction({}).to(DEFAULT_ADDRESSES[1], 1000),
-            ]);
+            continuousSyncStream.sendTransactions(transactions);
             await waitOneTick();
 
             expect(transactionsReader.createContinuousSyncStream).to.have.been.calledTwice();
             const { secondCall } = transactionsReader.createContinuousSyncStream;
 
             const newStream = await secondCall.returnValue;
-
-            // Tx reader must not process second batch of transactions
-            // in case of failsafe logic. It will restart stream, and process these transactions
-            // after
-            expect(transactionsReader.emit)
-              .to.have.been.calledOnce();
 
             expect(secondCall.args).to.deep.equal([
               createBloomFilter([...DEFAULT_ADDRESSES, ...newAddresses]),
@@ -646,8 +645,10 @@ describe('TransactionsReader - unit', () => {
             expect(transactionsReader.continuousSyncStream).to.equal(newStream);
           });
 
-          it('should handle stream restart error in fail-safe mechanism', async () => {
-            await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+          it('should handle stream restart error', async () => {
+            await transactionsReader.startContinuousSync(
+              fromBlockHeight, DEFAULT_ADDRESSES,
+            );
 
             const restartError = new Error('Error restarting stream');
             transactionsReader.createContinuousSyncStream.throws(restartError);
@@ -663,13 +664,8 @@ describe('TransactionsReader - unit', () => {
             });
 
             const transactions = [
-              new Transaction({}).to(DEFAULT_ADDRESSES[1], 1000),
+              new Transaction({}).to(DEFAULT_ADDRESSES[0], 1000),
             ];
-            // Send first batch of transactions to update generated addresses
-            continuousSyncStream.sendTransactions(transactions);
-            await waitOneTick();
-
-            // Send first batch of transactions to trigger bloom filter restart
             continuousSyncStream.sendTransactions(transactions);
             await waitOneTick();
 
@@ -743,7 +739,9 @@ describe('TransactionsReader - unit', () => {
           });
 
           it('should accept merkle block', async () => {
-            await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+            await transactionsReader.startContinuousSync(
+              fromBlockHeight, DEFAULT_ADDRESSES,
+            );
 
             transactionsReader
               .on(TransactionsReader.EVENTS.MERKLE_BLOCK, ({ acceptMerkleBlock }) => {
@@ -763,8 +761,10 @@ describe('TransactionsReader - unit', () => {
               .to.have.not.been.calledWith('error');
           });
 
-          it('should throw an error if invalid Merkle Block height provided', async function it() {
-            await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+          it('should throw an error if invalid Merkle Block height provided', async function () {
+            await transactionsReader.startContinuousSync(
+              fromBlockHeight, DEFAULT_ADDRESSES,
+            );
 
             continuousSyncStream.retryOnError = this.sinon.stub()
               .callsFake((e) => {
@@ -798,8 +798,10 @@ describe('TransactionsReader - unit', () => {
             merkleBlock = mockMerkleBlock([]);
           });
 
-          it('should emit error if Merkle Block rejected', async function it() {
-            await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+          it('should emit error if Merkle Block rejected', async function () {
+            await transactionsReader.startContinuousSync(
+              fromBlockHeight, DEFAULT_ADDRESSES,
+            );
 
             continuousSyncStream.retryOnError = this.sinon.stub()
               .callsFake((e) => {
@@ -821,66 +823,6 @@ describe('TransactionsReader - unit', () => {
 
             expect(emittedError)
               .to.equal(rejectedMerkleBlockWith);
-          });
-        });
-      });
-
-      context('Instant locks', () => {
-        it('should process instant lock', async () => {
-          await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
-
-          const instantLock = mockInstantLock(Buffer.alloc(32).toString('hex'));
-          continuousSyncStream.sendISLocks([instantLock]);
-
-          expect(transactionsReader.emit).to.have.been.calledOnce();
-          const { firstCall } = transactionsReader.emit;
-          expect(firstCall.args[0]).to.equal(TransactionsReader.EVENTS.INSTANT_LOCKS);
-          const emittedInstantLocks = firstCall.args[1];
-          expect(emittedInstantLocks).to.deep.equal([instantLock]);
-        });
-
-        context('Bloom filter expansion', () => {
-          const newAddresses = [
-            'XcPmHAafCTrXe15auqobQkMrqMhwCt6KkC',
-            'XeTVfNCZVzLSFvPBXuKRE1R8XVjgKKwUy8',
-          ];
-
-          it('should expand Bloom filter in case new addresses were generated by TX', async () => {
-            await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
-
-            // Handle new transactions
-            transactionsReader
-              .on(TransactionsReader.EVENTS.NEW_TRANSACTIONS, ({ handleNewAddresses }) => {
-                // and simulate new addresses generation in response
-                handleNewAddresses(newAddresses);
-              });
-
-            const tx = new Transaction({}).to(DEFAULT_ADDRESSES[0], 1000);
-            // Sending a TX. This should trigger EVENTS.NEW_TRANSACTIONS
-            // and reader will memorize addresses generated
-            continuousSyncStream.sendTransactions([tx]);
-            await waitOneTick();
-
-            // Sending a corresponding instant lock. It should trigger stream restart
-            // with expanded bloom filter
-            const instantLock = mockInstantLock(tx.hash);
-            continuousSyncStream.sendISLocks([instantLock]);
-            await waitOneTick();
-
-            expect(transactionsReader.createContinuousSyncStream).to.have.been.calledTwice();
-            const { secondCall } = transactionsReader.createContinuousSyncStream;
-
-            const newStream = await secondCall.returnValue;
-
-            expect(secondCall.args).to.deep.equal([
-              createBloomFilter([...DEFAULT_ADDRESSES, ...newAddresses]),
-              {
-                fromBlockHeight, // Reconnect
-                count: 0,
-              },
-            ]);
-
-            expect(transactionsReader.continuousSyncStream).to.equal(newStream);
           });
         });
       });
@@ -915,7 +857,9 @@ describe('TransactionsReader - unit', () => {
 
     context('On "end"', () => {
       it('should end stream', async () => {
-        await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+        await transactionsReader.startContinuousSync(
+          fromBlockHeight, DEFAULT_ADDRESSES,
+        );
 
         continuousSyncStream.end();
 
@@ -925,7 +869,9 @@ describe('TransactionsReader - unit', () => {
 
     context('On "beforeReconnect"', () => {
       it('should reconnect with the same args if no new merkle block was fetched', async () => {
-        await transactionsReader.startContinuousSync(fromBlockHeight, DEFAULT_ADDRESSES);
+        await transactionsReader.startContinuousSync(
+          fromBlockHeight, DEFAULT_ADDRESSES,
+        );
 
         let newArgs = null;
         continuousSyncStream.emit('beforeReconnect', (...updatedArgs) => {

@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
 const BlockHeadersReader = require('../../../lib/BlockHeadersProvider/BlockHeadersReader');
 const getHeadersFixture = require('../../../lib/test/fixtures/getHeadersFixture');
 const BlockHeadersWithChainLocksStreamMock = require('../../../lib/test/mocks/BlockHeadersWithChainLocksStreamMock');
@@ -42,9 +42,7 @@ describe('BlockHeadersReader - unit', () => {
       });
 
     blockHeadersReader = new BlockHeadersReader(
-      options,
-      createHistoricalSyncStream,
-      createContinuousSyncStream,
+      options, createHistoricalSyncStream, createContinuousSyncStream,
     );
     this.sinon.spy(blockHeadersReader, 'emit');
     this.sinon.spy(blockHeadersReader, 'on');

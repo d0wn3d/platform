@@ -4,7 +4,7 @@ const chaiAsPromised = require('chai-as-promised');
 const {
     HDPrivateKey,
     MerkleBlock,
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 
 const TransactionsSyncWorker = require('../../../src/plugins/Workers/TransactionsSyncWorker/TransactionsSyncWorker');
 

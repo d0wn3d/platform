@@ -2,7 +2,7 @@
     - [Quick start](getting-started/quickstart.md)
     - [Quick introduction to core concepts](getting-started/core-concepts.md)
     - [Working with multiple apps](getting-started/multiple-apps.md)
-    - [Dash Platform Applications](getting-started/dash-platform-applications.md)
+    - [GoByte Platform Applications](getting-started/gobyte-platform-applications.md)
     - [About Schemas](getting-started/about-schemas.md)
 
 - Examples
@@ -42,6 +42,6 @@
     - [Wallet](wallet/about-wallet-lib.md)
         - [Accounts](wallet/accounts.md)
         - [Signing, Encrypt and Decrypt](wallet/signing-encrypt.md)
-    - [Dashcore Primitives](usage/dashcorelib-primitives.md)
+    - [GoBytecore Primitives](usage/gobytecorelib-primitives.md)
 
 - [License](LICENSE)

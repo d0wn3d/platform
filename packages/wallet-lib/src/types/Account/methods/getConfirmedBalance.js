@@ -1,11 +1,11 @@
-const { duffsToDash, calculateDuffBalance } = require('../../../utils');
+const { gobitsToGoByte, calculateDuffBalance } = require('../../../utils');
 
 /**
  * Return the confirmed balance of an account.
- * @param {boolean} [displayDuffs=true] - Set the returned format : Duff/dash.
- * @return {number} Balance in dash
+ * @param {boolean} [displayGobits=true] - Set the returned format : Duff/gobyte.
+ * @return {number} Balance in gobyte
  */
-function getConfirmedBalance(displayDuffs = true) {
+function getConfirmedBalance(displayGobits = true) {
   const {
     walletId, storage, accountPath, network,
   } = this;
@@ -14,7 +14,7 @@ function getConfirmedBalance(displayDuffs = true) {
 
   const chainStore = storage.getChainStore(network);
   const totalSat = (calculateDuffBalance(Object.values(addresses), chainStore, 'confirmed'));
-  return (displayDuffs) ? totalSat : duffsToDash(totalSat);
+  return (displayGobits) ? totalSat : gobitsToGoByte(totalSat);
 }
 
 module.exports = getConfirmedBalance;

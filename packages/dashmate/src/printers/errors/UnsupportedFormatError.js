@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class UnsupportedFormatError extends AbstractError {
+class UnsupportedFormatError extends AbstractError {
   /**
    * @param {string} formatName
    */
@@ -15,7 +15,9 @@ export default class UnsupportedFormatError extends AbstractError {
    *
    * @return {string}
    */
-  getFormatName() {
+  getformatName() {
     return this.formatName;
   }
 }
+
+module.exports = UnsupportedFormatError;

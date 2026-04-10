@@ -1,14 +1,14 @@
-import crypto from 'crypto';
-import { Platform } from './Platform';
-import { StateTransitionBroadcastError } from '../../../errors/StateTransitionBroadcastError';
-import { IStateTransitionResult } from './IStateTransitionResult';
+import crypto from "crypto";
+import { Platform } from "./Platform";
+import { StateTransitionBroadcastError } from "../../../errors/StateTransitionBroadcastError";
+import { IStateTransitionResult } from "./IStateTransitionResult";
 
-const ResponseError = require('@dashevo/dapi-client/lib/transport/errors/response/ResponseError');
-const InvalidRequestDPPError = require('@dashevo/dapi-client/lib/transport/errors/response/InvalidRequestDPPError');
+const ResponseError = require('@gobyteevo/dapi-client/lib/transport/errors/response/ResponseError');
+const InvalidRequestDPPError = require('@gobyteevo/dapi-client/lib/transport/errors/response/InvalidRequestDPPError');
 
-const createGrpcTransportError = require('@dashevo/dapi-client/lib/transport/GrpcTransport/createGrpcTransportError');
+const createGrpcTransportError = require('@gobyteevo/dapi-client/lib/transport/GrpcTransport/createGrpcTransportError');
 
-const GrpcError = require('@dashevo/grpc-common/lib/server/error/GrpcError');
+const GrpcError = require('@gobyteevo/grpc-common/lib/server/error/GrpcError');
 
 /**
  * @param {Platform} platform
@@ -20,95 +20,81 @@ const GrpcError = require('@dashevo/grpc-common/lib/server/error/GrpcError');
 export default async function broadcastStateTransition(
   platform: Platform,
   stateTransition: any,
-  // TODO: restore once validation is done?
-  // eslint-disable-next-line
-    options: { skipValidation?: boolean; } = {},
-): Promise<IStateTransitionResult> {
-  const { client } = platform;
+  options: { skipValidation?: boolean; } = {},
+): Promise<IStateTransitionResult|void> {
+    const { client, dpp } = platform;
 
-  // TODO(versioning): restore
-  // @ts-ignore
-  // if (!options.skipValidation) {
-  //   const result = await dpp.stateTransition.validateBasic(
-  //     stateTransition,
-  //     // TODO(v0.24-backport): get rid of this once decided
-  //     //  whether we need execution context in wasm bindings
-  //     new StateTransitionExecutionContext(),
-  //   );
-  //
-  //   if (!result.isValid()) {
-  //     const consensusError = result.getFirstError();
-  //
-  //     throw new StateTransitionBroadcastError(
-  //       consensusError.getCode(),
-  //       consensusError.message,
-  //       consensusError,
-  //     );
-  //   }
-  // }
+    if (!options.skipValidation) {
+      const result = await dpp.stateTransition.validateBasic(stateTransition);
 
-  // Subscribing to future result
-  const hash = crypto.createHash('sha256')
-    .update(stateTransition.toBuffer())
-    .digest();
+      if (!result.isValid()) {
+        const consensusError = result.getFirstError();
 
-  const serializedStateTransition = stateTransition.toBuffer();
-
-  try {
-    await client.getDAPIClient().platform.broadcastStateTransition(serializedStateTransition);
-  } catch (error) {
-    if (error instanceof ResponseError) {
-      let cause: any = error;
-
-      // Pass DPP consensus error directly to avoid
-      // additional wrappers
-      if (cause instanceof InvalidRequestDPPError) {
-        cause = cause.getConsensusError();
+        throw new StateTransitionBroadcastError(
+          consensusError.getCode(),
+          consensusError.message,
+          consensusError,
+        );
       }
-
-      throw new StateTransitionBroadcastError(
-        cause.getCode(),
-        cause.message,
-        cause,
-      );
     }
 
-    throw error;
-  }
+    // Subscribing to future result
+    const hash = crypto.createHash('sha256')
+      .update(stateTransition.toBuffer())
+      .digest();
 
-  // Waiting for result to return
-  const stateTransitionResult: IStateTransitionResult = await client
-    .getDAPIClient().platform.waitForStateTransitionResult(hash, { prove: true });
+    const serializedStateTransition = stateTransition.toBuffer();
 
-  const { error } = stateTransitionResult;
+    try {
+        await client.getDAPIClient().platform.broadcastStateTransition(serializedStateTransition);
+    } catch (error) {
+        if (error instanceof ResponseError) {
+            let cause = error;
 
-  if (error) {
-    // Create DAPI response error from gRPC error passed as gRPC response
-    const grpcError = new GrpcError(error.code, error.message);
-    // It is important to assign metadata to the error object
-    // instead of passing it as GrpcError constructor argument
-    // Otherwise it will be converted to grpc-js metadata
-    // Which is not compatible with web
-    if (error.data) {
-      grpcError.metadata = {
-        'dash-serialized-consensus-error-bin': error.data.toString('base64'),
-      };
+            // Pass DPP consensus error directly to avoid
+            // additional wrappers
+            if (cause instanceof InvalidRequestDPPError) {
+                cause = cause.getConsensusError();
+            }
+
+            throw new StateTransitionBroadcastError(
+                cause.getCode(),
+                cause.message,
+                cause,
+            );
+        }
+
+        throw error;
     }
 
-    let cause = await createGrpcTransportError(grpcError);
+    // Waiting for result to return
+    const stateTransitionResult: IStateTransitionResult = await client.getDAPIClient().platform.waitForStateTransitionResult(hash, { prove: true });
 
-    // Pass DPP consensus error directly to avoid
-    // additional wrappers
-    if (cause instanceof InvalidRequestDPPError) {
-      cause = cause.getConsensusError();
+    let { error } = stateTransitionResult;
+
+    if (error) {
+        // Create DAPI response error from gRPC error passed as gRPC response
+        const grpcError = new GrpcError(error.code, error.message);
+        // It is important to assign metadata to the error object
+        // instead of passing it as GrpcError constructor argument
+        // Otherwise it will be converted to grpc-js metadata
+        // Which is not compatible with web
+        grpcError.metadata = error.data;
+
+        let cause = createGrpcTransportError(grpcError);
+
+        // Pass DPP consensus error directly to avoid
+        // additional wrappers
+        if (cause instanceof InvalidRequestDPPError) {
+            cause = cause.getConsensusError();
+        }
+
+        throw new StateTransitionBroadcastError(
+            cause.getCode(),
+            cause.message,
+            cause,
+        );
     }
 
-    throw new StateTransitionBroadcastError(
-      cause.getCode(),
-      cause.message,
-      cause,
-    );
-  }
-
-  return stateTransitionResult;
+    return stateTransitionResult;
 }

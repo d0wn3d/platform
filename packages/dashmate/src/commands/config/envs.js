@@ -1,28 +1,17 @@
-import fs from 'fs';
-import path from 'path';
-import { Flags } from '@oclif/core';
-import ConfigBaseCommand from '../../oclif/command/ConfigBaseCommand.js';
+const fs = require('fs');
+const path = require('path');
 
-export default class ConfigEnvsCommand extends ConfigBaseCommand {
-  static description = `Export config to envs
+const { Flags } = require('@oclif/core');
 
-Export configuration options as Docker Compose envs
-`;
+const { HOME_DIR_PATH } = require('../../constants');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    'output-file': Flags.string({
-      char: 'o',
-      description: 'output to file',
-      default: null,
-    }),
-  };
+const ConfigBaseCommand = require('../../oclif/command/ConfigBaseCommand');
 
+class ConfigEnvsCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
    * @param {Config} config
-   * @param {generateEnvs} generateEnvs
    * @return {Promise<void>}
    */
   async runWithDependencies(
@@ -31,15 +20,14 @@ Export configuration options as Docker Compose envs
       'output-file': outputFile,
     },
     config,
-    generateEnvs,
   ) {
-    const envs = generateEnvs(config);
-
     let envOutput = '';
 
-    for (const [key, value] of Object.entries(envs)) {
+    for (const [key, value] of Object.entries(config.toEnvs())) {
       envOutput += `${key}=${value}\n`;
     }
+
+    envOutput += `GOBYTEMATE_HOME_DIR=${HOME_DIR_PATH}\n`;
 
     if (outputFile !== null) {
       const outputFilePath = path.resolve(process.cwd(), outputFile);
@@ -51,3 +39,19 @@ Export configuration options as Docker Compose envs
     }
   }
 }
+
+ConfigEnvsCommand.description = `Export config to envs
+
+Export configuration options as Docker Compose envs
+`;
+
+ConfigEnvsCommand.flags = {
+  ...ConfigBaseCommand.flags,
+  'output-file': Flags.string({
+    char: 'o',
+    description: 'output to file',
+    default: null,
+  }),
+};
+
+module.exports = ConfigEnvsCommand;

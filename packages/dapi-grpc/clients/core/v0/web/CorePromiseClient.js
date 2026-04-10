@@ -1,5 +1,5 @@
 const { promisify } = require('util');
-const GrpcError = require('@dashevo/grpc-common/lib/server/error/GrpcError');
+const GrpcError = require('@gobyteevo/grpc-common/lib/server/error/GrpcError');
 
 const { CoreClient } = require('./core_pb_service');
 
@@ -52,29 +52,15 @@ class CorePromiseClient {
   }
 
   /**
-   * @param {!GetBlockchainStatusRequest} getBlockchainStatusRequest
+   * @param {!GetStatusRequest} getStatusRequest
    * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetBlockchainStatusResponse>}
+   * @return {Promise<!GetStatusResponse>}
    */
-  getBlockchainStatus(getBlockchainStatusRequest, metadata = {}) {
+  getStatus(getStatusRequest, metadata = {}) {
     return promisify(
-      this.client.getBlockchainStatus.bind(this.client),
+      this.client.getStatus.bind(this.client),
     )(
-      getBlockchainStatusRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetMasternodeStatusRequest} getMasternodeStatusRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetMasternodeStatusResponse>}
-   */
-  getMasternodeStatus(getMasternodeStatusRequest, metadata = {}) {
-    return promisify(
-      this.client.getMasternodeStatus.bind(this.client),
-    )(
-      getMasternodeStatusRequest,
+      getStatusRequest,
       metadata,
     );
   }
@@ -89,20 +75,6 @@ class CorePromiseClient {
       this.client.getBlock.bind(this.client),
     )(
       getBlockRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetBestBlockHeightRequest} getBestBlockHeightRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetBestBlockHeightResponse>}
-   */
-  getBestBlockHeight(getBestBlockHeightRequest, metadata = {}) {
-    return promisify(
-      this.client.getBestBlockHeight.bind(this.client),
-    )(
-      getBestBlockHeightRequest,
       metadata,
     );
   }
@@ -180,22 +152,6 @@ class CorePromiseClient {
     )
 
     rewireStream(stream);
-    return stream;
-  }
-
-  /**
-   * @param {MasternodeListRequest} masternodeListRequest The request proto
-   * @param {?Object<string, string>} metadata User defined call metadata
-   * @return {!grpc.web.ClientReadableStream<!MasternodeListResponse>|undefined}
-   */
-  subscribeToMasternodeList(masternodeListRequest, metadata = {}) {
-    const stream = this.client.subscribeToMasternodeList(
-      masternodeListRequest,
-      metadata
-    )
-
-    rewireStream(stream);
-
     return stream;
   }
 }

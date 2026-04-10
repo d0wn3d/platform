@@ -1,11 +1,11 @@
-# Dash Platform Test Suite
+# GoByte Platform Test Suite
 
-[![Latest Release](https://img.shields.io/github/v/release/dashevo/platform-test-suite)](https://github.com/dashpay/platform-test-suite/releases/latest)
-[![Build Status](https://github.com/dashevo/platform-test-suite/actions/workflows/test_and_release.yml/badge.svg)](https://github.com/dashevo/platform-test-suite/actions/workflows/test_and_release.yml)
-[![Release Date](https://img.shields.io/github/release-date/dashevo/platform-test-suite)](https://img.shields.io/github/release-date/dashevo/platform-test-suite)
+[![Latest Release](https://img.shields.io/github/v/release/gobyteevo/platform-test-suite)](https://github.com/gobytepay/platform-test-suite/releases/latest)
+[![Build Status](https://github.com/gobyteevo/platform-test-suite/actions/workflows/test_and_release.yml/badge.svg)](https://github.com/gobyteevo/platform-test-suite/actions/workflows/test_and_release.yml)
+[![Release Date](https://img.shields.io/github/release-date/gobyteevo/platform-test-suite)](https://img.shields.io/github/release-date/gobyteevo/platform-test-suite)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen)](https://github.com/RichardLitt/standard-readme)
 
-The test suite for end-to-end and functional testing the Dash Platform by running some real-life scenarios against a Dash Network
+The test suite for end-to-end and functional testing the GoByte Platform by running some real-life scenarios against a GoByte Network
 
 ## Table of Contents
 - [Pre-Requisites](#pre-requisites)
@@ -15,7 +15,7 @@ The test suite for end-to-end and functional testing the Dash Platform by runnin
 
 ## Pre-requisites
 
-You may run test-suite against any platform compatible network, or even [local node](https://github.com/dashpay/platform/tree/master/packages/dashmate).
+You may run test-suite against any platform compatible network, or even [local node](https://github.com/gobytepay/platform/tree/master/packages/gobytemate).
 To run locally make sure you have [Node.js](https://nodejs.org/) installed.
 To run using [Docker](https://www.docker.com/), make sure you have it installed.
 
@@ -39,7 +39,6 @@ Run test suite
 Usage: test <seed> [options]
 
   <seed> can be IP or IP:port (or pass via DAPI_SEED env)
-  Set DAPI_ADDRESSES="ip:port" to bypass SML discovery and connect only to the given node(s)
 
   Options:
   -s=a,b,c    --scope=a,b,c                                 - test scope to run
@@ -72,14 +71,13 @@ Usage: test <seed> [options]
 Just run pre-built image using the same arguments as [running locally](#running-locally):
 
 ```sh
-$ docker run --network=host --env ./.env dashpay/platform-test-suite
+$ docker run --network=host --env ./.env gobytepay/platform-test-suite
 
 Run test suite
 
 Usage: test <seed> [options]
 
   <seed> can be IP or IP:port (or pass via DAPI_SEED env)
-  Set DAPI_ADDRESSES="ip:port" to bypass SML discovery and connect only to the given node(s)
 
   Options:
   -s=a,b,c    --scope=a,b,c                                 - test scope to run
@@ -109,8 +107,8 @@ Usage: test <seed> [options]
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/dashpay/platform/issues/new/choose) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/gobytepay/platform/issues/new/choose) or submit PRs.
 
 ## License
 
-[MIT](LICENSE) &copy; Dash Core Group, Inc.
+[MIT](LICENSE) &copy; GoByte Core Group, Inc.

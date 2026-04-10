@@ -11,47 +11,35 @@ const {
       wrapInErrorHandlerFactory,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
     BroadcastTransactionRequest,
     GetTransactionRequest,
-    GetBlockchainStatusRequest,
-    // GetMasternodeStatusRequest,
-    // GetBlockRequest,
-    GetBestBlockHeightRequest,
+    GetStatusRequest,
+    GetBlockRequest,
     pbjs: {
       BroadcastTransactionRequest: PBJSBroadcastTransactionRequest,
       BroadcastTransactionResponse: PBJSBroadcastTransactionResponse,
       GetTransactionRequest: PBJSGetTransactionRequest,
       GetTransactionResponse: PBJSGetTransactionResponse,
-      GetBlockchainStatusRequest: PBJSGetBlockchainStatusRequest,
-      GetBlockchainStatusResponse: PBJSGetBlockchainStatusResponse,
-      // GetMasternodeStatusRequest: PBJSGetMasternodeStatusRequest,
-      // GetMasternodeStatusResponse: PBJSGetMasternodeStatusResponse,
-      // GetBlockRequest: PBJSGetBlockRequest,
-      // GetBlockResponse: PBJSGetBlockResponse,
-      GetBestBlockHeightRequest: PBJSGetBestBlockHeightRequest,
-      GetBestBlockHeightResponse: PBJSGetBestBlockHeightResponse,
+      GetStatusRequest: PBJSGetStatusRequest,
+      GetStatusResponse: PBJSGetStatusResponse,
+      GetBlockRequest: PBJSGetBlockRequest,
+      GetBlockResponse: PBJSGetBlockResponse,
     },
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const logger = require('../../../logger');
+const log = require('../../../log');
 
-// const getBlockHandlerFactory = require(
-//   './getBlockHandlerFactory',
-// );
-const getBestBlockHeightHandlerFactory = require(
-  './getBestBlockHeightHandlerFactory',
+const getBlockHandlerFactory = require(
+  './getBlockHandlerFactory',
 );
-const getBlockchainStatusHandlerFactory = require(
-  './getBlockchainStatusHandlerFactory',
+const getStatusHandlerFactory = require(
+  './getStatusHandlerFactory',
 );
-// const getMasternodeStatusHandlerFactory = require(
-//   './getMasternodeStatusHandlerFactory',
-// );
 const getTransactionHandlerFactory = require(
   './getTransactionHandlerFactory',
 );
@@ -62,66 +50,36 @@ const broadcastTransactionHandlerFactory = require(
 /**
  * @param {CoreRpcClient} coreRPCClient
  * @param {boolean} isProductionEnvironment
- * @param {ZmqClient} coreZmqClient
  * @returns {Object<string, function>}
  */
-function coreHandlersFactory(coreRPCClient, isProductionEnvironment, coreZmqClient) {
-  const wrapInErrorHandler = wrapInErrorHandlerFactory(logger, isProductionEnvironment);
+function coreHandlersFactory(coreRPCClient, isProductionEnvironment) {
+  const wrapInErrorHandler = wrapInErrorHandlerFactory(log, isProductionEnvironment);
 
   // getBlock
-  // const getBlockHandler = getBlockHandlerFactory(coreRPCClient);
-  // const wrappedGetBlock = jsonToProtobufHandlerWrapper(
-  //   jsonToProtobufFactory(
-  //     GetBlockRequest,
-  //     PBJSGetBlockRequest,
-  //   ),
-  //   protobufToJsonFactory(
-  //     PBJSGetBlockResponse,
-  //   ),
-  //   wrapInErrorHandler(getBlockHandler),
-  // );
-
-  // getBestBlockHeight
-  const getBestBlockHeightHandler = getBestBlockHeightHandlerFactory(coreRPCClient, coreZmqClient);
-  const wrappedGetBestBlockHeightHandler = jsonToProtobufHandlerWrapper(
+  const getBlockHandler = getBlockHandlerFactory(coreRPCClient);
+  const wrappedGetBlock = jsonToProtobufHandlerWrapper(
     jsonToProtobufFactory(
-      GetBestBlockHeightRequest,
-      PBJSGetBestBlockHeightRequest,
+      GetBlockRequest,
+      PBJSGetBlockRequest,
     ),
     protobufToJsonFactory(
-      PBJSGetBestBlockHeightResponse,
+      PBJSGetBlockResponse,
     ),
-    wrapInErrorHandler(getBestBlockHeightHandler),
+    wrapInErrorHandler(getBlockHandler),
   );
 
-  // getBlockchainStatus
-  const getBlockchainStatusHandler = getBlockchainStatusHandlerFactory(
-    coreRPCClient,
-    coreZmqClient,
-  );
-  const wrappedGetBlockchainStatus = jsonToProtobufHandlerWrapper(
+  // getStatus
+  const getStatusHandler = getStatusHandlerFactory(coreRPCClient);
+  const wrappedGetStatus = jsonToProtobufHandlerWrapper(
     jsonToProtobufFactory(
-      GetBlockchainStatusRequest,
-      PBJSGetBlockchainStatusRequest,
+      GetStatusRequest,
+      PBJSGetStatusRequest,
     ),
     protobufToJsonFactory(
-      PBJSGetBlockchainStatusResponse,
+      PBJSGetStatusResponse,
     ),
-    wrapInErrorHandler(getBlockchainStatusHandler),
+    wrapInErrorHandler(getStatusHandler),
   );
-
-  // getMasternodeStatus
-  // const getMasternodeStatusHandler = getMasternodeStatusHandlerFactory(coreRPCClient);
-  // const wrappedGetMasternodeStatus = jsonToProtobufHandlerWrapper(
-  //   jsonToProtobufFactory(
-  //     GetMasternodeStatusRequest,
-  //     PBJSGetMasternodeStatusRequest,
-  //   ),
-  //   protobufToJsonFactory(
-  //     PBJSGetMasternodeStatusResponse,
-  //   ),
-  //   wrapInErrorHandler(getMasternodeStatusHandler),
-  // );
 
   // getTransaction
   const getTransactionHandler = getTransactionHandlerFactory(coreRPCClient);
@@ -150,11 +108,8 @@ function coreHandlersFactory(coreRPCClient, isProductionEnvironment, coreZmqClie
   );
 
   return {
-    // TODO: Enable when an attack resistance is proved
-    // getBlock: wrappedGetBlock,
-    getBestBlockHeight: wrappedGetBestBlockHeightHandler,
-    getBlockchainStatus: wrappedGetBlockchainStatus,
-    // getMasternodeStatus: wrappedGetMasternodeStatus,
+    getBlock: wrappedGetBlock,
+    getStatus: wrappedGetStatus,
     getTransaction: wrappedGetTransaction,
     broadcastTransaction: wrappedBroadcastTransaction,
   };

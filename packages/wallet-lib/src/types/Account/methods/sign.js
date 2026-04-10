@@ -1,13 +1,11 @@
-const { PrivateKey, HDPrivateKey } = require('@dashevo/dashcore-lib');
+const { PrivateKey, HDPrivateKey } = require('@gobyteevo/gobytecore-lib');
 /**
  * To any object passed (Transaction, ST,..), will try to sign the message given passed keys.
  * @param {Transaction} object - The object to sign
  * @param {[PrivateKey]} privateKeys - A set of private keys to sign the inputs with
- * @param {number} [sigType] - a valid signature value (Dashcore.Signature)
+ * @param {number} [sigType] - a valid signature value (GoBytecore.Signature)
  * @return {Transaction} transaction - the signed transaction
  */
-// TODO move options to as last param
-// eslint-disable-next-line default-param-last
 module.exports = function sign(object, privateKeys = [], sigType) {
   const { network } = this;
 

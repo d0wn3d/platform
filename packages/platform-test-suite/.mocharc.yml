@@ -1,6 +1,4 @@
 exit: true
 timeout: 650000
-require:
+file:
   - ./lib/test/bootstrap.js
-parallel: true
-jobs: 2

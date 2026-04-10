@@ -1,9 +1,9 @@
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 const { is } = require('../../../utils');
 const {
   ValidTransportLayerRequired,
   InvalidRawTransaction,
-  InvalidDashcoreTransaction,
+  InvalidGoBytecoreTransaction,
 } = require('../../../errors');
 const EVENTS = require('../../../EVENTS');
 const MempoolPropagationTimeoutError = require('../../../errors/MempoolPropagationTimeoutError');
@@ -23,7 +23,7 @@ function impactAffectedInputs({ transaction }) {
   const txid = transaction.hash;
 
   const addresses = storage.getChainStore(network).getAddresses();
-  // We iterate over the inputs to subtract their balances.
+  // We iterate out input to substract their balance.
   inputs.forEach((input) => {
     const potentiallySelectedAddresses = [...addresses]
       .reduce((acc, [address, { transactions }]) => {
@@ -57,7 +57,7 @@ function impactAffectedInputs({ transaction }) {
      * Skip creation of the unconfirmed UTXOs for such cases.
      */
     if (!address.utxos[utxoKey]) {
-      address.utxos[utxoKey] = new Dashcore.Transaction.UnspentOutput(
+      address.utxos[utxoKey] = new GoBytecore.Transaction.UnspentOutput(
         {
           txId: txid,
           vout: changeIndex,
@@ -84,11 +84,11 @@ async function _broadcastTransaction(transaction, options = {}) {
   if (is.string(transaction)) {
     const rawtx = transaction.toString();
     if (!is.rawtx(rawtx)) throw new InvalidRawTransaction(rawtx);
-    return _broadcastTransaction.call(this, new Dashcore.Transaction(rawtx));
+    return _broadcastTransaction.call(this, new GoBytecore.Transaction(rawtx));
   }
 
-  if (!is.dashcoreTransaction(transaction)) {
-    throw new InvalidDashcoreTransaction(transaction);
+  if (!is.gobytecoreTransaction(transaction)) {
+    throw new InvalidGoBytecoreTransaction(transaction);
   }
 
   if (!transaction.isFullySigned()) {
@@ -134,7 +134,7 @@ async function broadcastTransaction(transaction, options = {
     const listener = ({ payload }) => {
       // TODO: consider reworking to use inputs/outputs comparison
       // to ensure that TX malleability is not a problem
-      // https://dashcore.readme.io/v18.0.0/docs/core-guide-transactions-transaction-malleability
+      // https://gobytecore.readme.io/v18.0.0/docs/core-guide-transactions-transaction-malleability
       if (payload.transaction.hash === transaction.hash) {
         this.logger.debug(`broadcastTransaction - received from mempool TX "${transaction.hash}"`, {
           walletId: this.walletId,
@@ -178,7 +178,7 @@ async function broadcastTransaction(transaction, options = {
   } catch (error) {
     cancelMempoolSubscription();
 
-    if (error.message && error.message.includes('bad-txns-inputs-missingorspent')) {
+    if (error.message === 'invalid transaction: Missing inputs') {
       if (this.broadcastRetryAttempts === MAX_RETRY_ATTEMPTS) {
         throw error;
       }

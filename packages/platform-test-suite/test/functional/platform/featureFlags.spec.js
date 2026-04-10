@@ -1,13 +1,8 @@
-const featureFlagsSystemIds = require('@dashevo/feature-flags-contract/lib/systemIds');
-const InvalidRequestError = require('@dashevo/dapi-client/lib/transport/errors/response/InvalidRequestError');
+const featureFlagsSystemIds = require('@gobyteevo/feature-flags-contract/lib/systemIds');
 
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
 
-// TODO(rs-drive-abci): restore.
-//   Some consensus params in assertions do not match anymore.
-//   Needs to be checeked if it's a bug or intended behaviour
-//   at rs-drive-abci side
-describe.skip('Platform', () => {
+describe('Platform', () => {
   describe('Feature flags', function main() {
     this.timeout(900000);
 
@@ -23,11 +18,11 @@ describe.skip('Platform', () => {
 
       before(async () => {
         ownerClient = await createClientWithFundedWallet(
-          450000,
+          150000,
           process.env.FEATURE_FLAGS_OWNER_PRIVATE_KEY,
         );
 
-        await ownerClient.platform.identities.topUp(featureFlagsSystemIds.ownerId, 250000);
+        await ownerClient.platform.identities.topUp(featureFlagsSystemIds.ownerId, 100000);
 
         ({ contractId, ownerId } = featureFlagsSystemIds);
 
@@ -44,9 +39,7 @@ describe.skip('Platform', () => {
           ownerId,
         );
 
-        const metadata = identity.getMetadata();
-
-        const lastBlockHeight = metadata.getBlockHeight();
+        const { blockHeight: lastBlockHeight } = identity.getMetadata();
 
         oldConsensusParams = await ownerClient.getDAPIClient().platform.getConsensusParams();
 
@@ -112,7 +105,7 @@ describe.skip('Platform', () => {
         }, identity);
 
         // forcing creation of additional block (enableAtHeight + 2)
-        await ownerClient.platform.identities.register(100000);
+        await ownerClient.platform.identities.register(1400);
 
         // wait for block and check consensus params were changed
         let height;
@@ -121,25 +114,12 @@ describe.skip('Platform', () => {
             ownerId,
           );
 
-          const metadata = someIdentity.getMetadata();
-          height = metadata.getBlockHeight();
+          ({ blockHeight: height } = someIdentity.getMetadata());
         } while (height <= updateConsensusParamsFeatureFlag.enableAtHeight);
 
-        let newConsensusParams;
-
-        for (let i = 0; i < 5; i++) {
-          try {
-            newConsensusParams = await ownerClient.getDAPIClient()
-              .platform
-              .getConsensusParams(
-                updateConsensusParamsFeatureFlag.enableAtHeight + 1,
-              );
-          } catch (e) {
-            if (!(e instanceof InvalidRequestError) || !e.message.startsWith('Invalid height') || i + 1 === 5) {
-              throw e;
-            }
-          }
-        }
+        let newConsensusParams = await ownerClient.getDAPIClient().platform.getConsensusParams(
+          updateConsensusParamsFeatureFlag.enableAtHeight + 1,
+        );
 
         const { block, evidence } = updateConsensusParamsFeatureFlag;
 
@@ -162,23 +142,12 @@ describe.skip('Platform', () => {
             ownerId,
           );
 
-          const metadata = someIdentity.getMetadata();
-          height = metadata.getBlockHeight();
+          ({ blockHeight: height } = someIdentity.getMetadata());
         } while (height <= revertConsensusParamsFeatureFlag.enableAtHeight);
 
-        for (let i = 0; i < 5; i++) {
-          try {
-            newConsensusParams = await ownerClient.getDAPIClient()
-              .platform
-              .getConsensusParams(
-                revertConsensusParamsFeatureFlag.enableAtHeight + 1,
-              );
-          } catch (e) {
-            if (!(e instanceof InvalidRequestError) || !e.message.startsWith('Invalid height') || i + 1 === 5) {
-              throw e;
-            }
-          }
-        }
+        newConsensusParams = await ownerClient.getDAPIClient().platform.getConsensusParams(
+          revertConsensusParamsFeatureFlag.enableAtHeight + 1,
+        );
 
         updatedBlock = newConsensusParams.getBlock();
         const oldBlock = oldConsensusParams.getBlock();

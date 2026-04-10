@@ -1,26 +1,21 @@
-import { Command, Flags, settings } from '@oclif/core';
+const { Command, Flags, settings } = require('@oclif/core');
 
-import { asValue } from 'awilix';
+const { asValue } = require('awilix');
 
-import graceful from 'node-graceful';
+const graceful = require('node-graceful');
 
-import dotenv from 'dotenv';
-import createDIContainer from '../../createDIContainer.js';
-import ConfigFileNotFoundError from '../../config/errors/ConfigFileNotFoundError.js';
-import getFunctionParams from '../../util/getFunctionParams.js';
+const dotenv = require('dotenv');
+
+const getFunctionParams = require('../../util/getFunctionParams');
+
+const createDIContainer = require('../../createDIContainer');
+
+const ConfigFileNotFoundError = require('../../config/errors/ConfigFileNotFoundError');
 
 /**
  * @abstract
  */
-export default class BaseCommand extends Command {
-  static flags = {
-    verbose: Flags.boolean({
-      char: 'v',
-      description: 'use verbose mode for output',
-      default: false,
-    }),
-  };
-
+class BaseCommand extends Command {
   async init() {
     // Read environment variables from .env file
     dotenv.config();
@@ -30,7 +25,15 @@ export default class BaseCommand extends Command {
     this.parsedArgs = args;
     this.parsedFlags = flags;
 
-    this.container = await createDIContainer(process.env);
+    this.container = await createDIContainer();
+
+    // Set up home dir
+    /**
+     * @type {ensureHomeDir}
+     */
+    const ensureHomeDir = this.container.resolve('ensureHomeDir');
+
+    ensureHomeDir();
 
     // Load configs
     /**
@@ -41,10 +44,7 @@ export default class BaseCommand extends Command {
     let configFile;
     try {
       // Load config collection from config file
-      // Skip per-config validation when --force flag is passed (e.g., for reset command)
-      configFile = configFileRepository.read({
-        skipValidation: Boolean(this.parsedFlags.force),
-      });
+      configFile = await configFileRepository.read();
     } catch (e) {
       // Create default config collection if config file is not present
       // on the first start for example
@@ -54,11 +54,11 @@ export default class BaseCommand extends Command {
       }
 
       /**
-       * @type {createConfigFile}
+       * @type {createSystemConfigs}
        */
-      const createConfigFile = this.container.resolve('createConfigFile');
+      const createSystemConfigs = this.container.resolve('createSystemConfigs');
 
-      configFile = createConfigFile();
+      configFile = createSystemConfigs();
     }
 
     // Register config collection in the container
@@ -99,29 +99,12 @@ export default class BaseCommand extends Command {
   async finally(err) {
     // Save configs collection
     if (this.container) {
-      /**
-       * @var {ConfigFileJsonRepository} configFileRepository
-       */
       const configFileRepository = this.container.resolve('configFileRepository');
 
-      if (this.container.has('configFile') && err === undefined) {
-        /**
-         * @var {ConfigFile} configFile
-         */
+      if (this.container.has('configFile')) {
         const configFile = this.container.resolve('configFile');
 
-        if (configFile.isChanged()) {
-          configFileRepository.write(configFile);
-
-          /**
-           * @var {writeConfigTemplates} writeConfigTemplates
-           */
-          const writeConfigTemplates = this.container.resolve('writeConfigTemplates');
-
-          configFile.getAllConfigs()
-            .filter((config) => config.isChanged())
-            .forEach(writeConfigTemplates);
-        }
+        configFileRepository.write(configFile);
       }
 
       // Stop all running containers
@@ -139,3 +122,13 @@ export default class BaseCommand extends Command {
     return super.finally(err);
   }
 }
+
+BaseCommand.flags = {
+  verbose: Flags.boolean({
+    char: 'v',
+    description: 'use verbose mode for output',
+    default: false,
+  }),
+};
+
+module.exports = BaseCommand;

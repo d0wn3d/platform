@@ -1,14 +1,15 @@
 const EventEmitter = require('events');
-const { SpvChain, SPVError } = require('@dashevo/dash-spv');
+const { configure: configureGoBytecore } = require('@gobyteevo/gobytecore-lib');
+const X11 = require('wasm-x11-hash');
+const { SpvChain, SPVError } = require('@gobyteevo/gobyte-spv');
 
 const BlockHeadersReader = require('./BlockHeadersReader');
 
 /**
  * @typedef {BlockHeadersProviderOptions} BlockHeadersProviderOptions
- * @property {string} [network='testnet'] network type
+ * @property {string} [network=testnet]
  * @property {number} [maxParallelStreams=5] max parallel streams to read historical block headers
  * @property {number} [targetBatchSize=100000] a target batch size per stream
- * @property {number} [fromBlockHeight=1] a target batch size per stream
  * @property {number} [maxRetries=10] max amount of retries per stream connection
  */
 const defaultOptions = {
@@ -36,12 +37,10 @@ const STATES = {
 
 class BlockHeadersProvider extends EventEmitter {
   /**
-   * @param {BlockHeadersProviderOptions} options for block headers
-   * @param {Function} [createHistoricalSyncStream] createHistoricalSyncStream
-   * @param {Function} [createContinuousSyncStream] createContinuousSyncStream
+   * @param {BlockHeadersProviderOptions} options
+   * @param {Function} [createHistoricalSyncStream]
+   * @param {Function} [createContinuousSyncStream]
    */
-  // TODO move options to as last param
-  // eslint-disable-next-line default-param-last
   constructor(options = {}, createHistoricalSyncStream, createContinuousSyncStream) {
     super();
     this.options = {
@@ -52,6 +51,7 @@ class BlockHeadersProvider extends EventEmitter {
     this.spvChain = new SpvChain(this.options.network, 100);
 
     this.state = STATES.IDLE;
+    this.wasmX11Ready = false;
 
     this.errorHandler = this.errorHandler.bind(this);
     this.headersHandler = this.headersHandler.bind(this);
@@ -61,7 +61,7 @@ class BlockHeadersProvider extends EventEmitter {
   }
 
   /**
-   * @param {BlockHeadersReader} blockHeadersReader instance
+   * @param {BlockHeadersReader} blockHeadersReader
    */
   setBlockHeadersReader(blockHeadersReader) {
     this.blockHeadersReader = blockHeadersReader;
@@ -69,7 +69,7 @@ class BlockHeadersProvider extends EventEmitter {
 
   /**
    *
-   * @param {SpvChain} spvChain instance
+   * @param {SpvChain} spvChain
    */
   setSpvChain(spvChain) {
     this.spvChain = spvChain;
@@ -79,7 +79,13 @@ class BlockHeadersProvider extends EventEmitter {
    * @private
    */
   async init() {
-    await SpvChain.wasmX11Ready();
+    if (!this.wasmX11Ready) {
+      const x11Hash = await X11();
+      configureGoBytecore({
+        x11hash: x11Hash,
+      });
+      this.wasmX11Ready = true;
+    }
 
     if (!this.blockHeadersReader) {
       this.blockHeadersReader = new BlockHeadersReader(
@@ -105,38 +111,34 @@ class BlockHeadersProvider extends EventEmitter {
 
   /**
    * Initializes SPV chain with a list of headers and a known lastSyncedHeaderHeight
-   * @param {BlockHeader[]} headers array of headers
-   * @param firstHeaderHeight {number} first block header height
+   *
+   * @param headers
+   * @param lastSyncedHeaderHeight
    */
-  async initializeChainWith(headers, firstHeaderHeight) {
-    await SpvChain.wasmX11Ready();
-
-    if (headers.length === 0) {
-      // If there are no headers, initialize chain from genesis
-      this.spvChain.initialize();
-    } else {
-      this.spvChain.initialize(headers[0], firstHeaderHeight);
-      this.spvChain.addHeaders(headers);
-    }
+  initializeWith(headers, lastSyncedHeaderHeight) {
+    const firstHeaderHeight = lastSyncedHeaderHeight - headers.length + 1;
+    this.spvChain.reset(firstHeaderHeight);
+    this.spvChain.addHeaders(headers, firstHeaderHeight);
   }
 
   /**
    * Checks whether spv chain has header at specified height and flushes chains if not
+   *
    * @private
-   * @param {number} height block height
+   * @param height
    */
   ensureChainRoot(height) {
     // Flush spv chain in case header at specified height was not found
     if (!this.spvChain.hashesByHeight.has(height - 1)) {
-      this.spvChain.reset();
-      this.spvChain.pendingStartBlockHeight = height;
+      this.spvChain.reset(height);
     }
   }
 
   /**
    * Reads historical block headers
-   * @param {number} fromBlockHeight height block height
-   * @param {number} toBlockHeight height block height
+   *
+   * @param fromBlockHeight
+   * @param toBlockHeight
    * @returns {Promise<void>}
    */
   async readHistorical(fromBlockHeight, toBlockHeight) {
@@ -197,8 +199,8 @@ class BlockHeadersProvider extends EventEmitter {
 
   /**
    * @private
-   * @param {object} headersData object with header and headHeight
-   * @param {function} reject callback function
+   * @param headersData
+   * @param reject
    */
   headersHandler(headersData, reject) {
     const { headers, headHeight } = headersData;

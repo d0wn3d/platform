@@ -3,7 +3,7 @@ const {
     CorePromiseClient,
     BroadcastTransactionRequest,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 /**
  * @param {GrpcTransport} grpcTransport
@@ -12,6 +12,7 @@ const {
 function broadcastTransactionFactory(grpcTransport) {
   /**
    * Broadcast Transaction
+   *
    * @typedef {broadcastTransaction}
    * @param {Buffer} transaction
    * @param {DAPIClientOptions & BroadcastTransactionOptions} [options]

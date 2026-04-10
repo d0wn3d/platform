@@ -1,12 +1,11 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Observable } from 'rxjs';
+const { Observable } = require('rxjs');
 
-import {
+const {
   NETWORK_LOCAL,
-  MASTERNODE_COLLATERAL_AMOUNT,
-  HPMN_COLLATERAL_AMOUNT,
-} from '../../constants.js';
+  MASTERNODE_GOBYTE_AMOUNT,
+} = require('../../constants');
 
 /**
  *
@@ -23,7 +22,7 @@ import {
  * @param {waitForBalanceToConfirm} waitForBalanceToConfirm
  * @return {registerMasternodeTask}
  */
-export default function registerMasternodeTaskFactory(
+function registerMasternodeTaskFactory(
   startCore,
   createNewAddress,
   generateToAddress,
@@ -39,13 +38,10 @@ export default function registerMasternodeTaskFactory(
   /**
    * @typedef {registerMasternodeTask}
    * @param {Config} config
-   * @param {boolean} [hp=false] - Register high-performance(evo) masternode
-   * @param {string} [operatorReward='0.00']
+   * @param {number} operatorReward
    * @return {Listr}
    */
-  function registerMasternodeTask(config, hp = false, operatorReward = '0.00') {
-    const collateralAmount = hp ? HPMN_COLLATERAL_AMOUNT : MASTERNODE_COLLATERAL_AMOUNT;
-
+  function registerMasternodeTask(config, operatorReward = 0) {
     return new Listr([
       {
         title: 'Start Core',
@@ -56,10 +52,7 @@ export default function registerMasternodeTaskFactory(
         },
         task: async (ctx) => {
           ctx.coreServicePassed = false;
-          ctx.coreService = await startCore(
-            config,
-            { wallet: true, addressIndex: true },
-          );
+          ctx.coreService = await startCore(config, { wallet: true, addressIndex: true });
         },
       },
       {
@@ -99,8 +92,8 @@ export default function registerMasternodeTaskFactory(
 
           const balance = await getAddressBalance(ctx.coreService, ctx.fundingAddress);
 
-          if (balance <= collateralAmount) {
-            throw new Error(`You need to have more than ${collateralAmount} Dash on your funding address`);
+          if (balance <= MASTERNODE_GOBYTE_AMOUNT) {
+            throw new Error(`You need to have more than ${MASTERNODE_GOBYTE_AMOUNT} GoByte on your funding address`);
           }
         },
       },
@@ -135,7 +128,7 @@ export default function registerMasternodeTaskFactory(
         options: { persistentOutput: true },
       },
       {
-        title: 'Send 0.1 dash from funding address to reward address',
+        title: 'Send 0.1 gobyte from funding address to reward address',
         task: async (ctx) => {
           ctx.collateralTxId = await sendToAddress(
             ctx.coreService,
@@ -156,7 +149,7 @@ export default function registerMasternodeTaskFactory(
               config.get('network'),
               ctx.reward.address,
               (balance) => {
-                observer.next(`${balance} dash to confirm`);
+                observer.next(`${balance} gobyte to confirm`);
               },
             );
             observer.complete();
@@ -166,14 +159,14 @@ export default function registerMasternodeTaskFactory(
         ),
       },
       {
-        title: `Send ${collateralAmount} dash from funding address to collateral address`,
+        title: `Send ${MASTERNODE_GOBYTE_AMOUNT} gobyte from funding address to collateral address`,
         task: async (ctx, task) => {
           ctx.collateralTxId = await sendToAddress(
             ctx.coreService,
             ctx.fundingPrivateKeyString,
             ctx.fundingAddress,
             ctx.collateral.address,
-            collateralAmount,
+            MASTERNODE_GOBYTE_AMOUNT,
           );
 
           // eslint-disable-next-line no-param-reassign
@@ -211,7 +204,7 @@ export default function registerMasternodeTaskFactory(
               config.get('network'),
               ctx.collateral.address,
               (balance) => {
-                observer.next(`${balance} dash to confirm`);
+                observer.next(`${balance} gobyte to confirm`);
               },
             );
 
@@ -232,7 +225,6 @@ export default function registerMasternodeTaskFactory(
             ctx.reward.address,
             operatorReward,
             config,
-            hp,
           );
 
           // eslint-disable-next-line no-param-reassign
@@ -291,3 +283,5 @@ export default function registerMasternodeTaskFactory(
 
   return registerMasternodeTask;
 }
+
+module.exports = registerMasternodeTaskFactory;

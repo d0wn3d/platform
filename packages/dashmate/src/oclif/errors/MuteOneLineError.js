@@ -1,14 +1,15 @@
-import { settings } from '@oclif/core';
-import AbstractError from '../../errors/AbstractError.js';
+const { settings } = require('@oclif/core');
 
-export default class MuteOneLineError extends AbstractError {
+const AbstractError = require('../../errors/AbstractError');
+
+class MuteOneLineError extends AbstractError {
   /**
    * @param {Error} error
    */
   constructor(error) {
     super('SIGINT');
 
-    if (settings.debug) {
+    if (settings.debug || (error.message && error.message.trimEnd().includes('\n'))) {
       this.name = error.name;
       this.message = error.message;
       this.stack = error.stack;
@@ -25,3 +26,5 @@ export default class MuteOneLineError extends AbstractError {
     return this.error;
   }
 }
+
+module.exports = MuteOneLineError;

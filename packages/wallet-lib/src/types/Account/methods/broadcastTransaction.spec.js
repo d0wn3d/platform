@@ -1,6 +1,6 @@
 const { expect } = require('chai');
 const EventEmitter = require('events');
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 
 const broadcastTransaction = require('./broadcastTransaction');
 const EVENTS = require('../../../EVENTS');
@@ -8,7 +8,7 @@ const validRawTxs = require('../../../../fixtures/rawtx').valid;
 const invalidRawTxs = require('../../../../fixtures/rawtx').invalid;
 const MempoolPropagationTimeoutError = require('../../../errors/MempoolPropagationTimeoutError');
 const ChainStore = require('../../ChainStore/ChainStore');
-const { PrivateKey } = Dashcore;
+const { PrivateKey } = GoBytecore;
 
 describe('Account - broadcastTransaction', function suite() {
   this.timeout(10000);
@@ -43,7 +43,7 @@ describe('Account - broadcastTransaction', function suite() {
     keysToSign = [
       new PrivateKey('26d6b24119d1a71de6372ea2d3dc22a014d37e4828b43db6936cb41ea461cce8')
     ];
-    oneToOneTx = new Dashcore.Transaction()
+    oneToOneTx = new GoBytecore.Transaction()
       .from(utxos)
       .to(address, 138)
       .fee(fee);
@@ -58,7 +58,7 @@ describe('Account - broadcastTransaction', function suite() {
     self.removeListener = this.sinon.spy();
     self.transport = {
       sendTransaction: (txHex) => {
-        const transaction = new Dashcore.Transaction(txHex)
+        const transaction = new GoBytecore.Transaction(txHex)
         self.emit(EVENTS.FETCHED_CONFIRMED_TRANSACTION, {
           payload: {
             transaction

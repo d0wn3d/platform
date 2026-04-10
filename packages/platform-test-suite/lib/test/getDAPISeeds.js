@@ -1,12 +1,14 @@
-const DAPIAddress = require('@dashevo/dapi-client/lib/dapiAddressProvider/DAPIAddress');
-
 function getDAPISeeds() {
   return process.env.DAPI_SEED
     .split(',')
     .map((seed) => {
-      const address = new DAPIAddress(seed);
+      const [host, httpPort, grpcPort] = seed.split(':');
 
-      return address.toJSON();
+      return {
+        host,
+        httpPort,
+        grpcPort,
+      };
     });
 }
 

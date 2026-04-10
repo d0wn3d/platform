@@ -1,37 +1,22 @@
-import { Listr } from 'listr2';
-import { Flags } from '@oclif/core';
-import GroupBaseCommand from '../../oclif/command/GroupBaseCommand.js';
-import MuteOneLineError from '../../oclif/errors/MuteOneLineError.js';
-import { PRESET_LOCAL } from '../../constants.js';
+const { Listr } = require('listr2');
 
-export default class GroupResetCommand extends GroupBaseCommand {
-  static description = 'Reset group nodes';
+const { Flags } = require('@oclif/core');
 
-  static flags = {
-    ...GroupBaseCommand.flags,
-    hard: Flags.boolean({
-      description: 'reset config as well as data',
-      default: false,
-    }),
-    force: Flags.boolean({
-      char: 'f',
-      description: 'reset even running node',
-      default: false,
-    }),
-    platform: Flags.boolean({
-      char: 'p',
-      description: 'reset platform services and data only',
-      default: false,
-    }),
-  };
+const GroupBaseCommand = require('../../oclif/command/GroupBaseCommand');
+const MuteOneLineError = require('../../oclif/errors/MuteOneLineError');
 
+class GroupResetCommand extends GroupBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
+   * @param {isSystemConfig} isSystemConfig
    * @param {resetNodeTask} resetNodeTask
    * @param {Config[]} configGroup
    * @param {configureCoreTask} configureCoreTask
-   * @param {configureTenderdashTask} configureTenderdashTask
+   * @param {configureTendergobyteTask} configureTendergobyteTask
+   * @param {generateToAddressTask} generateToAddressTask
+   * @param {ConfigFile} configFile
+   * @param {Object[]} systemConfigs
    * @return {Promise<void>}
    */
   async runWithDependencies(
@@ -40,40 +25,79 @@ export default class GroupResetCommand extends GroupBaseCommand {
       verbose: isVerbose,
       hard: isHardReset,
       force: isForce,
-      platform: isPlatformOnlyReset,
+      'platform-only': isPlatformOnlyReset,
     },
+    isSystemConfig,
     resetNodeTask,
     configGroup,
     configureCoreTask,
-    configureTenderdashTask,
+    configureTendergobyteTask,
+    generateToAddressTask,
+    configFile,
+    systemConfigs,
   ) {
     const groupName = configGroup[0].get('group');
+
+    if (isHardReset && !isSystemConfig(groupName)) {
+      throw new Error(`Cannot hard reset non-system config group "${configGroup[0].get('group')}"`);
+    }
+
+    const baseConfig = systemConfigs.base;
+
+    const amount = 100;
 
     const tasks = new Listr(
       [
         {
           title: `Reset ${groupName} nodes`,
-          task: (ctx) => {
-            ctx.removeConfig = ctx.isHardReset && groupName === PRESET_LOCAL;
+          task: () => new Listr(configGroup.map((config) => ({
+            title: `Reset ${config.getName()} node`,
+            task: (ctx) => {
+              ctx.skipPlatformInitialization = true;
 
-            const resetTasks = configGroup.map((config) => ({
-              title: `Reset ${config.getName()} node`,
-              task: () => resetNodeTask(config),
-            }));
+              if (config.has('platform')) {
+                config.set('platform.dpns', baseConfig.platform.dpns);
+                config.set('platform.gobytepay', baseConfig.platform.gobytepay);
+                config.set('platform.featureFlags', baseConfig.platform.featureFlags);
+                config.set('platform.masternodeRewardShares', baseConfig.platform.masternodeRewardShares);
 
-            return new Listr(resetTasks);
-          },
+                // TODO: Should stay the same
+                config.set('platform.drive.tendergobyte.nodeId', baseConfig.platform.drive.tendergobyte.nodeId);
+                config.set('platform.drive.tendergobyte.nodeKey', baseConfig.platform.drive.tendergobyte.nodeKey);
+                config.set('platform.drive.tendergobyte.genesis', baseConfig.platform.drive.tendergobyte.genesis);
+              }
+
+              if (!ctx.isPlatformOnlyReset) {
+                config.set('core.masternode.operator.privateKey', baseConfig.core.masternode.operator.privateKey);
+              }
+
+              return resetNodeTask(config);
+            },
+          }))),
         },
         {
-          enabled: (ctx) => !ctx.isHardReset
-            && !ctx.isPlatformOnlyReset && groupName === PRESET_LOCAL,
+          enabled: (ctx) => ctx.isHardReset,
+          title: 'Delete node configs',
+          task: () => (
+            configGroup.forEach((config) => configFile.removeConfig(config.getName()))
+          ),
+        },
+        {
+          enabled: (ctx) => !ctx.isHardReset,
+          title: 'Configure Tendergobyte nodes',
+          task: () => configureTendergobyteTask(configGroup),
+        },
+        {
+          enabled: (ctx) => !ctx.isHardReset && !ctx.isPlatformOnlyReset,
           title: 'Configure Core nodes',
           task: () => configureCoreTask(configGroup),
         },
         {
-          enabled: (ctx) => !ctx.isHardReset && groupName === PRESET_LOCAL,
-          title: 'Configure Tenderdash nodes',
-          task: () => configureTenderdashTask(configGroup),
+          // in case we don't need to register masternodes
+          title: `Generate ${amount} gobyte to local wallet`,
+          enabled: (ctx) => !ctx.isHardReset,
+          skip: (ctx) => !!ctx.fundingPrivateKeyString,
+          task: () => generateToAddressTask(configGroup[0], amount),
         },
       ],
       {
@@ -99,3 +123,25 @@ export default class GroupResetCommand extends GroupBaseCommand {
     }
   }
 }
+
+GroupResetCommand.description = 'Reset group nodes';
+
+GroupResetCommand.flags = {
+  ...GroupBaseCommand.flags,
+  hard: Flags.boolean({
+    description: 'reset config as well as data',
+    default: false,
+  }),
+  force: Flags.boolean({
+    char: 'f',
+    description: 'reset even running node',
+    default: false,
+  }),
+  'platform-only': Flags.boolean({
+    char: 'p',
+    description: 'reset platform data only',
+    default: false,
+  }),
+};
+
+module.exports = GroupResetCommand;

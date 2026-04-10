@@ -1,17 +1,18 @@
 const EventEmitter = require('events');
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
 const getDAPISeeds = require('../../../lib/test/getDAPISeeds');
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
 
 const {
   Core: {
+    Block,
     BlockHeader,
     ChainLock,
   },
   DAPIClient,
-} = Dash;
+} = GoByte;
 
 const wait = (ms) => new Promise((resolve) => {
   setTimeout(resolve, ms);
@@ -75,6 +76,7 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
   let sdkClient;
   const network = process.env.NETWORK;
 
+  let bestBlock;
   let bestBlockHeight;
 
   beforeEach(async () => {
@@ -83,13 +85,15 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
       seeds: getDAPISeeds(),
     });
 
-    bestBlockHeight = await dapiClient.core.getBestBlockHeight();
+    const bestBlockHash = await dapiClient.core.getBestBlockHash();
+    bestBlock = new Block(
+      await dapiClient.core.getBlockByHash(bestBlockHash),
+    );
+    bestBlockHeight = bestBlock.transactions[0].extraPayload.height;
   });
 
   after(async () => {
-    if (sdkClient) {
-      await sdkClient.disconnect();
-    }
+    await sdkClient.disconnect();
   });
 
   it('should respond with only historical data', async () => {
@@ -127,7 +131,6 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
       streamError = e;
     });
 
-    // TODO: Use promise instead of loop
     while (!streamEnded) {
       if (streamError) {
         throw streamError;
@@ -137,20 +140,18 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
     expect(streamError).to.not.exist();
     expect(streamEnded).to.be.true();
 
-    // TODO: Implement getBlockHeaders in dapi-client so we can compare block hashes
-    // const fetchedBlocks = [];
-    //
-    // for (let i = 1; i <= headersAmount; i++) {
-    //   const rawBlock = await dapiClient.core.getBlockByHeight(i);
-    //   const block = new Block(rawBlock);
-    //
-    //   fetchedBlocks.push(block);
-    // }
-    //
-    // expect(historicalBlockHeaders.map((header) => header.hash))
-    //   .to.deep.equal(fetchedBlocks.map((block) => block.header.hash));
+    // TODO: fetching blocks one by one takes too long. Implement getBlockHeaders in dapi-client
+    const fetchedBlocks = [];
 
-    expect(historicalBlockHeaders.length).to.equal(headersAmount);
+    for (let i = 1; i <= headersAmount; i++) {
+      const rawBlock = await dapiClient.core.getBlockByHeight(i);
+      const block = new Block(rawBlock);
+
+      fetchedBlocks.push(block);
+    }
+
+    expect(historicalBlockHeaders.map((header) => header.hash))
+      .to.deep.equal(fetchedBlocks.map((block) => block.header.hash));
     expect(bestChainLock.height).to.exist();
   });
 
@@ -213,7 +214,6 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
 
     await account.broadcastTransaction(transaction);
 
-    // TODO: Use promise instead of loop
     // Wait for stream ending
     while (!streamEnded) {
       if (streamError) {
@@ -225,20 +225,19 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
 
     expect(streamError).to.not.exist();
 
-    // TODO: Implement getBlockHeaders in dapi-client to compare block hashes
-    // const fetchedHistoricalBlocks = [];
-    //
-    // for (let i = bestBlockHeight - historicalBlocksToGet + 1; i <= bestBlockHeight; i++) {
-    //   const rawBlock = await dapiClient.core.getBlockByHeight(i);
-    //   const block = new Block(rawBlock);
-    //
-    //   fetchedHistoricalBlocks.push(block);
-    // }
-    //
-    // for (let i = 0; i < historicalBlocksToGet; i++) {
-    //   expect(fetchedHistoricalBlocks[i].header.hash).to.equal(
-    //   [...blockHeadersHashesFromStream][i]);
-    // }
+    // TODO: fetching blocks one by one takes too long. Implement getBlockHeaders in dapi-client
+    const fetchedHistoricalBlocks = [];
+
+    for (let i = bestBlockHeight - historicalBlocksToGet + 1; i <= bestBlockHeight; i++) {
+      const rawBlock = await dapiClient.core.getBlockByHeight(i);
+      const block = new Block(rawBlock);
+
+      fetchedHistoricalBlocks.push(block);
+    }
+
+    for (let i = 0; i < historicalBlocksToGet; i++) {
+      expect(fetchedHistoricalBlocks[i].header.hash).to.equal([...blockHeadersHashesFromStream][i]);
+    }
 
     expect(obtainedFreshBlock).to.be.true();
     expect(latestChainLock).to.exist();

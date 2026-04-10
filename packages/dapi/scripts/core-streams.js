@@ -15,16 +15,13 @@ const {
       wrapInErrorHandlerFactory,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
-    MasternodeListRequest,
     TransactionsWithProofsRequest,
     BlockHeadersWithChainLocksRequest,
     pbjs: {
-      MasternodeListRequest: PBJSMasternodeListRequest,
-      MasternodeListResponse: PBJSMasternodeListResponse,
       TransactionsWithProofsRequest: PBJSTransactionsWithProofsRequest,
       TransactionsWithProofsResponse: PBJSTransactionsWithProofsResponse,
       BlockHeadersWithChainLocksRequest: PBJSBlockHeadersWithChainLocksRequest,
@@ -32,20 +29,20 @@ const {
     },
   },
   getCoreDefinition,
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
+
+const ChainDataProvider = require('../lib/chainDataProvider/ChainDataProvider');
 
 // Load config from .env
 dotenv.config();
 
-const ChainDataProvider = require('../lib/chainDataProvider/ChainDataProvider');
-
 const config = require('../lib/config');
 const { validateConfig } = require('../lib/config/validator');
-const logger = require('../lib/logger');
+const log = require('../lib/log');
 
 const BlockHeadersCache = require('../lib/chainDataProvider/BlockHeadersCache');
-const ZmqClient = require('../lib/externalApis/dashcore/ZmqClient');
-const dashCoreRpcClient = require('../lib/externalApis/dashcore/rpc');
+const ZmqClient = require('../lib/externalApis/gobytecore/ZmqClient');
+const gobyteCoreRpcClient = require('../lib/externalApis/gobytecore/rpc');
 
 const BloomFilterEmitterCollection = require('../lib/bloomFilter/emitter/BloomFilterEmitterCollection');
 
@@ -61,34 +58,32 @@ const subscribeToNewBlockHeaders = require('../lib/grpcServer/handlers/blockhead
 const subscribeToNewTransactions = require('../lib/transactionsFilter/subscribeToNewTransactions');
 const getHistoricalTransactionsIteratorFactory = require('../lib/transactionsFilter/getHistoricalTransactionsIteratorFactory');
 const getMemPoolTransactionsFactory = require('../lib/transactionsFilter/getMemPoolTransactionsFactory');
-const MasternodeListSync = require('../lib/MasternodeListSync');
-const subscribeToMasternodeListHandlerFactory = require('../lib/grpcServer/handlers/core/subscribeToMasternodeListHandlerFactory');
 
 async function main() {
   // Validate config
   const configValidationResult = validateConfig(config);
   if (!configValidationResult.isValid) {
-    configValidationResult.validationErrors.forEach(logger.fatal.bind(logger));
-    logger.error('Aborting DAPI startup due to config validation errors');
+    configValidationResult.validationErrors.forEach(log.error);
+    log.error('Aborting DAPI startup due to config validation errors');
     process.exit();
   }
 
   const isProductionEnvironment = process.env.NODE_ENV === 'production';
 
-  // Subscribe to events from Dash Core
-  const dashCoreZmqClient = new ZmqClient(config.dashcore.zmq.host, config.dashcore.zmq.port);
+  // Subscribe to events from GoByte Core
+  const gobyteCoreZmqClient = new ZmqClient(config.gobytecore.zmq.host, config.gobytecore.zmq.port);
 
   // Bind logs on ZMQ connection events
-  dashCoreZmqClient.on(ZmqClient.events.DISCONNECTED, logger.warn.bind(logger));
-  dashCoreZmqClient.on(ZmqClient.events.CONNECTION_DELAY, logger.warn.bind(logger));
-  dashCoreZmqClient.on(ZmqClient.events.MONITOR_ERROR, logger.warn.bind(logger));
+  gobyteCoreZmqClient.on(ZmqClient.events.DISCONNECTED, log.warn);
+  gobyteCoreZmqClient.on(ZmqClient.events.CONNECTION_DELAY, log.warn);
+  gobyteCoreZmqClient.on(ZmqClient.events.MONITOR_ERROR, log.warn);
 
   // Wait until zmq connection is established
-  logger.info(`Connecting to dashcore ZMQ on ${dashCoreZmqClient.connectionString}`);
+  log.info(`Connecting to gobytecore ZMQ on ${gobyteCoreZmqClient.connectionString}`);
 
-  await dashCoreZmqClient.start();
+  await gobyteCoreZmqClient.start();
 
-  logger.info('Connection to ZMQ established.');
+  log.info('Connection to ZMQ established.');
 
   // Add ZMQ event listeners
   const bloomFilterEmitterCollection = new BloomFilterEmitterCollection();
@@ -103,51 +98,39 @@ async function main() {
   );
 
   // Send raw transactions via `subscribeToTransactionsWithProofs` stream if matched
-  dashCoreZmqClient.on(
-    dashCoreZmqClient.topics.rawtx,
+  gobyteCoreZmqClient.on(
+    gobyteCoreZmqClient.topics.rawtx,
     testRawTransactionAgainstFilterCollection,
   );
 
   // Send merkle blocks via `subscribeToTransactionsWithProofs` stream
-  dashCoreZmqClient.on(
-    dashCoreZmqClient.topics.rawblock,
+  gobyteCoreZmqClient.on(
+    gobyteCoreZmqClient.topics.rawblock,
     emitBlockEventToFilterCollection,
   );
 
   // TODO: check if we can receive this event before 'rawtx', and if we can,
-  // we need to test tx in this message first before emitting lock to the bloom
+  // we need to test tx in this message first before emitng lock to the bloom
   // filter collection
   // Send transaction instant locks via `subscribeToTransactionsWithProofs` stream
-  dashCoreZmqClient.on(
-    dashCoreZmqClient.topics.rawtxlocksig,
+  gobyteCoreZmqClient.on(
+    gobyteCoreZmqClient.topics.rawtxlocksig,
     emitInstantLockToFilterCollection,
   );
 
   const blockHeadersCache = new BlockHeadersCache();
 
-  const chainDataProvider = new ChainDataProvider(
-    dashCoreRpcClient,
-    dashCoreZmqClient,
-    blockHeadersCache,
-  );
-
+  const chainDataProvider = new ChainDataProvider(gobyteCoreRpcClient,
+    gobyteCoreZmqClient, blockHeadersCache);
   await chainDataProvider.init();
 
-  const masternodeListSync = new MasternodeListSync(
-    dashCoreRpcClient,
-    chainDataProvider,
-    config.network,
-  );
-
-  await masternodeListSync.init();
-
   // Start GRPC server
-  logger.info('Starting GRPC server');
+  log.info('Starting GRPC server');
 
-  const wrapInErrorHandler = wrapInErrorHandlerFactory(logger, isProductionEnvironment);
+  const wrapInErrorHandler = wrapInErrorHandlerFactory(log, isProductionEnvironment);
 
   const getHistoricalTransactionsIterator = getHistoricalTransactionsIteratorFactory(
-    dashCoreRpcClient,
+    gobyteCoreRpcClient,
   );
 
   const getHistoricalBlockHeadersIterator = getHistoricalBlockHeadersIteratorFactory(
@@ -155,7 +138,7 @@ async function main() {
   );
 
   const getMemPoolTransactions = getMemPoolTransactionsFactory(
-    dashCoreRpcClient,
+    gobyteCoreRpcClient,
     testTransactionsAgainstFilter,
   );
 
@@ -164,9 +147,8 @@ async function main() {
     subscribeToNewTransactions,
     bloomFilterEmitterCollection,
     testTransactionsAgainstFilter,
-    dashCoreRpcClient,
+    gobyteCoreRpcClient,
     getMemPoolTransactions,
-    chainDataProvider,
   );
 
   const wrappedSubscribeToTransactionsWithProofs = jsonToProtobufHandlerWrapper(
@@ -184,9 +166,9 @@ async function main() {
   const subscribeToBlockHeadersWithChainLocksHandler =
     subscribeToBlockHeadersWithChainLocksHandlerFactory(
       getHistoricalBlockHeadersIterator,
-      dashCoreRpcClient,
+      gobyteCoreRpcClient,
       chainDataProvider,
-      dashCoreZmqClient,
+      gobyteCoreZmqClient,
       subscribeToNewBlockHeaders,
     );
 
@@ -201,27 +183,11 @@ async function main() {
     wrapInErrorHandler(subscribeToBlockHeadersWithChainLocksHandler),
   );
 
-  const subscribeToMasternodeListHandler = subscribeToMasternodeListHandlerFactory(
-    masternodeListSync,
-  );
-
-  const wrappedSubscribeToMasternodeListHandler = jsonToProtobufHandlerWrapper(
-    jsonToProtobufFactory(
-      MasternodeListRequest,
-      PBJSMasternodeListRequest,
-    ),
-    protobufToJsonFactory(
-      PBJSMasternodeListResponse,
-    ),
-    wrapInErrorHandler(subscribeToMasternodeListHandler),
-  );
-
   const grpcServer = createServer(
     getCoreDefinition(0),
     {
       subscribeToTransactionsWithProofs: wrappedSubscribeToTransactionsWithProofs,
       subscribeToBlockHeadersWithChainLocks: wrappedSubscribeToBlockHeadersWithChainLocks,
-      subscribeToMasternodeList: wrappedSubscribeToMasternodeListHandler,
     },
   );
 
@@ -233,20 +199,14 @@ async function main() {
     },
   );
 
-  logger.info(`GRPC server is listening on port ${config.txFilterStream.grpcServer.port}`);
+  log.info(`GRPC server is listening on port ${config.txFilterStream.grpcServer.port}`);
 
   // Display message that everything is ok
-  logger.info(`DAPI TxFilterStream process is up and running in ${config.livenet ? 'livenet' : 'testnet'} mode`);
-  logger.info(`Network is ${config.network}`);
+  log.info(`DAPI TxFilterStream process is up and running in ${config.livenet ? 'livenet' : 'testnet'} mode`);
+  log.info(`Network is ${config.network}`);
 }
 
 main().catch((e) => {
-  logger.error(e.stack);
-  process.exit();
-});
-
-process.on('SIGINT', () => {
-  logger.info('Received SIGINT. Exiting...');
-
+  log.error(e.stack);
   process.exit();
 });

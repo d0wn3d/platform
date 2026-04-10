@@ -1,6 +1,10 @@
-/* eslint-disable no-restricted-exports */
-// TODO remove default export
-import { default as _DAPIClient } from '@dashevo/dapi-client';
+import { Client as _Client } from './Client';
+import { Core as _Core } from './Core';
+import { Platform as _Platform } from './Platform';
+import { default as _DAPIClient } from '@gobyteevo/dapi-client';
+
+import { StateTransitionBroadcastError } from '../errors/StateTransitionBroadcastError'
+
 import {
   Wallet as _Wallet,
   Account as _Account,
@@ -8,42 +12,38 @@ import {
   CONSTANTS as _WalletLibCONSTANTS,
   EVENTS as _WalletLibEVENTS,
   utils as _WalletLibUtils,
-  plugins as _WalletLibPlugins,
-} from '@dashevo/wallet-lib';
-import { Client as _Client } from './Client';
-import { Core as _Core } from './Core';
-import { Platform as _Platform } from './Platform';
-
-import { StateTransitionBroadcastError } from '../errors/StateTransitionBroadcastError';
+  plugins as _WalletLibPlugins
+} from '@gobyteevo/wallet-lib';
 
 export namespace SDK {
-  export const DAPIClient = _DAPIClient;
-  export const Client = _Client;
+  export let DAPIClient = _DAPIClient;
+  export let Client = _Client;
 
-  export const Core = _Core;
-  export const Platform = _Platform;
+  export let Core = _Core;
+  // TODO: consider marking as DEPRECATED and use PlatformProtocol below instead
+  export let Platform = _Platform;
 
   // Wallet-lib primitives
-  export const Wallet = _Wallet;
-  export const Account = _Account;
-  export const KeyChain = _KeyChain;
+  export let Wallet = _Wallet;
+  export let Account = _Account;
+  export let KeyChain = _KeyChain;
 
   // TODO: consider merging into Wallet above and mark as DEPRECATED
-  export const WalletLib = {
+  export let WalletLib = {
     CONSTANTS: _WalletLibCONSTANTS,
     EVENTS: _WalletLibEVENTS,
     plugins: _WalletLibPlugins,
     utils: _WalletLibUtils,
-  };
+  }
 
-  export const PlatformProtocol = Platform.DashPlatformProtocol;
+  export let PlatformProtocol = Platform.GoBytePlatformProtocol;
 
-  export const Essentials = {
+  export let Essentials = {
     Buffer,
-  };
+  }
 
-  export const Errors = {
-    StateTransitionBroadcastError,
-  };
+  export let Errors = {
+    StateTransitionBroadcastError
+  }
 }
 export { SDK as default };

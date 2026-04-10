@@ -1,21 +1,8 @@
-import { Flags } from '@oclif/core';
-import chalk from 'chalk';
-import { inspect } from 'util';
-import { OUTPUT_FORMATS } from '../../constants.js';
-import ConfigBaseCommand from '../../oclif/command/ConfigBaseCommand.js';
+const { inspect } = require('util');
 
-export default class ConfigCommand extends ConfigBaseCommand {
-  static description = 'Show default config';
+const ConfigBaseCommand = require('../../oclif/command/ConfigBaseCommand');
 
-  static flags = {
-    format: Flags.string({
-      description: 'display output format',
-      default: OUTPUT_FORMATS.PLAIN,
-      options: Object.values(OUTPUT_FORMATS),
-    }),
-    ...ConfigBaseCommand.flags,
-  };
-
+class ConfigCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -24,26 +11,26 @@ export default class ConfigCommand extends ConfigBaseCommand {
    */
   async runWithDependencies(
     args,
-    {
-      format,
-    },
+    flags,
     config,
   ) {
-    let configOptions;
-    if (format === OUTPUT_FORMATS.JSON) {
-      configOptions = JSON.stringify(config.getOptions(), null, 2);
-    } else {
-      configOptions = inspect(
-        config.getOptions(),
-        { depth: Infinity, colors: chalk.supportsColor },
-      );
-    }
-
-    const output = `${config.getName()} config:\n\n${configOptions}`;
+    const output = `${config.getName()} config:\n\n${inspect(
+      config.getOptions(),
+      { colors: true, depth: null, maxArrayLength: 2 },
+    )}`;
 
     // eslint-disable-next-line no-console
     console.log(output);
-
-    return config.getOptions();
   }
 }
+
+ConfigCommand.description = `Show default config
+
+Display configuration options for default config
+`;
+
+ConfigCommand.flags = {
+  ...ConfigBaseCommand.flags,
+};
+
+module.exports = ConfigCommand;

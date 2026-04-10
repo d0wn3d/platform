@@ -1,6 +1,6 @@
 const logger = require('../../logger');
 const { StandardPlugin } = require('..');
-const { dashToDuffs } = require('../../utils');
+const { gobyteToGobits } = require('../../utils');
 
 const defaultOpts = {
   firstExecutionRequired: true,
@@ -26,8 +26,7 @@ class ChainPlugin extends StandardPlugin {
 
   /**
    * Used on ChainPlugin to be able to report on BLOCKHEIGHT_CHANGED.
-   * Neither Block or Blockheader contains blockheight, we need to fetch it
-   * from getBlockchainStatus.blocks
+   * Neither Block or Blockheader contains blockheight, we need to fetch it from getStatus.blocks
    * @return {Promise<boolean|*>}
    */
   async execStatusFetch() {
@@ -46,7 +45,7 @@ class ChainPlugin extends StandardPlugin {
     chainStore.updateChainHeight(blocks);
 
     if (relay) {
-      chainStore.state.fees.minRelay = dashToDuffs(relay);
+      chainStore.state.fees.minRelay = gobyteToGobits(relay);
     }
 
     return true;

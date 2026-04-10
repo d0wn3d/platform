@@ -4,15 +4,15 @@ const {
       InvalidArgumentGrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 const RPCError = require('./RPCError');
 const ArgumentsValidationError = require('../errors/ArgumentsValidationError');
-const DashCoreRpcError = require('../errors/DashCoreRpcError');
+const GoByteCoreRpcError = require('../errors/GoByteCoreRpcError');
 
 function isOperationalError(error) {
   return (
     (error instanceof ArgumentsValidationError)
-    || (error instanceof DashCoreRpcError)
+    || (error instanceof GoByteCoreRpcError)
     || (error instanceof InvalidArgumentGrpcError)
   );
 }
@@ -20,10 +20,10 @@ function isOperationalError(error) {
 /**
  * Decorates function with an error handler
  * @param {function} command
- * @param {Logger} logger
+ * @param {Logger} log
  * @return {function(*=): Promise<T | never>}
  */
-function errorHandlerDecorator(command, logger) {
+function errorHandlerDecorator(command, log) {
   return function callCommand(args) {
     return command(args)
       .catch((e) => {
@@ -33,8 +33,8 @@ function errorHandlerDecorator(command, logger) {
           throw new RPCError(-32602, e.message, e.data);
         }
         // In case if this is not a user error, print it to log and return 'Internal Error' to user
-        if (logger && typeof logger.error === 'function') {
-          logger.error(e);
+        if (log && typeof log.error === 'function') {
+          log.error(e);
         }
         throw new RPCError(-32603, 'Internal error');
       });

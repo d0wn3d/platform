@@ -1,75 +1,77 @@
-import { Platform } from '../../Platform';
-import broadcastStateTransition from '../../broadcastStateTransition';
+import { Platform } from "../../Platform";
+import broadcastStateTransition from "../../broadcastStateTransition";
+import {wait} from "../../../../../utils/wait";
 
 /**
  * Register identities to the platform
  *
- * @param {number} [fundingAmount=1000000] - funding amount in duffs
+ * @param {number} [fundingAmount=1000000] - funding amount in gobits
  * @returns {Identity} identity - a register and funded identity
  */
 export default async function register(
   this: Platform,
-  fundingAmount : number = 1000000,
+  fundingAmount : number = 1000000
 ): Promise<any> {
-  this.logger.debug(`[Identity#register] Register identity with funding amount ${fundingAmount}`);
-  await this.initialize();
+    this.logger.debug(`[Identity#register] Register identity with funding amount ${fundingAmount}`);
+    await this.initialize();
 
-  const { client } = this;
+    const { client } = this;
 
-  const account = await client.getWalletAccount();
+    const account = await client.getWalletAccount();
 
-  const {
-    transaction: assetLockTransaction,
-    privateKey: assetLockPrivateKey,
-    outputIndex: assetLockOutputIndex,
-  } = await this.identities.utils.createAssetLockTransaction(fundingAmount);
+    const {
+        transaction: assetLockTransaction,
+        privateKey: assetLockPrivateKey,
+        outputIndex: assetLockOutputIndex
+    } = await this.identities.utils.createAssetLockTransaction(fundingAmount);
 
-  // Broadcast Asset Lock transaction
-  await account.broadcastTransaction(assetLockTransaction);
-  this.logger.silly(`[Identity#register] Broadcasted asset lock transaction "${assetLockTransaction.hash}"`);
+    this.logger.silly(`[Identity#register] Broadcast asset lock transaction "${assetLockTransaction.hash}"`);
+    // Broadcast Asset Lock transaction
+    await account.broadcastTransaction(assetLockTransaction);
 
-  const assetLockProof = await this.identities.utils
-    .createAssetLockProof(assetLockTransaction, assetLockOutputIndex);
-  this.logger.silly(`[Identity#register] Created asset lock proof with tx "${assetLockTransaction.hash}"`);
+    this.logger.silly(`[Identity#register] Wait for asset lock proof "${assetLockTransaction.hash}"`);
+    const assetLockProof = await this.identities.utils
+      .createAssetLockProof(assetLockTransaction, assetLockOutputIndex);
 
-  const { identity, identityCreateTransition, identityIndex } = await this.identities.utils
-    .createIdentityCreateTransition(assetLockProof, assetLockPrivateKey);
+    const { identity, identityCreateTransition, identityIndex } = await this.identities.utils
+      .createIdentityCreateTransition(assetLockProof, assetLockPrivateKey);
 
-  this.logger.silly(`[Identity#register] Created IdentityCreateTransition with identity id "${identity.getId()}" using asset lock tx "${assetLockTransaction.hash}" `);
+    this.logger.silly(`[Identity#register] Broadcast identity create ST"`);
+    await broadcastStateTransition(this, identityCreateTransition);
 
-  // Skipping validation because it's already done in createIdentityCreateTransition
-  await broadcastStateTransition(this, identityCreateTransition, {
-    skipValidation: true,
-  });
-  this.logger.silly('[Identity#register] Broadcasted IdentityCreateTransition');
-
-  const identityId = identity.getId();
-
-  // If state transition was broadcast without any errors, import identity to the account
-  account.storage
+    // If state transition was broadcast without any errors, import identity to the account
+   account.storage
     .getWalletStore(account.walletId)
     .insertIdentityIdAtIndex(
-      identityId.toString(),
+      identity.getId().toString(),
       identityIndex,
     );
 
-  // Acknowledge identifier to handle retry attempts to mitigate
-  // state transition propagation lag
-  this.fetcher.acknowledgeIdentifier(identityId);
+    // Fetch identity from the network because the current identity object
+    // doesn't have metadata and balance information. Due to replication lag
+    // some nodes couldn't have it yet, so we need to try multiple times
+    const maxAttempts = 20;
+    let attempt = 0;
+    let registeredIdentity: any = null; // We don't have Identity type yet
 
-  const registeredIdentity = await this.identities.get(identityId);
+    while (registeredIdentity === null && attempt < maxAttempts) {
+      await wait(100);
 
-  if (registeredIdentity === null) {
-    throw new Error(`Can't fetch created identity with id ${identityId}`);
-  }
+      registeredIdentity = await this.identities.get(identity.getId());
+      attempt++;
+    }
 
-  // We cannot just return registeredIdentity as we want to
-  // keep additional information (assetLockProof and transaction) instance
-  identity.setMetadata(registeredIdentity.getMetadata());
-  identity.setBalance(registeredIdentity.getBalance());
-  identity.setPublicKeys(registeredIdentity.getPublicKeys());
+    if (registeredIdentity === null) {
+      throw new Error(`Can't fetch created identity with id ${identity.getId()}`);
+    }
 
-  this.logger.debug(`[Identity#register] Registered identity "${identityId}"`);
+    // We cannot just return registeredIdentity as we want to
+    // keep additional information (assetLockProof and transaction) instance
+    identity.setMetadata(registeredIdentity.getMetadata());
+    identity.setBalance(registeredIdentity.getBalance());
+    identity.setPublicKeys(registeredIdentity.getPublicKeys());
 
-  return identity;
+    this.logger.debug(`[Identity#register] Registered identity "${identity.getId()}"`);
+
+    return identity;
 }

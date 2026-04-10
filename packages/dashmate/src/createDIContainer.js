@@ -1,141 +1,74 @@
-import {
-  createContainer as createAwilixContainer,
+const {
+  createContainer: createAwilixContainer,
   InjectionMode,
   asFunction,
   asValue,
   asClass,
-} from 'awilix';
+} = require('awilix');
 
-import Docker from 'dockerode';
+const Docker = require('dockerode');
 
-import getServiceListFactory from './docker/getServiceListFactory.js';
-import ensureFileMountExistsFactory from './docker/ensureFileMountExistsFactory.js';
-import getConnectionHostFactory from './docker/getConnectionHostFactory.js';
-import ConfigFileJsonRepository from './config/configFile/ConfigFileJsonRepository.js';
-import createConfigFileFactory from './config/configFile/createConfigFileFactory.js';
-import migrateConfigFileFactory from './config/configFile/migrateConfigFileFactory.js';
-import DefaultConfigs from './config/DefaultConfigs.js';
-import analyseConfigFactory from './doctor/analyse/analyseConfigFactory.js';
-import analyseCoreFactory from './doctor/analyse/analyseCoreFactory.js';
-import analysePlatformFactory from './doctor/analyse/analysePlatformFactory.js';
-import analyseServiceContainersFactory from './doctor/analyse/analyseServiceContainersFactory.js';
-import analyseSystemResourcesFactory from './doctor/analyse/analyseSystemResourcesFactory.js';
-import analyseSamplesFactory from './doctor/analyseSamplesFactory.js';
-import archiveSamples from './doctor/archiveSamples.js';
-import unarchiveSamplesFactory from './doctor/unarchiveSamplesFactory.js';
-import cleanupZeroSSLCertificatesTaskFactory
-  from './listr/tasks/ssl/zerossl/cleanupZeroSSLCertificatesTaskFactory.js';
-import cancelCertificate from './ssl/zerossl/cancelCertificate.js';
+const ensureHomeDirFactory = require('./ensureHomeDirFactory');
+const ConfigFileJsonRepository = require('./config/configFile/ConfigFileJsonRepository');
+const createSystemConfigsFactory = require('./config/systemConfigs/createSystemConfigsFactory');
+const isSystemConfigFactory = require('./config/systemConfigs/isSystemConfigFactory');
+const migrateConfigFile = require('./config/configFile/migrateConfigFile');
+const systemConfigs = require('../configs/system');
 
-import renderTemplateFactory from './templates/renderTemplateFactory.js';
-import renderServiceTemplatesFactory from './templates/renderServiceTemplatesFactory.js';
-import writeServiceConfigsFactory from './templates/writeServiceConfigsFactory.js';
+const renderServiceTemplatesFactory = require('./templates/renderServiceTemplatesFactory');
+const writeServiceConfigsFactory = require('./templates/writeServiceConfigsFactory');
 
-import DockerCompose from './docker/DockerCompose.js';
-import StartedContainers from './docker/StartedContainers.js';
-import stopAllContainersFactory from './docker/stopAllContainersFactory.js';
-import dockerPullFactory from './docker/dockerPullFactory.js';
-import resolveDockerHostIpFactory from './docker/resolveDockerHostIpFactory.js';
+const DockerCompose = require('./docker/DockerCompose');
+const StartedContainers = require('./docker/StartedContainers');
+const stopAllContainersFactory = require('./docker/stopAllContainersFactory');
+const dockerPullFactory = require('./docker/dockerPullFactory');
+const resolveDockerHostIpFactory = require('./docker/resolveDockerHostIpFactory');
 
-import startCoreFactory from './core/startCoreFactory.js';
-import createRpcClient from './core/createRpcClient.js';
-import waitForCoreStart from './core/waitForCoreStart.js';
-import waitForCoreSync from './core/waitForCoreSync.js';
-import waitForMasternodesSync from './core/waitForMasternodesSync.js';
-import waitForBlocks from './core/waitForBlocks.js';
-import waitForConfirmations from './core/waitForConfirmations.js';
-import generateBlsKeys from './core/generateBlsKeys.js';
-import activateCoreSpork from './core/activateCoreSpork.js';
-import waitForCorePeersConnected from './core/waitForCorePeersConnected.js';
+const startCoreFactory = require('./core/startCoreFactory');
+const createRpcClient = require('./core/createRpcClient');
+const waitForCoreStart = require('./core/waitForCoreStart');
+const waitForCoreSync = require('./core/waitForCoreSync');
+const waitForMasternodesSync = require('./core/waitForMasternodesSync');
+const waitForBlocks = require('./core/waitForBlocks');
+const waitForConfirmations = require('./core/waitForConfirmations');
+const generateBlsKeys = require('./core/generateBlsKeys');
+const activateCoreSpork = require('./core/activateCoreSpork');
+const waitForCorePeersConnected = require('./core/waitForCorePeersConnected');
 
-import createNewAddress from './core/wallet/createNewAddress.js';
-import generateBlocks from './core/wallet/generateBlocks.js';
-import generateToAddress from './core/wallet/generateToAddress.js';
-import importPrivateKey from './core/wallet/importPrivateKey.js';
-import getAddressBalance from './core/wallet/getAddressBalance.js';
-import sendToAddress from './core/wallet/sendToAddress.js';
-import registerMasternode from './core/wallet/registerMasternode.js';
-import waitForBalanceToConfirm from './core/wallet/waitForBalanceToConfirm.js';
+const createNewAddress = require('./core/wallet/createNewAddress');
+const generateBlocks = require('./core/wallet/generateBlocks');
+const generateToAddress = require('./core/wallet/generateToAddress');
+const importPrivateKey = require('./core/wallet/importPrivateKey');
+const getAddressBalance = require('./core/wallet/getAddressBalance');
+const sendToAddress = require('./core/wallet/sendToAddress');
+const registerMasternode = require('./core/wallet/registerMasternode');
+const waitForBalanceToConfirm = require('./core/wallet/waitForBalanceToConfirm');
 
-import getCoreScopeFactory from './status/scopes/core.js';
-import getMasternodeScopeFactory from './status/scopes/masternode.js';
-import getPlatformScopeFactory from './status/scopes/platform.js';
-import getOverviewScopeFactory from './status/scopes/overview.js';
-import getServicesScopeFactory from './status/scopes/services.js';
-import getHostScopeFactory from './status/scopes/host.js';
+const generateToAddressTaskFactory = require('./listr/tasks/wallet/generateToAddressTaskFactory');
+const registerMasternodeTaskFactory = require('./listr/tasks/registerMasternodeTaskFactory');
+const featureFlagTaskFactory = require('./listr/tasks/platform/featureFlagTaskFactory');
+const tendergobyteInitTaskFactory = require('./listr/tasks/platform/tendergobyteInitTaskFactory');
+const startNodeTaskFactory = require('./listr/tasks/startNodeTaskFactory');
 
-import generateToAddressTaskFactory from './listr/tasks/wallet/generateToAddressTaskFactory.js';
-import registerMasternodeTaskFactory from './listr/tasks/registerMasternodeTaskFactory.js';
-import startNodeTaskFactory from './listr/tasks/startNodeTaskFactory.js';
+const createTendergobyteRpcClient = require('./tendergobyte/createTendergobyteRpcClient');
+const initializeTendergobyteNodeFactory = require('./tendergobyte/initializeTendergobyteNodeFactory');
+const setupLocalPresetTaskFactory = require('./listr/tasks/setup/setupLocalPresetTaskFactory');
+const setupRegularPresetTaskFactory = require('./listr/tasks/setup/setupRegularPresetTaskFactory');
+const outputStatusOverviewFactory = require('./status/outputStatusOverviewFactory');
+const stopNodeTaskFactory = require('./listr/tasks/stopNodeTaskFactory');
+const restartNodeTaskFactory = require('./listr/tasks/restartNodeTaskFactory');
+const resetNodeTaskFactory = require('./listr/tasks/resetNodeTaskFactory');
+const configureCoreTaskFactory = require('./listr/tasks/setup/local/configureCoreTaskFactory');
+const configureTendergobyteTaskFactory = require('./listr/tasks/setup/local/configureTendergobyteTaskFactory');
+const waitForNodeToBeReadyTaskFactory = require('./listr/tasks/platform/waitForNodeToBeReadyTaskFactory');
+const enableCoreQuorumsTaskFactory = require('./listr/tasks/setup/local/enableCoreQuorumsTaskFactory');
+const startGroupNodesTaskFactory = require('./listr/tasks/startGroupNodesTaskFactory');
+const buildServicesTaskFactory = require('./listr/tasks/buildServicesTaskFactory');
+const reindexNodeTaskFactory = require('./listr/tasks/reindexNodeTaskFactory');
 
-import createTenderdashRpcClient from './tenderdash/createTenderdashRpcClient.js';
-import setupLocalPresetTaskFactory from './listr/tasks/setup/setupLocalPresetTaskFactory.js';
-import setupRegularPresetTaskFactory from './listr/tasks/setup/setupRegularPresetTaskFactory.js';
-import stopNodeTaskFactory from './listr/tasks/stopNodeTaskFactory.js';
-import restartNodeTaskFactory from './listr/tasks/restartNodeTaskFactory.js';
-import resetNodeTaskFactory from './listr/tasks/resetNodeTaskFactory.js';
-import configureCoreTaskFactory from './listr/tasks/setup/local/configureCoreTaskFactory.js';
-import configureTenderdashTaskFactory from './listr/tasks/setup/local/configureTenderdashTaskFactory.js';
-import obtainSelfSignedCertificateTaskFactory from './listr/tasks/ssl/selfSigned/obtainSelfSignedCertificateTaskFactory.js';
-import waitForNodeToBeReadyTaskFactory from './listr/tasks/platform/waitForNodeToBeReadyTaskFactory.js';
-import enableCoreQuorumsTaskFactory from './listr/tasks/setup/local/enableCoreQuorumsTaskFactory.js';
-import startGroupNodesTaskFactory from './listr/tasks/startGroupNodesTaskFactory.js';
-import buildServicesTaskFactory from './listr/tasks/buildServicesTaskFactory.js';
-import reindexNodeTaskFactory from './listr/tasks/reindexNodeTaskFactory.js';
+const generateHDPrivateKeys = require('./util/generateHDPrivateKeys');
 
-import updateNodeFactory from './update/updateNodeFactory.js';
-
-import generateHDPrivateKeys from './util/generateHDPrivateKeys.js';
-import getOperatingSystemInfoFactory from './util/getOperatingSystemInfoFactory.js';
-
-import obtainZeroSSLCertificateTaskFactory from './listr/tasks/ssl/zerossl/obtainZeroSSLCertificateTaskFactory.js';
-import obtainLetsEncryptCertificateTaskFactory from './listr/tasks/ssl/letsencrypt/obtainLetsEncryptCertificateTaskFactory.js';
-import VerificationServer from './listr/tasks/ssl/VerificationServer.js';
-import saveCertificateTaskFactory from './listr/tasks/ssl/saveCertificateTask.js';
-
-import createZeroSSLCertificate from './ssl/zerossl/createZeroSSLCertificate.js';
-import verifyDomain from './ssl/zerossl/verifyDomain.js';
-import downloadCertificate from './ssl/zerossl/downloadCertificate.js';
-import getCertificate from './ssl/zerossl/getCertificate.js';
-import listCertificates from './ssl/zerossl/listCertificates.js';
-import generateCsr from './ssl/zerossl/generateCsr.js';
-import generateKeyPair from './ssl/generateKeyPair.js';
-import createSelfSignedCertificate from './ssl/selfSigned/createSelfSignedCertificate.js';
-
-import scheduleRenewZeroSslCertificateFactory from './helper/scheduleRenewZeroSslCertificateFactory.js';
-import scheduleRenewLetsEncryptCertificateFactory from './helper/scheduleRenewLetsEncryptCertificateFactory.js';
-import registerMasternodeGuideTaskFactory from './listr/tasks/setup/regular/registerMasternodeGuideTaskFactory.js';
-import configureNodeTaskFactory from './listr/tasks/setup/regular/configureNodeTaskFactory.js';
-import configureSSLCertificateTaskFactory from './listr/tasks/setup/regular/configureSSLCertificateTaskFactory.js';
-import createHttpApiServerFactory from './helper/api/createHttpApiServerFactory.js';
-import resolveDockerSocketPath from './docker/resolveDockerSocketPath.js';
-import HomeDir from './config/HomeDir.js';
-import getBaseConfigFactory from '../configs/defaults/getBaseConfigFactory.js';
-import getLocalConfigFactory from '../configs/defaults/getLocalConfigFactory.js';
-import getTestnetConfigFactory from '../configs/defaults/getTestnetConfigFactory.js';
-import getMainnetConfigFactory from '../configs/defaults/getMainnetConfigFactory.js';
-import getConfigFileMigrationsFactory from '../configs/getConfigFileMigrationsFactory.js';
-import assertLocalServicesRunningFactory from './test/asserts/assertLocalServicesRunningFactory.js';
-import assertServiceRunningFactory from './test/asserts/assertServiceRunningFactory.js';
-import generateEnvsFactory from './config/generateEnvsFactory.js';
-import getConfigProfilesFactory from './config/getConfigProfilesFactory.js';
-import createIpAndPortsFormFactory from './listr/prompts/createIpAndPortsForm.js';
-import registerMasternodeWithCoreWalletFactory from './listr/tasks/setup/regular/registerMasternode/registerMasternodeWithCoreWallet.js';
-import registerMasternodeWithDMTFactory from './listr/tasks/setup/regular/registerMasternode/registerMasternodeWithDMT.js';
-import writeConfigTemplatesFactory from './templates/writeConfigTemplatesFactory.js';
-import importCoreDataTaskFactory from './listr/tasks/setup/regular/importCoreDataTaskFactory.js';
-import verifySystemRequirementsTaskFactory
-  from './listr/tasks/setup/regular/verifySystemRequirementsTaskFactory.js';
-import collectSamplesTaskFactory from './listr/tasks/doctor/collectSamplesTaskFactory.js';
-import verifySystemRequirementsFactory from './doctor/verifySystemRequirementsFactory.js';
-import validateZeroSslCertificateFactory from './ssl/zerossl/validateZeroSslCertificateFactory.js';
-import validateLetsEncryptCertificateFactory from './ssl/letsencrypt/validateLetsEncryptCertificateFactory.js';
-
-/**
- * @param {Object} [options]
- * @returns {Promise<AwilixContainer<any>>}
- */
-export default async function createDIContainer(options = {}) {
+async function createDIContainer() {
   const container = createAwilixContainer({
     injectionMode: InjectionMode.CLASSIC,
   });
@@ -144,43 +77,13 @@ export default async function createDIContainer(options = {}) {
    * Config
    */
   container.register({
-    // TODO: It creates a directory on the disk when we create DI container. Doesn't smell good
-    homeDir: asFunction(() => (
-      HomeDir.createWithPathOrDefault(options.DASHMATE_HOME_DIR)
-    )).singleton(),
-    getServiceList: asFunction(getServiceListFactory).singleton(),
+    ensureHomeDir: asFunction(ensureHomeDirFactory).singleton(),
     configFileRepository: asClass(ConfigFileJsonRepository).singleton(),
-    getBaseConfig: asFunction(getBaseConfigFactory).singleton(),
-    getLocalConfig: asFunction(getLocalConfigFactory).singleton(),
-    getTestnetConfig: asFunction(getTestnetConfigFactory).singleton(),
-    getMainnetConfig: asFunction(getMainnetConfigFactory).singleton(),
-    defaultConfigs: asFunction((
-      getBaseConfig,
-      getLocalConfig,
-      getTestnetConfig,
-      getMainnetConfig,
-    ) => new DefaultConfigs([
-      getBaseConfig,
-      getLocalConfig,
-      getTestnetConfig,
-      getMainnetConfig,
-    ])).singleton(),
-    createConfigFile: asFunction(createConfigFileFactory).singleton(),
-    getConfigFileMigrations: asFunction(getConfigFileMigrationsFactory).singleton(),
-    migrateConfigFile: asFunction(migrateConfigFileFactory).singleton(),
-    isHelper: asValue(process.env.DASHMATE_HELPER === '1'),
-    getConnectionHost: asFunction(getConnectionHostFactory).singleton(),
-    generateEnvs: asFunction(generateEnvsFactory).singleton(),
-    getConfigProfiles: asFunction(getConfigProfilesFactory).singleton(),
-    ensureFileMountExists: asFunction(ensureFileMountExistsFactory).singleton(),
+    systemConfigs: asValue(systemConfigs),
+    createSystemConfigs: asFunction(createSystemConfigsFactory).singleton(),
+    isSystemConfig: asFunction(isSystemConfigFactory).singleton(),
+    migrateConfigFile: asValue(migrateConfigFile),
     // `configFile` and `config` are registering on command init
-  });
-
-  /**
-   * Update
-   */
-  container.register({
-    updateNode: asFunction(updateNodeFactory).singleton(),
   });
 
   /**
@@ -188,50 +91,22 @@ export default async function createDIContainer(options = {}) {
    */
   container.register({
     generateHDPrivateKeys: asValue(generateHDPrivateKeys),
-    getOperatingSystemInfo: asFunction(getOperatingSystemInfoFactory),
   });
 
   /**
    * Templates
    */
   container.register({
-    renderTemplate: asFunction(renderTemplateFactory).singleton(),
     renderServiceTemplates: asFunction(renderServiceTemplatesFactory).singleton(),
     writeServiceConfigs: asFunction(writeServiceConfigsFactory).singleton(),
-    writeConfigTemplates: asFunction(writeConfigTemplatesFactory).singleton(),
-  });
-
-  /**
-   * SSL
-   */
-  container.register({
-    createZeroSSLCertificate: asValue(createZeroSSLCertificate),
-    generateCsr: asValue(generateCsr),
-    generateKeyPair: asValue(generateKeyPair),
-    verifyDomain: asValue(verifyDomain),
-    downloadCertificate: asValue(downloadCertificate),
-    getCertificate: asValue(getCertificate),
-    listCertificates: asValue(listCertificates),
-    cancelCertificate: asValue(cancelCertificate),
-    createSelfSignedCertificate: asValue(createSelfSignedCertificate),
-    verificationServer: asClass(VerificationServer).singleton(),
   });
 
   /**
    * Docker
    */
-
-  const dockerOptions = {};
-  try {
-    dockerOptions.socketPath = await resolveDockerSocketPath();
-  } catch (e) {
-    // Here we skip possible error which is happening if docker is not installed or not running
-    // It will be handled in the logic below
-  }
-
   container.register({
     docker: asFunction(() => (
-      new Docker(dockerOptions)
+      new Docker()
     )).singleton(),
     dockerCompose: asClass(DockerCompose).singleton(),
     startedContainers: asFunction(() => (
@@ -273,17 +148,11 @@ export default async function createDIContainer(options = {}) {
   });
 
   /**
-   * Tenderdash
+   * Tendergobyte
    */
   container.register({
-    createTenderdashRpcClient: asValue(createTenderdashRpcClient),
-  });
-
-  /**
-   * Prompts
-   */
-  container.register({
-    createIpAndPortsForm: asFunction(createIpAndPortsFormFactory).singleton(),
+    createTendergobyteRpcClient: asValue(createTendergobyteRpcClient),
+    initializeTendergobyteNode: asFunction(initializeTendergobyteNodeFactory).singleton(),
   });
 
   /**
@@ -294,6 +163,8 @@ export default async function createDIContainer(options = {}) {
     startGroupNodesTask: asFunction(startGroupNodesTaskFactory).singleton(),
     generateToAddressTask: asFunction(generateToAddressTaskFactory).singleton(),
     registerMasternodeTask: asFunction(registerMasternodeTaskFactory).singleton(),
+    featureFlagTask: asFunction(featureFlagTaskFactory).singleton(),
+    tendergobyteInitTask: asFunction(tendergobyteInitTaskFactory).singleton(),
     startNodeTask: asFunction(startNodeTaskFactory).singleton(),
     stopNodeTask: asFunction(stopNodeTaskFactory).singleton(),
     restartNodeTask: asFunction(restartNodeTaskFactory).singleton(),
@@ -301,76 +172,14 @@ export default async function createDIContainer(options = {}) {
     setupLocalPresetTask: asFunction(setupLocalPresetTaskFactory).singleton(),
     setupRegularPresetTask: asFunction(setupRegularPresetTaskFactory).singleton(),
     configureCoreTask: asFunction(configureCoreTaskFactory).singleton(),
-    configureTenderdashTask: asFunction(configureTenderdashTaskFactory).singleton(),
+    configureTendergobyteTask: asFunction(configureTendergobyteTaskFactory).singleton(),
+    outputStatusOverview: asFunction(outputStatusOverviewFactory),
     waitForNodeToBeReadyTask: asFunction(waitForNodeToBeReadyTaskFactory).singleton(),
     enableCoreQuorumsTask: asFunction(enableCoreQuorumsTaskFactory).singleton(),
-    registerMasternodeGuideTask: asFunction(registerMasternodeGuideTaskFactory).singleton(),
-    obtainZeroSSLCertificateTask: asFunction(obtainZeroSSLCertificateTaskFactory).singleton(),
-    cleanupZeroSSLCertificatesTask: asFunction(cleanupZeroSSLCertificatesTaskFactory).singleton(),
-    obtainSelfSignedCertificateTask: asFunction(obtainSelfSignedCertificateTaskFactory).singleton(),
-    obtainLetsEncryptCertificateTask: asFunction(obtainLetsEncryptCertificateTaskFactory)
-      .singleton(),
-    saveCertificateTask: asFunction(saveCertificateTaskFactory),
     reindexNodeTask: asFunction(reindexNodeTaskFactory).singleton(),
-    getCoreScope: asFunction(getCoreScopeFactory).singleton(),
-    getMasternodeScope: asFunction(getMasternodeScopeFactory).singleton(),
-    getPlatformScope: asFunction(getPlatformScopeFactory).singleton(),
-    getOverviewScope: asFunction(getOverviewScopeFactory).singleton(),
-    getServicesScope: asFunction(getServicesScopeFactory).singleton(),
-    getHostScope: asFunction(getHostScopeFactory).singleton(),
-    configureNodeTask: asFunction(configureNodeTaskFactory).singleton(),
-    configureSSLCertificateTask: asFunction(configureSSLCertificateTaskFactory).singleton(),
-    registerMasternodeWithCoreWallet: asFunction(registerMasternodeWithCoreWalletFactory)
-      .singleton(),
-    registerMasternodeWithDMT: asFunction(registerMasternodeWithDMTFactory)
-      .singleton(),
-    importCoreDataTask: asFunction(importCoreDataTaskFactory).singleton(),
-    verifySystemRequirementsTask: asFunction(verifySystemRequirementsTaskFactory)
-      .singleton(),
-    collectSamplesTask: asFunction(collectSamplesTaskFactory).singleton(),
-  });
-
-  /**
-   * SSL
-   */
-  container.register({
-    validateZeroSslCertificate: asFunction(validateZeroSslCertificateFactory).singleton(),
-    validateLetsEncryptCertificate: asFunction(validateLetsEncryptCertificateFactory).singleton(),
-    getCertificate: asValue(getCertificate),
-  });
-
-  /**
-   * Doctor
-   */
-  container.register({
-    verifySystemRequirements: asFunction(verifySystemRequirementsFactory),
-    analyseSamples: asFunction(analyseSamplesFactory).singleton(),
-    analyseSystemResources: asFunction(analyseSystemResourcesFactory).singleton(),
-    analyseServiceContainers: asFunction(analyseServiceContainersFactory).singleton(),
-    analyseConfig: asFunction(analyseConfigFactory).singleton(),
-    analyseCore: asFunction(analyseCoreFactory).singleton(),
-    analysePlatform: asFunction(analysePlatformFactory).singleton(),
-    unarchiveSamples: asFunction(unarchiveSamplesFactory).singleton(),
-    archiveSamples: asValue(archiveSamples),
-  });
-
-  /**
-   * Helper
-   */
-  container.register({
-    scheduleRenewZeroSslCertificate: asFunction(scheduleRenewZeroSslCertificateFactory).singleton(),
-    scheduleRenewLetsEncryptCertificate: asFunction(scheduleRenewLetsEncryptCertificateFactory)
-      .singleton(),
-    createHttpApiServer: asFunction(createHttpApiServerFactory).singleton(),
-  });
-
-  /**
-   * Tests
-   */
-  container.register({
-    assertLocalServicesRunning: asFunction(assertLocalServicesRunningFactory).singleton(),
-    assertServiceRunning: asFunction(assertServiceRunningFactory).singleton(),
   });
 
   return container;
 }
+
+module.exports = createDIContainer;

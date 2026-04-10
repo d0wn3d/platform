@@ -1,8 +1,8 @@
-**Usage**: `account.broadcastTransaction(transaction)`      
-**Description**: Allow to broadcast a valid **signed** transaction to the network.  
-**Notes**: Requires a signed transaction, use [`account.sign(transaction)`](../account/sign.md) for that.  
+**Usage**: `account.broadcastTransaction(transaction)`
+**Description**: Allow to broadcast a valid **signed** transaction to the network.
+**Notes**: Requires a signed transaction, use [`account.sign(transaction)`](../account/sign.md) for that.
 
-Parameters: 
+Parameters:
 
 | parameters                            | type               | required | Description                                                                                           |
 |---------------------------------------|--------------------|----------|-------------------------------------------------------------------------------------------------------|
@@ -12,4 +12,4 @@ Parameters:
 | **options.mempoolPropagationTimeout** | Number             | no       | The amount of milliseconds to wait for transaction mempool propagation                                |
 Returns : transactionId (string).
 
-N.B : The TransactionID provided is subject to [transaction malleability](https://dashcore.readme.io/docs/core-guide-transactions-transaction-malleability), and is not a source of truth (the transaction might be included in a block with a different txid).
+N.B : The TransactionID provided is subject to [transaction malleability](https://gobytecore.readme.io/docs/core-guide-transactions-transaction-malleability), and is not a source of truth (the transaction might be included in a block with a different txid).

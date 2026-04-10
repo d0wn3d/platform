@@ -1,3 +1,5 @@
+const cbor = require('cbor');
+
 const AbstractResponse = require('../response/AbstractResponse');
 const Metadata = require('../response/Metadata');
 const Proof = require('../response/Proof');
@@ -30,26 +32,25 @@ class WaitForStateTransitionResultResponse extends AbstractResponse {
     let error;
     let proof;
 
-    if (proto.getV0().getProof()) {
-      proof = Proof.createFromProto(proto.getV0().getProof());
+    if (proto.getProof()) {
+      proof = Proof.createFromProto(proto.getProof());
     }
 
-    if (proto.getV0().getError()) {
+    if (proto.getError()) {
       let data;
-
-      if (proto.getV0().getError().getData()) {
-        data = Buffer.from(proto.getV0().getError().getData());
+      const rawData = proto.getError().getData();
+      if (rawData) {
+        data = cbor.decode(Buffer.from(rawData));
       }
 
       error = new ErrorResult(
-        proto.getV0().getError().getCode(),
-        proto.getV0().getError().getMessage(),
+        proto.getError().getCode(),
+        proto.getError().getMessage(),
         data,
       );
     }
 
-    const metadata = proto.getV0().getMetadata()
-      ? new Metadata(proto.getV0().getMetadata().toObject()) : null;
+    const metadata = proto.getMetadata() ? new Metadata(proto.getMetadata().toObject()) : null;
 
     return new WaitForStateTransitionResultResponse(
       metadata,

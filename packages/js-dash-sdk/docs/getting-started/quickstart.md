@@ -1,25 +1,25 @@
 # Quick start
 
-In order to use this library, you will need to add our [NPM package](https://www.npmjs.com/dash) to your project.
+In order to use this library, you will need to add our [NPM package](https://www.npmjs.com/gobyte) to your project.
 
 Having [NodeJS](https://nodejs.org/) installed, just type :
 
 ```bash
-npm install dash
+npm install gobyte
 ```
 
 ## Initialization
 
-Let's create a Dash SDK client instance specifying both our mnemonic and the schema we wish to work with.
+Let's create a GoByte SDK client instance specifying both our mnemonic and the schema we wish to work with.
 
 ```js
-const Dash = require('dash');
+const GoByte = require('gobyte');
 const opts = {
   wallet: {
     mnemonic: "arena light cheap control apple buffalo indicate rare motor valid accident isolate",
   },
 };
-const client = new Dash.Client(opts);
+const client = new GoByte.Client(opts);
 client.wallet.getAccount().then(async (account) => {
   // Do something
 })
@@ -41,6 +41,6 @@ client.wallet.getAccount().then(async (account) => {
 });
 ```
 
-## Interact with Dash Platform
+## Interact with GoByte Platform
 
-See the [Tutorial section](https://dashplatform.readme.io/docs/tutorials-introduction) of the Dash Platform documentation for examples.
+See the [Tutorial section](https://gobyteplatform.readme.io/docs/tutorials-introduction) of the GoByte Platform documentation for examples.

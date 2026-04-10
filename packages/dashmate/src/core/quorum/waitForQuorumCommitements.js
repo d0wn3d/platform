@@ -1,5 +1,6 @@
-import { QUORUM_TYPES } from '../../constants.js';
-import wait from '../../util/wait.js';
+const wait = require('../../util/wait');
+
+const { QUORUM_TYPES } = require('../../constants');
 
 /**
  *
@@ -34,7 +35,7 @@ async function checkDKGSessionCommitments(quorumHash, rpcClients) {
  * @param {number} [waitBeforeRetry]
  * @return {Promise<void>}
  */
-export default async function waitForQuorumCommitments(
+async function waitForQuorumCommitments(
   rpcClients,
   quorumHash,
   timeout = 60000,
@@ -53,3 +54,5 @@ export default async function waitForQuorumCommitments(
     }
   }
 }
+
+module.exports = waitForQuorumCommitments;

@@ -1,5 +1,4 @@
 const EventEmitter = require('events');
-const logger = require('../../logger');
 
 const TX_QUERY = 'tm.event = \'Tx\'';
 const NEW_BLOCK_QUERY = 'tm.event = \'NewBlock\'';
@@ -9,16 +8,11 @@ const EVENTS = {
 
 class BlockchainListener extends EventEmitter {
   /**
-   * @param {WsClient} tenderdashWsClient
+   * @param {WsClient} tendergobyteWsClient
    */
-  constructor(tenderdashWsClient) {
+  constructor(tendergobyteWsClient) {
     super();
-
-    this.wsClient = tenderdashWsClient;
-
-    this.processLogger = logger.child({
-      process: 'BlockchainListener',
-    });
+    this.wsClient = tendergobyteWsClient;
   }
 
   /**
@@ -36,6 +30,7 @@ class BlockchainListener extends EventEmitter {
    */
   start() {
     // Emit transaction results
+    this.wsClient.subscribe(TX_QUERY);
     this.wsClient.on(TX_QUERY, (message) => {
       const [hashString] = (message.events || []).map((event) => {
         const hashAttribute = event.attributes.find((attribute) => attribute.key === 'hash');
@@ -51,31 +46,12 @@ class BlockchainListener extends EventEmitter {
         return;
       }
 
-      this.processLogger.trace(`Received transaction result for ${hashString}`);
-
       this.emit(BlockchainListener.getTransactionEventName(hashString), message);
     });
 
     // Emit blocks and contained transactions
-    this.wsClient.on(NEW_BLOCK_QUERY, (message) => {
-      this.processLogger.trace('Received new platform block');
-
-      this.emit(EVENTS.NEW_BLOCK, message);
-    });
-
-    this.wsClient.on('connect', () => {
-      this.#subscribe();
-    });
-
-    if (this.wsClient.isConnected) {
-      this.#subscribe();
-    }
-  }
-
-  #subscribe() {
-    this.wsClient.subscribe(TX_QUERY);
     this.wsClient.subscribe(NEW_BLOCK_QUERY);
-    this.processLogger.debug('Subscribed to platform blockchain events');
+    this.wsClient.on(NEW_BLOCK_QUERY, (message) => this.emit(EVENTS.NEW_BLOCK, message));
   }
 }
 

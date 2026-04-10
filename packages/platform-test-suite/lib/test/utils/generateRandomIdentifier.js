@@ -1,15 +1,14 @@
 const crypto = require('crypto');
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
-const { Platform } = Dash;
+const { PlatformProtocol: { Identifier } } = GoByte;
 
 /**
  * Generate random identity ID
  *
  * @return {Identifier}
  */
-async function generateRandomIdentifier() {
-  const { Identifier } = await Platform.initializeDppModule();
+function generateRandomIdentifier() {
   return new Identifier(crypto.randomBytes(32));
 }
 

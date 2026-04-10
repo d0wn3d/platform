@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class GroupIsNotPresentError extends AbstractError {
+class GroupIsNotPresentError extends AbstractError {
   /**
    * @param {string} groupName
    */
@@ -17,3 +17,5 @@ export default class GroupIsNotPresentError extends AbstractError {
     return this.groupName;
   }
 }
+
+module.exports = GroupIsNotPresentError;

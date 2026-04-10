@@ -1,6 +1,6 @@
 const {
   BloomFilter, Address, MerkleBlock, Transaction, InstantLock,
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 const { BLOOM_FALSE_POSITIVE_RATE } = require('../../../CONSTANTS');
 
 /**
@@ -46,7 +46,7 @@ const filterTransactionsForAddresses = (transactions, addresses, network = 'live
 
 /**
  * @private
- * @param {proto.org.dash.platform.dapi.v0.RawTransactions} rawTransactions
+ * @param {proto.org.gobyte.platform.dapi.v0.RawTransactions} rawTransactions
  * @param {string[]} addresses
  * @param {string} network
  * @returns {Transaction[]} transactions
@@ -79,19 +79,12 @@ const getAddressesToSync = (keyChainStore) => keyChainStore.getKeyChains()
 
 /**
  * @private
- * @param {proto.org.dash.platform.dapi.v0.InstantSendLockMessages} rawInstantLocks
+ * @param {proto.org.gobyte.platform.dapi.v0.InstantSendLockMessages} rawInstantLocks
  * @returns {InstantLock[]} instantLocks
  */
 const parseRawInstantLocks = (rawInstantLocks) => rawInstantLocks
   .getMessagesList()
-  .map((instantSendLock) => {
-    try {
-      return new InstantLock(Buffer.from(instantSendLock));
-    } catch (e) {
-      return null;
-    }
-  })
-  .filter(Boolean);
+  .map((instantSendLock) => new InstantLock(Buffer.from(instantSendLock)));
 
 /**
  * @param merkleBlock

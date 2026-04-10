@@ -1,7 +1,9 @@
 # Consolidate package docs into one folder for building documentation
 cp -r ./packages/js-dapi-client/docs/ ./docs/DAPI-Client
 mv ./docs/DAPI-Client/_sidebar.md ./docs/DAPI-Client/Overview.md
-cp -r ./packages/js-dash-sdk/docs/ ./docs/SDK
+cp -r ./packages/js-dpp/docs/ ./docs/GoByte-Platform-Protocol
+mv ./docs/GoByte-Platform-Protocol/_sidebar.md ./docs/GoByte-Platform-Protocol/Overview.md
+cp -r ./packages/js-gobyte-sdk/docs/ ./docs/SDK
 mv ./docs/SDK/_sidebar.md ./docs/SDK/Overview.md
 # Exclude folder with empty documents
 rm -r ./docs/SDK/walkthroughs

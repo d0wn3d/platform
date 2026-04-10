@@ -1,4 +1,4 @@
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 const { expect } = require('chai');
 const Wallet = require('../Wallet');
 const fromHDPublicKey = require('./fromHDPublicKey');
@@ -29,11 +29,11 @@ describe('Wallet - HDPublicKey', function suite() {
     expect(mockOpts1.walletType).to.equal(WALLET_TYPES.HDPUBLIC);
     expect(mockOpts1.mnemonic).to.equal(null);
     expect(mockOpts1.HDPublicKey.toString()).to.equal(gatherTestnet.external.hdpubkey);
-    expect(new Dashcore.HDPublicKey(mockOpts1.HDPublicKey)).to.equal(mockOpts1.HDPublicKey);
+    expect(new GoBytecore.HDPublicKey(mockOpts1.HDPublicKey)).to.equal(mockOpts1.HDPublicKey);
 
     const keyChain = mockOpts1.keyChainStore.getMasterKeyChain()
     expect(keyChain.rootKeyType).to.equal('HDPublicKey');
-    expect(keyChain.rootKey).to.deep.equal(Dashcore.HDPublicKey(gatherTestnet.external.hdpubkey));
+    expect(keyChain.rootKey).to.deep.equal(GoBytecore.HDPublicKey(gatherTestnet.external.hdpubkey));
   });
   it('should work from a HDPubKey', () => {
     const wallet1 = new Wallet(
@@ -45,7 +45,7 @@ describe('Wallet - HDPublicKey', function suite() {
 
     expect(wallet1.plugins).to.be.deep.equal({});
     expect(wallet1.accounts).to.be.deep.equal([]);
-    expect(wallet1.network).to.be.deep.equal(Dashcore.Networks.testnet.toString());
+    expect(wallet1.network).to.be.deep.equal(GoBytecore.Networks.testnet.toString());
 
     const keyChain = wallet1.keyChainStore.getMasterKeyChain()
     expect(keyChain.rootKeyType).to.be.deep.equal('HDPublicKey');

@@ -1,4 +1,4 @@
-const { BlockHeader } = require('@dashevo/dashcore-lib');
+const { BlockHeader } = require('@gobyteevo/gobytecore-lib');
 
 const getHistoricalBlockHeadersIteratorFactory = require('../../../lib/grpcServer/handlers/blockheaders-stream/getHistoricalBlockHeadersIteratorFactory');
 

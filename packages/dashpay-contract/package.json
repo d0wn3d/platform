@@ -1,7 +1,7 @@
 {
-  "name": "@dashevo/dashpay-contract",
-  "version": "3.1.0-dev.1",
-  "description": "Reference contract of the DashPay DPA on Dash Evolution",
+  "name": "@gobyteevo/gobytepay-contract",
+  "version": "0.23.2",
+  "description": "Reference contract of the GoBytePay DPA on GoByte Evolution",
   "scripts": {
     "lint": "eslint .",
     "test": "yarn run test:unit",
@@ -9,28 +9,30 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dashevo/dashpay-contract.git"
+    "url": "git+https://github.com/gobyteevo/gobytepay-contract.git"
   },
-  "author": "Dash Core Team",
+  "author": "GoByte Core Team",
   "contributors": [
     {
       "name": "Alex Werner",
-      "email": "alex@dash.org",
+      "email": "alex@gobyte.org",
       "url": "https://github.com/alex-werner"
     }
   ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/dashevo/dashpay-contract/issues"
+    "url": "https://github.com/gobyteevo/gobytepay-contract/issues"
   },
-  "homepage": "https://github.com/dashevo/dashpay-contract#readme",
+  "homepage": "https://github.com/gobyteevo/gobytepay-contract#readme",
   "devDependencies": {
-    "@dashevo/wasm-dpp": "workspace:*",
-    "chai": "^4.3.10",
+    "@gobyteevo/dpp": "workspace:*",
+    "chai": "^4.3.4",
     "dirty-chai": "^2.0.1",
-    "eslint": "^9.18.0",
-    "mocha": "^11.1.0",
-    "sinon": "^18.0.1",
+    "eslint": "^7.32.0",
+    "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-plugin-import": "^2.24.2",
+    "mocha": "^9.1.2",
+    "sinon": "^11.1.2",
     "sinon-chai": "^3.7.0"
   }
 }

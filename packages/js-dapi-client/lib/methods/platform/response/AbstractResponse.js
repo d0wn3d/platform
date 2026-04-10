@@ -32,17 +32,18 @@ class AbstractResponse {
   /**
    *
    * @param proto
+   *
    * @returns{{metadata: Metadata, proof: Proof|undefined}}
    * @throws {InvalidResponseError}
    */
   static createMetadataAndProofFromProto(proto) {
-    const metadata = proto.getV0().getMetadata();
+    const metadata = proto.getMetadata();
 
     if (metadata === undefined) {
       throw new InvalidResponseError('Metadata is not defined');
     }
 
-    const rawProof = proto.getV0().getProof();
+    const rawProof = proto.getProof();
 
     let proof;
     if (rawProof) {
@@ -50,12 +51,7 @@ class AbstractResponse {
     }
 
     return {
-      metadata: new Metadata({
-        height: metadata.getHeight(),
-        coreChainLockedHeight: metadata.getCoreChainLockedHeight(),
-        timeMs: metadata.getTimeMs(),
-        protocolVersion: metadata.getProtocolVersion(),
-      }),
+      metadata: new Metadata(metadata.toObject()),
       proof,
     };
   }

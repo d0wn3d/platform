@@ -1,4 +1,4 @@
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 /**
  * @param {BloomFilterEmitterCollection} bloomFilterEmitterCollection

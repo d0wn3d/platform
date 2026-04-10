@@ -1,17 +1,17 @@
-**Usage**: `storage.updateTransaction(transaction)`      
-**Description**: Internally, this is mostly called to update the information of a transaction in the store. Works mostly more as an replace than an update.   
+**Usage**: `storage.updateTransaction(transaction)`
+**Description**: Internally, this is mostly called to update the information of a transaction in the store. Works mostly more as an replace than an update.
 
-Parameters: 
+Parameters:
 
-| parameters             | type              | required       | Description                                               |  
+| parameters             | type              | required       | Description                                               |
 |------------------------|-------------------|----------------| ----------------------------------------------------------|
 | **transaction**        | Transaction       | yes            | The Transaction to update (uses tx.hash as key)           |
 
 Returns : Boolean.
 
-Example: 
+Example:
 ```js
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 const transaction = new Transaction({
      hash: '9b4a34096f2270f70d8e0ba91094eb37535349f80874f8440e74c0567ef82680',
      version: 3,
@@ -35,3 +35,4 @@ const transaction = new Transaction({
 
 storage.updateTransaction(transaction);
 ```
+

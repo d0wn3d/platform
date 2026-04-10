@@ -1,6 +1,6 @@
 const X11 = require('wasm-x11-hash');
-const { BlockHeader, configure } = require('@dashevo/dashcore-lib');
-const { genesis } = require('@dashevo/dash-spv');
+const { BlockHeader, configure } = require('@gobyteevo/gobytecore-lib');
+const { genesis } = require('@gobyteevo/gobyte-spv');
 
 const getRoot = (network) => {
   switch (network) {
@@ -24,7 +24,7 @@ let x11;
 const mockHeadersChain = async (network, length, root) => {
   if (!x11) {
     x11 = await X11();
-    // Configure Dashcore lib to operate with wasm x11
+    // Configure GoBytecore lib to operate with wasm x11
     configure({
       x11hash: x11,
     });

@@ -3,7 +3,7 @@ const {
     GetBlockRequest,
     CorePromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 /**
  * @param {GrpcTransport} grpcTransport
@@ -12,6 +12,7 @@ const {
 function getBlockByHashFactory(grpcTransport) {
   /**
    * Get block by hash
+   *
    * @typedef {getBlockByHash}
    * @param {string} hash
    * @param {DAPIClientOptions} [options]

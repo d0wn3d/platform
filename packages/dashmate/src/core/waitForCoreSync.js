@@ -1,4 +1,4 @@
-import wait from '../util/wait.js';
+const wait = require('../util/wait');
 
 /**
  * Wait Core to be synced
@@ -8,7 +8,7 @@ import wait from '../util/wait.js';
  * @param {function(progress: {percent: number, blocks: number, headers: number})} progressCallback
  * @return {Promise<void>}
  */
-export default async function waitForCoreSync(coreService, progressCallback = () => {}) {
+async function waitForCoreSync(coreService, progressCallback = () => {}) {
   let isSynced = false;
   let isBlockchainSynced = false;
   let verificationProgress = 0.0;
@@ -30,3 +30,5 @@ export default async function waitForCoreSync(coreService, progressCallback = ()
     }
   } while (!isSynced || !isBlockchainSynced);
 }
+
+module.exports = waitForCoreSync;

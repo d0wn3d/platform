@@ -2,7 +2,7 @@ const { expect } = require('chai');
 
 const DAPIClientTransport = require('../DAPIClientTransport');
 
-const getBlockchainStatus = require('../../FixtureTransport/methods/getBlockchainStatus');
+const getStatus = require('../../FixtureTransport/methods/getStatus');
 
 describe('transports - DAPIClientTransport - .getBestBlockHeight', function suite() {
   let fixture;
@@ -10,11 +10,11 @@ describe('transports - DAPIClientTransport - .getBestBlockHeight', function suit
   let clientMock;
 
   beforeEach(() => {
-    fixture = getBlockchainStatus();
+    fixture = getStatus();
 
     clientMock = {
       core: {
-        getBestBlockHeight: () => 1,
+        getStatus: () => fixture,
       }
     }
 
@@ -28,6 +28,6 @@ describe('transports - DAPIClientTransport - .getBestBlockHeight', function suit
   it('should work', async () => {
     const res = await transport.getBestBlockHeight();
 
-    expect(res).to.deep.equal(1);
+    expect(res).to.deep.equal(fixture.blocks);
   });
 });

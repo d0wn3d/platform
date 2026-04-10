@@ -4,14 +4,12 @@ const BlockHeadersProvider = require('../../../lib/BlockHeadersProvider/BlockHea
 const BlockHeadersWithChainLocksStreamMock = require('../../../lib/test/mocks/BlockHeadersWithChainLocksStreamMock');
 const mockHeadersChain = require('../../../lib/test/mocks/mockHeadersChain');
 
-describe('BlockHeadersProvider - integration', function describe() {
-  this.timeout(6000);
-
+describe('BlockHeadersProvider - integration', () => {
   let blockHeadersProvider;
   let historicalStreams = [];
   let continuousStream;
 
-  const createBlockHeadersProvider = async (sinon, opts = {}) => {
+  const createBlockHeadersProvider = (sinon, opts = {}) => {
     historicalStreams = [];
     continuousStream = null;
 
@@ -39,14 +37,13 @@ describe('BlockHeadersProvider - integration', function describe() {
         count: 0,
       }),
     );
-    await blockHeadersProvider.initializeChainWith([], 0);
   };
 
   // Start from height bigger than the first block
   // because we need to make sure that spv chain could bootstrap itself
   // from any header
   const fromBlockHeight = 10;
-  const numHeaders = 100;
+  const numHeaders = 500;
   const newHeadersAmount = 2;
   const numStreams = 5;
   const historicalHeadersAmount = numHeaders - newHeadersAmount;
@@ -60,7 +57,7 @@ describe('BlockHeadersProvider - integration', function describe() {
   before(async function () {
     headers = await mockHeadersChain('testnet', numHeaders);
 
-    await createBlockHeadersProvider(this.sinon, {
+    createBlockHeadersProvider(this.sinon, {
       targetBatchSize: historicalBatchSize,
     });
   });

@@ -1,4 +1,4 @@
-import { Wallet } from '@dashevo/wallet-lib';
+const { Wallet } = require('@gobyteevo/wallet-lib');
 
 /**
  * Get identity HDPrivateKey for network
@@ -13,7 +13,7 @@ import { Wallet } from '@dashevo/wallet-lib';
  *   derivedPrivateKeys: HDPrivateKey[],
  * }>}
  */
-export default async function generateHDPrivateKeys(network, keyIndexes = [0]) {
+async function generateHDPrivateKeys(network, keyIndexes = [0]) {
   const wallet = new Wallet({ network, offlineMode: true });
   const account = await wallet.getAccount();
 
@@ -33,3 +33,5 @@ export default async function generateHDPrivateKeys(network, keyIndexes = [0]) {
     derivedPrivateKeys,
   };
 }
+
+module.exports = generateHDPrivateKeys;

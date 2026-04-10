@@ -5,32 +5,35 @@ const DAPIAddressHostMissingError = require(
 
 describe('DAPIAddress', () => {
   let host;
-  let port;
+  let httpPort;
+  let grpcPort;
 
   beforeEach(() => {
     host = '127.0.0.1';
-    port = DAPIAddress.DEFAULT_PORT + 1;
+    httpPort = DAPIAddress.DEFAULT_HTTP_PORT + 1;
+    grpcPort = DAPIAddress.DEFAULT_GRPC_PORT + 1;
   });
 
   describe('#constructor', () => {
     it('should construct DAPIAddress from string with host and both ports', () => {
-      const dapiAddress = new DAPIAddress(`${host}:${port}:no-ssl`);
+      const dapiAddress = new DAPIAddress(`${host}:${httpPort}:${grpcPort}`);
 
       expect(dapiAddress).to.be.an.instanceOf(DAPIAddress);
       expect(dapiAddress.host).to.equal(host);
-      expect(dapiAddress.port).to.equal(port);
+      expect(dapiAddress.httpPort).to.equal(httpPort);
+      expect(dapiAddress.grpcPort).to.equal(grpcPort);
       expect(dapiAddress.proRegTxHash).to.be.undefined();
       expect(dapiAddress.banCount).to.equal(0);
       expect(dapiAddress.banStartTime).to.be.undefined();
-      expect(dapiAddress.protocol).to.equal('http');
     });
 
     it('should construct DAPIAddress from string with host and HTTP port', () => {
-      const dapiAddress = new DAPIAddress(`${host}:${port}`);
+      const dapiAddress = new DAPIAddress(`${host}:${httpPort}`);
 
       expect(dapiAddress).to.be.an.instanceOf(DAPIAddress);
       expect(dapiAddress.host).to.equal(host);
-      expect(dapiAddress.port).to.equal(port);
+      expect(dapiAddress.httpPort).to.equal(httpPort);
+      expect(dapiAddress.grpcPort).to.equal(DAPIAddress.DEFAULT_GRPC_PORT);
       expect(dapiAddress.proRegTxHash).to.be.undefined();
       expect(dapiAddress.banCount).to.equal(0);
       expect(dapiAddress.banStartTime).to.be.undefined();
@@ -52,7 +55,9 @@ describe('DAPIAddress', () => {
 
       expect(dapiAddress).to.be.an.instanceOf(DAPIAddress);
       expect(dapiAddress.host).to.equal(host);
-      expect(dapiAddress.port).to.equal(DAPIAddress.DEFAULT_PORT);
+      expect(dapiAddress.httpPort).to.equal(DAPIAddress.DEFAULT_HTTP_PORT);
+      expect(dapiAddress.grpcPort).to.equal(DAPIAddress.DEFAULT_GRPC_PORT);
+      expect(dapiAddress.proRegTxHash).to.be.undefined();
       expect(dapiAddress.banCount).to.equal(0);
       expect(dapiAddress.banStartTime).to.be.undefined();
     });
@@ -62,7 +67,8 @@ describe('DAPIAddress', () => {
 
       const dapiAddress = new DAPIAddress({
         host,
-        port,
+        httpPort,
+        grpcPort,
         proRegTxHash,
       });
 
@@ -70,11 +76,10 @@ describe('DAPIAddress', () => {
       expect(dapiAddress.banCount).to.equal(0);
       expect(dapiAddress.banStartTime).to.be.undefined();
       expect(dapiAddress.toJSON()).to.deep.equal({
+        grpcPort,
         host,
-        port,
+        httpPort,
         proRegTxHash,
-        protocol: DAPIAddress.DEFAULT_PROTOCOL,
-        allowSelfSignedCertificate: false,
       });
     });
 
@@ -121,23 +126,43 @@ describe('DAPIAddress', () => {
     });
   });
 
-  describe('#getPort', () => {
-    it('should get port', () => {
+  describe('#getHttpPort', () => {
+    it('should get HTTP port', () => {
       const dapiAddress = new DAPIAddress({
         host,
-        port,
+        httpPort,
       });
 
-      expect(dapiAddress.getPort()).to.equal(port);
+      expect(dapiAddress.getHttpPort()).to.equal(httpPort);
     });
   });
 
-  describe('#setPort', () => {
-    it('should set port', () => {
+  describe('#setHttpPort', () => {
+    it('should set HTTP port', () => {
       const dapiAddress = new DAPIAddress(host);
-      dapiAddress.setPort(port);
+      dapiAddress.setHttpPort(httpPort);
 
-      expect(dapiAddress.getPort()).to.equal(port);
+      expect(dapiAddress.getHttpPort()).to.equal(httpPort);
+    });
+  });
+
+  describe('#getGrpcPort', () => {
+    it('should get GRPC port', () => {
+      const dapiAddress = new DAPIAddress({
+        host,
+        grpcPort,
+      });
+
+      expect(dapiAddress.getGrpcPort()).to.equal(grpcPort);
+    });
+  });
+
+  describe('#setGrpcPort', () => {
+    it('should set GRPC port', () => {
+      const dapiAddress = new DAPIAddress(host);
+      dapiAddress.setGrpcPort(grpcPort);
+
+      expect(dapiAddress.getGrpcPort()).to.equal(grpcPort);
     });
   });
 
@@ -163,17 +188,6 @@ describe('DAPIAddress', () => {
 
       const banStartTime = dapiAddress.getBanStartTime();
       expect(banStartTime).to.equal(now);
-    });
-  });
-
-  describe('#getProtocol', () => {
-    it('should get protocol', () => {
-      const dapiAddress = new DAPIAddress(host);
-
-      dapiAddress.protocol = 'http';
-
-      const protocol = dapiAddress.getProtocol();
-      expect(protocol).to.equal('http');
     });
   });
 
@@ -228,36 +242,15 @@ describe('DAPIAddress', () => {
     });
   });
 
-  describe('#isSelfSigned', () => {
-    it('should return true if address uses self signed certificate', () => {
-      const dapiAddress = new DAPIAddress(host);
-
-      dapiAddress.allowSelfSignedCertificate = true;
-
-      const isSelfSigned = dapiAddress.isSelfSignedCertificateAllowed();
-      expect(isSelfSigned).to.be.true();
-    });
-
-    it('should return true if address doesn\'t use self signed certificate', () => {
-      const dapiAddress = new DAPIAddress(host);
-
-      dapiAddress.allowSelfSignedCertificate = false;
-
-      const isSelfSigned = dapiAddress.isSelfSignedCertificateAllowed();
-      expect(isSelfSigned).to.be.false();
-    });
-  });
-
   describe('#toJSON', () => {
     it('should return RawDAPIAddress', () => {
       const dapiAddress = new DAPIAddress(host);
 
       expect(dapiAddress.toJSON()).to.deep.equal({
         host: dapiAddress.getHost(),
-        port: dapiAddress.getPort(),
+        httpPort: dapiAddress.getHttpPort(),
+        grpcPort: dapiAddress.getGrpcPort(),
         proRegTxHash: dapiAddress.getProRegTxHash(),
-        protocol: DAPIAddress.DEFAULT_PROTOCOL,
-        allowSelfSignedCertificate: false,
       });
     });
   });
@@ -266,8 +259,8 @@ describe('DAPIAddress', () => {
     it('should return a string representation', () => {
       const dapiAddress = new DAPIAddress(host);
 
-      const dapiAddressString = `${dapiAddress.getProtocol()}://${dapiAddress.getHost()}:`
-        + `${dapiAddress.getPort()}`;
+      const dapiAddressString = `${dapiAddress.getHost()}:`
+        + `${dapiAddress.getHttpPort()}:${dapiAddress.getGrpcPort()}`;
 
       expect(`${dapiAddress}`).to.equal(dapiAddressString);
     });

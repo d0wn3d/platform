@@ -1,23 +1,28 @@
 const SATOSHI_MULTIPLIER = 10 ** 8;
 
 /**
- * Convert satoshis to Dash
+ * Convert satoshis to GoByte
  *
  * @param {number} satoshi
  *
  * @returns {number}
  */
-export function toDash(satoshi) {
+function toGoByte(satoshi) {
   return satoshi / SATOSHI_MULTIPLIER;
 }
 
 /**
- * Convert dash to satoshis
+ * Convert gobyte to satoshis
  *
- * @param {number} dash
+ * @param {number} gobyte
  *
  * @return {number}
  */
-export function toSatoshi(dash) {
-  return dash * SATOSHI_MULTIPLIER;
+function toSatoshi(gobyte) {
+  return gobyte * SATOSHI_MULTIPLIER;
 }
+
+module.exports = {
+  toGoByte,
+  toSatoshi,
+};

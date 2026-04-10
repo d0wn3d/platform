@@ -1,4 +1,4 @@
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 const { expect } = require('chai');
 const DerivableKeyChain = require('./DerivableKeyChain');
 const { mnemonicToHDPrivateKey } = require('../../utils/mnemonic');
@@ -28,7 +28,7 @@ describe('DerivableKeyChain', function suite() {
   it('should generate key for full path', () => {
     const path = 'm/44\'/1\'/0\'/0/0';
     const pk2 = derivableKeyChain.getForPath(path).key;
-    const address = new Dashcore.Address(pk2.publicKey.toAddress()).toString();
+    const address = new GoBytecore.Address(pk2.publicKey.toAddress()).toString();
     expect(address).to.equal('yNfUebksUc5HoSfg8gv98ruC3jUNJUM8pT');
   });
   it('should get hardened feature path', () => {
@@ -69,7 +69,7 @@ describe('DerivableKeyChain', function suite() {
     expect(pk2.toString()).to.equal(hardenedHDKey.toString());
     expect(hardenedHDKey.toString()).to.deep.equal('tprv8dtrJNytYHRiZY585hmHGbguS6VjGpK49puSB7oXZjLHcQfrAzQkF4ZCxM2DkEbyY85J4EYcZ8EjT5ZCU8ozB727TDdodbfXet5GkGau2RQ');
     const derivedPk = hardenedHDKey.deriveChild(0, true).deriveChild(0).deriveChild(0);
-    const address = new Dashcore.Address(derivedPk.publicKey.toAddress()).toString();
+    const address = new GoBytecore.Address(derivedPk.publicKey.toAddress()).toString();
     expect(address).to.equal('yNfUebksUc5HoSfg8gv98ruC3jUNJUM8pT');
   });
   it('should get hardened DIP9FeatureHDKey', function () {
@@ -139,7 +139,7 @@ describe('DerivableKeyChain - HDPublicKey', function suite(){
   let hdpubDerivableKeyChain;
   it('should initiate from a HDPublicKey', function () {
     hdpubDerivableKeyChain = new DerivableKeyChain({
-      HDPublicKey: new Dashcore.HDPublicKey(hdPublicKey),
+      HDPublicKey: new GoBytecore.HDPublicKey(hdPublicKey),
       network: 'testnet'
     });
     // As the HDPublicKey starts with xpub, it's livenet and should take priority over our network being set.
@@ -159,7 +159,7 @@ describe('DerivableKeyChain - HDPublicKey', function suite(){
 describe('DerivableKeyChain - single privateKey', function suite() {
   this.timeout(10000);
   it('should correctly errors out when not a HDPublicKey (privateKey)', () => {
-    const privateKey = Dashcore.PrivateKey().toString();
+    const privateKey = GoBytecore.PrivateKey().toString();
     const network = 'livenet';
     const pkDerivableKeyChain = new DerivableKeyChain({ privateKey, network });
     expect(pkDerivableKeyChain.network).to.equal(network);
@@ -170,7 +170,7 @@ describe('DerivableKeyChain - single privateKey', function suite() {
     expect(() => pkDerivableKeyChain.getForPath('m/0')).to.throw(expectedException1);
   });
   it('should get private key', () => {
-    const privateKey = Dashcore.PrivateKey().toString();
+    const privateKey = GoBytecore.PrivateKey().toString();
     const pkDerivableKeyChain = new DerivableKeyChain({ privateKey, network: 'livenet' });
     expect(pkDerivableKeyChain.getRootKey().toString()).to.equal(privateKey);
     expect(pkDerivableKeyChain.rootKey.toString()).to.equal(privateKey);

@@ -1,6 +1,6 @@
 const X11 = require('wasm-x11-hash');
-const { BlockHeader, MerkleBlock, configure } = require('@dashevo/dashcore-lib');
-const { genesis } = require('@dashevo/dash-spv');
+const { BlockHeader, MerkleBlock, configure } = require('@gobyteevo/gobytecore-lib');
+const { genesis } = require('@gobyteevo/gobyte-spv');
 
 const getRoot = (network) => {
   switch (network) {
@@ -24,7 +24,7 @@ const BLOCK_TIME = 2.5 * 60;
 
 const initX11 = async () => {
   const x11 = await X11();
-  // Configure Dashcore lib to operate with wasm x11
+  // Configure GoBytecore lib to operate with wasm x11
   configure({
     x11hash: x11,
   });

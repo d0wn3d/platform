@@ -12,12 +12,12 @@ import {
     broadcastTransactionOpts,
     Plugins, RawTransaction, TransactionsMap, WalletObj, StatusInfo
 } from "../types";
-import { KeyChainStore } from "../KeyChainStore/KeyChainStore"
-import { InstantLock } from "@dashevo/dashcore-lib";
+import { DerivableKeyChain } from "../DerivableKeyChain/DerivableKeyChain";
+import { InstantLock } from "@gobyteevo/gobytecore-lib";
 import { Identities, Wallet} from "../../index";
 import { Transport } from "../../transport/Transport";
-import { BlockHeader } from "@dashevo/dashcore-lib/typings/block/BlockHeader";
-import { UnspentOutput } from "@dashevo/dashcore-lib/typings/transaction/UnspentOutput";
+import { BlockHeader } from "@gobyteevo/gobytecore-lib/typings/block/BlockHeader";
+import { UnspentOutput } from "@gobyteevo/gobytecore-lib/typings/transaction/UnspentOutput";
 import { Storage } from "../Storage/Storage";
 
 export declare class Account {
@@ -34,6 +34,7 @@ export declare class Account {
     keyChainSore: KeyChainStore;
     state: any;
     storage: Storage;
+    store: Storage.store;
     walletId: string;
     transport: Transport;
     identities: Identities;
@@ -57,23 +58,23 @@ export declare class Account {
     getAddress(index: number, _type: AddressType): AddressObj;
     getAddresses(_type: AddressType): [AddressObj];
     getBlockHeader(identifier: string|number):Promise<BlockHeader>
-    getConfirmedBalance(displayDuffs?: boolean): number;
+    getConfirmedBalance(displayGobits?: boolean): number;
     getPlugin(name: string): Object;
     getPrivateKeys(addressList: [PublicAddress]): [PrivateKey];
-    getTotalBalance(displayDuffs?: boolean): number;
+    getTotalBalance(displayGobits?: boolean): number;
     getTransaction(txid: transactionId): Transaction;
     getTransactionHistory(): TransactionHistory;
     getTransactions(): [Transaction];
     getUTXOS(): [UnspentOutput];
-    getUnconfirmedBalance(displayDuffs?: boolean): number;
+    getUnconfirmedBalance(displayGobits?: boolean): number;
     getUnusedAddress(type?: AddressType, skip?: number): AddressObj;
     getUnusedIdentityIndex(): Promise<number>;
     getWorker(workerName: string): Object;
-    hasPlugins(searchedPlugins: any[]): {found:Boolean, results:[{name: string}]};
+    hasPlugins([Plugin]): {found:Boolean, results:[{name: string}]};
     injectPlugin(unsafePlugin: Plugins, allowSensitiveOperation?: boolean, awaitOnInjection?: boolean): Promise<any>;
     sign(object: Transaction, privateKeys: [PrivateKey], sigType?: number): Transaction;
-    waitForInstantLock(transactionHash: string): { promise: Promise<InstantLock>, cancel: Function };
-    waitForTxMetadata(transactionHash: string): { promise: Promise<Object>, cancel: Function };
+    waitForInstantLock(transactionHash: string): { promise: Promise<InstantLock>, cancel: function };
+    waitForTxMetadata(transactionHash: string): { promise: Promise<Object>, cancel: function };
 }
 
 export declare interface RecipientOptions {
@@ -88,7 +89,6 @@ export declare interface getUTXOSOptions {
 export declare namespace Account {
     interface Options {
         index?: number,
-        synchronize?: boolean,
         network?: Network;
         debug?: boolean;
         label?: string;

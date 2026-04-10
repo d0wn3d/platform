@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 const getUTXOS = require('./getUTXOS');
 const getFixtureHDAccountWithStorage = require("../../../../fixtures/wallets/apart-trip-dignity/getFixtureAccountWithStorage");
 
@@ -58,7 +58,7 @@ describe('Account - getUTXOS', function suite() {
     ];
 
     utxos.forEach((utxo, i) => {
-      expect(utxo).to.be.instanceOf(Dashcore.Transaction.UnspentOutput);
+      expect(utxo).to.be.instanceOf(GoBytecore.Transaction.UnspentOutput);
       expect(utxo.toObject()).to.be.deep.equal(expectedUtxos[i]);
     })
   });

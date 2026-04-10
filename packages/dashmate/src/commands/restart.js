@@ -1,19 +1,10 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Flags } from '@oclif/core';
-import ConfigBaseCommand from '../oclif/command/ConfigBaseCommand.js';
-import MuteOneLineError from '../oclif/errors/MuteOneLineError.js';
+const ConfigBaseCommand = require('../oclif/command/ConfigBaseCommand');
 
-export default class RestartCommand extends ConfigBaseCommand {
-  static description = 'Restart node';
+const MuteOneLineError = require('../oclif/errors/MuteOneLineError');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    platform: Flags.boolean({ char: 'p', description: 'restart only platform', default: false }),
-    safe: Flags.boolean({ char: 's', description: 'wait for DKG before stop', default: false }),
-    force: Flags.boolean({ char: 'f', description: 'ignore DKG (masternode might be banned)', default: false }),
-  };
-
+class RestartCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -26,9 +17,6 @@ export default class RestartCommand extends ConfigBaseCommand {
     args,
     {
       verbose: isVerbose,
-      platform: platformOnly,
-      safe: isSafe,
-      force: isForce,
     },
     dockerCompose,
     restartNodeTask,
@@ -55,12 +43,20 @@ export default class RestartCommand extends ConfigBaseCommand {
     try {
       await tasks.run({
         isVerbose,
-        isSafe,
-        isForce,
-        platformOnly: platformOnly === true,
       });
     } catch (e) {
       throw new MuteOneLineError(e);
     }
   }
 }
+
+RestartCommand.description = `Restart node
+...
+Restart node
+`;
+
+RestartCommand.flags = {
+  ...ConfigBaseCommand.flags,
+};
+
+module.exports = RestartCommand;

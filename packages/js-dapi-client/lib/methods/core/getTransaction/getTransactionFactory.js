@@ -3,7 +3,7 @@ const {
     GetTransactionRequest,
     CorePromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const GetTransactionResponse = require('./GetTransactionResponse');
 const InvalidResponseError = require('../../platform/response/errors/InvalidResponseError');
@@ -15,6 +15,7 @@ const InvalidResponseError = require('../../platform/response/errors/InvalidResp
 function getTransactionFactory(grpcTransport) {
   /**
    * Get Transaction by ID
+   *
    * @typedef {getTransaction}
    * @param {string} id
    * @param {DAPIClientOptions} [options]

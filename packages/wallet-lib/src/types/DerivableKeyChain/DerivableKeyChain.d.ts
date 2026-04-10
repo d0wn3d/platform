@@ -1,6 +1,6 @@
-import {PrivateKey, Network} from "../types";
-import {HDPrivateKey, HDPublicKey, Address} from "@dashevo/dashcore-lib";
-import {Transaction} from "@dashevo/dashcore-lib/typings/transaction/Transaction";
+import {PrivateKey, Network,} from "../types";
+import {HDPrivateKey, HDPublicKey} from "@gobyteevo/gobytecore-lib";
+import {Transaction} from "@gobyteevo/gobytecore-lib/typings/transaction/Transaction";
 
 export declare namespace DerivableKeyChain {
     interface IDerivableKeyChainOptions {
@@ -27,7 +27,7 @@ export declare class DerivableKeyChain {
     privateKey?: PrivateKey;
 
     getForPath(path: string, opts: any): any;
-    getForAddress(address: Address): any;
+    getForAddress(address): any;
 
     getDIP15ExtendedKey(userUniqueId: string, contactUniqueId: string, index?: number, accountIndex?: number, type?: HDKeyTypesParam): HDKeyTypes;
     getFirstUnusedAddress(): firstUnusedAddress;
@@ -56,3 +56,5 @@ export declare interface Keys {
         path: string
     };
 }
+
+

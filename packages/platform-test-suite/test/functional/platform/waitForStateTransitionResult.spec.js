@@ -1,3 +1,4 @@
+const GoByte = require('gobyte');
 const crypto = require('crypto');
 
 const { MerkleProof } = require('js-merkle');
@@ -5,17 +6,22 @@ const { MerkleProof } = require('js-merkle');
 const createClientWithFundedWallet = require('../../../lib/test/createClientWithFundedWallet');
 
 const parseStoreTreeProof = require('../../../lib/parseStoreTreeProof');
-
-// TODO: Fix test to be running in Browser
+const hashFunction = require('../../../lib/proofHashFunction');
 
 describe.skip('Platform', () => {
   describe('waitForStateTransitionResult', () => {
+    let dpp;
     let client;
     let blake3;
 
     before(async () => {
+      dpp = new GoByte.PlatformProtocol();
+      await dpp.initialize();
+
+      await hashFunction.init();
+      blake3 = hashFunction.hashFunction;
+
       client = await createClientWithFundedWallet(20000);
-      await client.platform.initialize();
     });
 
     after(async () => {
@@ -69,7 +75,9 @@ describe.skip('Platform', () => {
 
       const { rootHash: identityLeafRoot } = executeProof(identitiesProofBuffer);
 
-      const identityProof = MerkleProof.fromBuffer(rootTreeProof, blake3);
+      const identityProof = MerkleProof.fromBuffer(
+        rootTreeProof, blake3,
+      );
       Buffer
         .from(
           identityProof.calculateRoot([1], [identityLeafRoot], 6),

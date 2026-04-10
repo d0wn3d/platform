@@ -3,7 +3,7 @@ const {
     CorePromiseClient,
     BlockHeadersWithChainLocksRequest,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 const { EventEmitter } = require('events');
 
 const subscribeToBlockHeadersWithChainLocksFactory = require('../../../../lib/methods/core/subscribeToBlockHeadersWithChainLocksFactory');

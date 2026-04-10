@@ -6,19 +6,17 @@ class DAPIAddress {
    */
   constructor(address) {
     if (address instanceof DAPIAddress) {
-      // eslint-disable-next-line no-constructor-return
       return new DAPIAddress(address.toJSON());
     }
 
     if (typeof address === 'string') {
-      const [host, port, ssl] = address.split(':');
+      const [host, httpPort, grpcPort] = address.split(':');
 
       // eslint-disable-next-line no-param-reassign
       address = {
         host,
-        port: port ? parseInt(port, 10) : DAPIAddress.DEFAULT_PORT,
-        protocol: ssl === 'no-ssl' ? 'http' : DAPIAddress.DEFAULT_PROTOCOL,
-        allowSelfSignedCertificate: ssl === 'self-signed',
+        httpPort: httpPort ? parseInt(httpPort, 10) : DAPIAddress.DEFAULT_HTTP_PORT,
+        grpcPort: grpcPort ? parseInt(grpcPort, 10) : DAPIAddress.DEFAULT_GRPC_PORT,
       };
     }
 
@@ -26,26 +24,18 @@ class DAPIAddress {
       throw new DAPIAddressHostMissingError();
     }
 
-    this.protocol = address.protocol || DAPIAddress.DEFAULT_PROTOCOL;
     this.host = address.host;
-    this.port = address.port || DAPIAddress.DEFAULT_PORT;
+    this.httpPort = address.httpPort || DAPIAddress.DEFAULT_HTTP_PORT;
+    this.grpcPort = address.grpcPort || DAPIAddress.DEFAULT_GRPC_PORT;
     this.proRegTxHash = address.proRegTxHash;
-    this.allowSelfSignedCertificate = address.allowSelfSignedCertificate || false;
 
     this.banCount = 0;
     this.banStartTime = undefined;
   }
 
   /**
-   * Get protocol
-   * @returns {string}
-   */
-  getProtocol() {
-    return this.protocol;
-  }
-
-  /**
    * Get host
+   *
    * @returns {string}
    */
   getHost() {
@@ -54,6 +44,7 @@ class DAPIAddress {
 
   /**
    * Set host
+   *
    * @param {string} host
    * @returns {DAPIAddress}
    */
@@ -64,26 +55,50 @@ class DAPIAddress {
   }
 
   /**
-   * Get port
+   * Get HTTP port
+   *
    * @returns {number}
    */
-  getPort() {
-    return this.port;
+  getHttpPort() {
+    return this.httpPort;
   }
 
   /**
-   * Set port
+   * Set HTTP port
+   *
    * @param {number} port
    * @returns {DAPIAddress}
    */
-  setPort(port) {
-    this.port = port;
+  setHttpPort(port) {
+    this.httpPort = port;
+
+    return this;
+  }
+
+  /**
+   * Get gRPC port
+   *
+   * @returns {number}
+   */
+  getGrpcPort() {
+    return this.grpcPort;
+  }
+
+  /**
+   * Set gRPC port
+   *
+   * @param {number} port
+   * @returns {DAPIAddress}
+   */
+  setGrpcPort(port) {
+    this.grpcPort = port;
 
     return this;
   }
 
   /**
    * Get ProRegTx hash
+   *
    * @returns {string}
    */
   getProRegTxHash() {
@@ -106,6 +121,7 @@ class DAPIAddress {
 
   /**
    * Mark address as banned
+   *
    * @returns {DAPIAddress}
    */
   markAsBanned() {
@@ -117,6 +133,7 @@ class DAPIAddress {
 
   /**
    * Mark address as live
+   *
    * @returns {DAPIAddress}
    */
   markAsLive() {
@@ -134,41 +151,33 @@ class DAPIAddress {
   }
 
   /**
-   * @returns {boolean}
-   */
-  isSelfSignedCertificateAllowed() {
-    return this.allowSelfSignedCertificate;
-  }
-
-  /**
    * Return DAPIAddress as plain object
+   *
    * @returns {RawDAPIAddress}
    */
   toJSON() {
     return {
-      protocol: this.getProtocol(),
       host: this.getHost(),
-      port: this.getPort(),
+      httpPort: this.getHttpPort(),
+      grpcPort: this.getGrpcPort(),
       proRegTxHash: this.getProRegTxHash(),
-      allowSelfSignedCertificate: this.isSelfSignedCertificateAllowed(),
     };
   }
 
   toString() {
-    return `${this.getProtocol()}://${this.getHost()}:${this.getPort()}`;
+    return `${this.getHost()}:${this.getHttpPort()}:${this.getGrpcPort()}`;
   }
 }
 
-DAPIAddress.DEFAULT_PORT = 443;
-DAPIAddress.DEFAULT_PROTOCOL = 'https';
+DAPIAddress.DEFAULT_HTTP_PORT = 3000;
+DAPIAddress.DEFAULT_GRPC_PORT = 3010;
 
 /**
  * @typedef {object} RawDAPIAddress
- * @property {string} protocol
  * @property {string} host
- * @property {number} [port=443]
+ * @property {number} [httpPort=3000]
+ * @property {number} [grpcPort=3010]
  * @property {string} [proRegTxHash]
- * @property {bool} [selfSigned]
  */
 
 module.exports = DAPIAddress;

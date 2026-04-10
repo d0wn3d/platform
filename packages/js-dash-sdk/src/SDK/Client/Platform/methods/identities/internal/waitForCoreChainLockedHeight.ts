@@ -1,4 +1,6 @@
-import { Platform } from '../../../Platform';
+import { Platform } from "../../../Platform";
+
+import { ownerId as dpnsOwnerId } from "@gobyteevo/dpns-contract/lib/systemIds";
 
 export async function waitForCoreChainLockedHeight(
   this : Platform,
@@ -15,12 +17,18 @@ export async function waitForCoreChainLockedHeight(
 
   let coreChainLockedHeight = 0;
 
-  const promise = new Promise<void>((resolve, reject) => {
+  const promise = new Promise((resolve, reject) => {
     async function obtainCoreChainLockedHeight() {
       try {
-        const response = await platform.client.getDAPIClient().platform.getEpochsInfo(0, 1);
+        const identityResponse = await platform.identities.get(dpnsOwnerId);
 
-        const metadata = response.getMetadata();
+        if (!identityResponse) {
+           reject(new Error('Identity using to obtain core chain locked height is not present'));
+
+           return;
+        }
+
+        const metadata = identityResponse.getMetadata();
 
         coreChainLockedHeight = metadata.getCoreChainLockedHeight();
       } catch (e) {
@@ -54,7 +62,9 @@ export async function waitForCoreChainLockedHeight(
   return {
     promise,
     cancel,
-  };
+  }
 }
 
 export default waitForCoreChainLockedHeight;
+
+

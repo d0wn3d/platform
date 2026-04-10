@@ -1,10 +1,9 @@
-const RpcClient = require('@dashevo/dashd-rpc');
-const lodash = require('lodash');
-const DashCoreRpcError = require('../../errors/DashCoreRpcError');
+const RpcClient = require('@gobyteevo/gobyted-rpc');
+const GoByteCoreRpcError = require('../../errors/GoByteCoreRpcError');
 const constants = require('./constants');
 const config = require('../../config');
 
-const client = new RpcClient(config.dashcore.rpc);
+const client = new RpcClient(config.gobytecore.rpc);
 
 /**
  *  Layer 1 endpoints
@@ -18,7 +17,7 @@ function generateToAddress(blocksNumber, address) {
   return new Promise((resolve, reject) => { // not exist?
     client.generateToAddress(blocksNumber, address, (err, r) => {
       if (err) {
-        reject(new DashCoreRpcError(err.message, null, err.code));
+        reject(new GoByteCoreRpcError(err.message, null, err.code));
       } else {
         resolve(r.result);
       }
@@ -29,7 +28,7 @@ function generateToAddress(blocksNumber, address) {
 const getBestBlockHash = () => new Promise((resolve, reject) => {
   client.getbestblockhash((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -39,7 +38,7 @@ const getBestBlockHash = () => new Promise((resolve, reject) => {
 const getBestBlockHeight = () => new Promise((resolve, reject) => {
   client.getblockcount((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -49,7 +48,7 @@ const getBestBlockHeight = () => new Promise((resolve, reject) => {
 const getBestChainLock = () => new Promise((resolve, reject) => {
   client.getbestchainlock((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -59,7 +58,7 @@ const getBestChainLock = () => new Promise((resolve, reject) => {
 const getBlock = (hash, isParsed = 1) => new Promise((resolve, reject) => {
   client.getblock(hash, isParsed, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -69,7 +68,7 @@ const getBlock = (hash, isParsed = 1) => new Promise((resolve, reject) => {
 const getBlockHash = (index) => new Promise((resolve, reject) => {
   client.getblockhash(index, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -79,7 +78,7 @@ const getBlockHash = (index) => new Promise((resolve, reject) => {
 const getBlockHeader = (blockHash, verbose = false) => new Promise((resolve, reject) => {
   client.getblockheader(blockHash, verbose, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -93,7 +92,7 @@ const getBlockHeaders = (
 ) => new Promise((resolve, reject) => {
   client.getblockheaders(fromBlockHash, limit, verbose, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -103,7 +102,7 @@ const getBlockHeaders = (
 const getMasternodesList = () => new Promise((resolve, reject) => {
   client.masternodelist((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -113,7 +112,7 @@ const getMasternodesList = () => new Promise((resolve, reject) => {
 const getMempoolInfo = () => new Promise((resolve, reject) => {
   client.getmempoolinfo((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -123,7 +122,7 @@ const getMempoolInfo = () => new Promise((resolve, reject) => {
 const getRawMemPool = (verbose) => new Promise((resolve, reject) => {
   client.getrawmempool(verbose, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -131,9 +130,9 @@ const getRawMemPool = (verbose) => new Promise((resolve, reject) => {
 });
 
 const getMnListDiff = (baseBlockHash, blockHash) => new Promise((resolve, reject) => {
-  client.protx(constants.DASHCORE_RPC_COMMANDS.protx.diff, baseBlockHash, blockHash, (err, r) => {
+  client.protx(constants.GOBYTECORE_RPC_COMMANDS.protx.diff, baseBlockHash, blockHash, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -143,7 +142,7 @@ const getMnListDiff = (baseBlockHash, blockHash) => new Promise((resolve, reject
 const getMnSync = (command) => new Promise((resolve, reject) => {
   client.mnsync(command, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -153,7 +152,7 @@ const getMnSync = (command) => new Promise((resolve, reject) => {
 const getMasternode = (command) => new Promise((resolve, reject) => {
   client.masternode(command, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -163,28 +162,12 @@ const getMasternode = (command) => new Promise((resolve, reject) => {
 const getRawTransaction = (txid, verboseMode = 0) => new Promise((resolve, reject) => {
   client.getrawtransaction(txid, verboseMode, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
   });
 });
-
-const getRawTransactionMulti = async (txids, verboseMode = 0) => {
-  const promises = lodash.chunk(txids, 100)
-    .map((chunk) => new Promise((resolve, reject) => {
-      client.getRawTransactionMulti({ 0: chunk }, verboseMode, (err, r) => {
-        if (err) {
-          reject(new DashCoreRpcError(err.message, null, err.code));
-        } else {
-          resolve(r.result);
-        }
-      });
-    }));
-
-  return (await Promise.all(promises))
-    .reduce((accumulator, object) => ({ ...accumulator, ...object }), {});
-};
 
 const getRawBlock = (blockhash) => getBlock(blockhash, false);
 
@@ -192,7 +175,7 @@ const getRawBlock = (blockhash) => getBlock(blockhash, false);
 const getTransaction = (txid) => new Promise((resolve, reject) => {
   client.gettransaction(txid, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -202,7 +185,7 @@ const getTransaction = (txid) => new Promise((resolve, reject) => {
 const getTransactionFirstInputAddress = (txId) => new Promise((resolve, reject) => {
   client.gettransaction(txId, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.details.address);
     }
@@ -212,7 +195,7 @@ const getTransactionFirstInputAddress = (txId) => new Promise((resolve, reject) 
 const getUser = (txId) => new Promise((resolve, reject) => { // not exist?
   client.getuser(txId, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -223,7 +206,7 @@ const getUser = (txId) => new Promise((resolve, reject) => { // not exist?
 const getUTXO = (addr) => new Promise((resolve, reject) => {
   client.getaddressutxos(addr, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -240,7 +223,7 @@ const getUTXO = (addr) => new Promise((resolve, reject) => {
 const getMerkleBlocks = (bloomFilter, fromBlockHash, count) => new Promise((resolve, reject) => {
   client.getMerkleBlocks(bloomFilter, fromBlockHash, count, (error, response) => {
     if (error) {
-      reject(new DashCoreRpcError(error.message));
+      reject(new GoByteCoreRpcError(error.message));
     } else {
       resolve(response.result);
     }
@@ -256,7 +239,7 @@ const getMerkleBlocks = (bloomFilter, fromBlockHash, count) => new Promise((reso
 const sendRawTransition = (ts) => new Promise((resolve, reject) => { // not exist?
   client.sendrawtransition(ts, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -278,7 +261,7 @@ const sendRawTransition = (ts) => new Promise((resolve, reject) => { // not exis
 const sendRawTransaction = (tx) => new Promise((resolve, reject) => {
   client.sendrawtransaction(tx, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -288,7 +271,7 @@ const sendRawTransaction = (tx) => new Promise((resolve, reject) => {
 const sendRawIxTransaction = (tx) => new Promise((resolve, reject) => {
   client.sendrawtransaction(tx, false, true, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -298,7 +281,7 @@ const sendRawIxTransaction = (tx) => new Promise((resolve, reject) => {
 const getNetworkInfo = () => new Promise((resolve, reject) => {
   client.getnetworkinfo((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -308,7 +291,7 @@ const getNetworkInfo = () => new Promise((resolve, reject) => {
 const getBlockchainInfo = () => new Promise((resolve, reject) => {
   client.getblockchaininfo((err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -318,7 +301,7 @@ const getBlockchainInfo = () => new Promise((resolve, reject) => {
 const getBlockStats = (hashOrHeight, topics) => new Promise((resolve, reject) => {
   client.getblockstats(hashOrHeight, topics, (err, r) => {
     if (err) {
-      reject(new DashCoreRpcError(err.message, null, err.code));
+      reject(new GoByteCoreRpcError(err.message, null, err.code));
     } else {
       resolve(r.result);
     }
@@ -374,7 +357,6 @@ module.exports = {
   sendRawTransaction,
   sendRawIxTransaction,
   getRawTransaction,
-  getRawTransactionMulti,
   getRawBlock,
   getTransaction,
   getTransactionFirstInputAddress,

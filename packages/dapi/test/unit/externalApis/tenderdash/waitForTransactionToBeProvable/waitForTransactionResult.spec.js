@@ -1,12 +1,11 @@
 const EventEmitter = require('events');
 
-const waitForTransactionResult = require('../../../../../lib/externalApis/tenderdash/waitForTransactionToBeProvable/waitForTransactionResult');
+const waitForTransactionResult = require('../../../../../lib/externalApis/tendergobyte/waitForTransactionToBeProvable/waitForTransactionResult');
 
-const BlockchainListener = require('../../../../../lib/externalApis/tenderdash/BlockchainListener');
+const BlockchainListener = require('../../../../../lib/externalApis/tendergobyte/BlockchainListener');
 
-const TransactionOkResult = require('../../../../../lib/externalApis/tenderdash/waitForTransactionToBeProvable/transactionResult/TransactionOkResult');
-const TransactionErrorResult = require('../../../../../lib/externalApis/tenderdash/waitForTransactionToBeProvable/transactionResult/TransactionErrorResult');
-const LoggerMock = require('../../../../../lib/test/mock/LoggerMock');
+const TransactionOkResult = require('../../../../../lib/externalApis/tendergobyte/waitForTransactionToBeProvable/transactionResult/TransactionOkResult');
+const TransactionErrorResult = require('../../../../../lib/externalApis/tendergobyte/waitForTransactionToBeProvable/transactionResult/TransactionErrorResult');
 
 describe('waitForTransactionResult', () => {
   let blockchainListenerMock;
@@ -14,7 +13,6 @@ describe('waitForTransactionResult', () => {
   let topic;
   let tx;
   let height;
-  let logger;
 
   beforeEach(function beforeEach() {
     blockchainListenerMock = new EventEmitter();
@@ -28,18 +26,16 @@ describe('waitForTransactionResult', () => {
     tx = 'aGVsbG8h';
 
     height = 100;
-
-    logger = new LoggerMock(this.sinon);
   });
 
   it('should resolve TransactionOkResult when transaction result is emitted', async () => {
-    const { promise } = waitForTransactionResult(blockchainListenerMock, hashString, logger);
+    const { promise } = waitForTransactionResult(blockchainListenerMock, hashString);
 
     const result = {
       code: 0,
     };
 
-    const data = { data: { value: { result, tx, height } } };
+    const data = { data: { value: { TxResult: { result, tx, height } } } };
 
     blockchainListenerMock.emit(topic, data);
 
@@ -54,13 +50,13 @@ describe('waitForTransactionResult', () => {
   });
 
   it('should resolve TransactionErrorResult when transaction result is emitted', async () => {
-    const { promise } = waitForTransactionResult(blockchainListenerMock, hashString, logger);
+    const { promise } = waitForTransactionResult(blockchainListenerMock, hashString);
 
     const result = {
       code: 1,
     };
 
-    const data = { data: { value: { result, tx, height } } };
+    const data = { data: { value: { TxResult: { result, tx, height } } } };
 
     blockchainListenerMock.emit(topic, data);
 
@@ -75,7 +71,7 @@ describe('waitForTransactionResult', () => {
   });
 
   it('should remove listeners on detach', () => {
-    const { detach } = waitForTransactionResult(blockchainListenerMock, hashString, logger);
+    const { detach } = waitForTransactionResult(blockchainListenerMock, hashString);
 
     detach();
 

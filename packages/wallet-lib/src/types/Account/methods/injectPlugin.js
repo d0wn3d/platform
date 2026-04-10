@@ -127,9 +127,9 @@ module.exports = async function injectPlugin(
       }
 
       logger.debug(`Account.injectPlugin(${pluginName}) - successfully injected`);
-      resolve(plugin);
+      return resolve(plugin);
     } catch (e) {
-      reject(e);
+      return reject(e);
     }
   });
 };

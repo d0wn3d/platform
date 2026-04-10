@@ -1,6 +1,6 @@
-const { BlockHeader, Block, ChainLock } = require('@dashevo/dashcore-lib');
-const ZmqClient = require('../../../../../lib/externalApis/dashcore/ZmqClient');
-const dashCoreRpcClient = require('../../../../../lib/externalApis/dashcore/rpc');
+const { BlockHeader, Block, ChainLock } = require('@gobyteevo/gobytecore-lib');
+const ZmqClient = require('../../../../../lib/externalApis/gobytecore/ZmqClient');
+const gobyteCoreRpcClient = require('../../../../../lib/externalApis/gobytecore/rpc');
 
 const subscribeToNewBlockHeaders = require('../../../../../lib/grpcServer/handlers/blockheaders-stream/subscribeToNewBlockHeaders');
 const ChainDataProvider = require('../../../../../lib/chainDataProvider/ChainDataProvider');
@@ -22,25 +22,25 @@ describe('subscribeToNewBlockHeaders', () => {
   beforeEach(async function beforeEach() {
     mediator = new ProcessMediator();
 
-    this.sinon.stub(dashCoreRpcClient, 'getBlockHeader')
+    this.sinon.stub(gobyteCoreRpcClient, 'getBlockHeader')
       .callsFake(async (hash) => blockHeaders[hash].toBuffer().toString('hex'));
 
-    this.sinon.stub(dashCoreRpcClient, 'getBestChainLock').resolves({
+    this.sinon.stub(gobyteCoreRpcClient, 'getBestChainLock').resolves({
       height: 1,
       signature: Buffer.from('fakeSig'),
       blockHash: Buffer.from('fakeHash'),
     });
 
-    this.sinon.stub(dashCoreRpcClient, 'getBestBlockHeight').resolves(100);
+    this.sinon.stub(gobyteCoreRpcClient, 'getBestBlockHeight').resolves(100);
 
     zmqClient = new ZmqClient();
 
     blockHeadersCache = new BlockHeadersCache();
 
-    chainDataProvider = new ChainDataProvider(dashCoreRpcClient, zmqClient, blockHeadersCache);
+    chainDataProvider = new ChainDataProvider(gobyteCoreRpcClient, zmqClient, blockHeadersCache);
     await chainDataProvider.init();
 
-    dashCoreRpcClient.getBlockHeader.resetHistory();
+    gobyteCoreRpcClient.getBlockHeader.resetHistory();
 
     this.sinon.stub(zmqClient.subscriberSocket, 'connect')
       .callsFake(() => {
@@ -193,7 +193,7 @@ describe('subscribeToNewBlockHeaders', () => {
 
     mediator.emit(ProcessMediator.EVENTS.HISTORICAL_DATA_SENT);
 
-    await new Promise((resolve) => { setImmediate(resolve); });
+    await new Promise((resolve) => setImmediate(resolve));
     mediator.emit(ProcessMediator.EVENTS.CLIENT_DISCONNECTED);
 
     expect(receivedHeaders).to.deep.equal(blockHeaders);
@@ -223,7 +223,7 @@ describe('subscribeToNewBlockHeaders', () => {
 
     mediator.emit(ProcessMediator.EVENTS.HISTORICAL_DATA_SENT);
 
-    await new Promise((resolve) => { setImmediate(resolve); });
+    await new Promise((resolve) => setImmediate(resolve));
     mediator.emit(ProcessMediator.EVENTS.CLIENT_DISCONNECTED);
 
     const expectedHeaders = { ...blockHeaders };
@@ -301,11 +301,11 @@ describe('subscribeToNewBlockHeaders', () => {
 
     mediator.emit(ProcessMediator.EVENTS.HISTORICAL_DATA_SENT);
 
-    await new Promise((resolve) => { setImmediate(resolve); });
+    await new Promise((resolve) => setImmediate(resolve));
     mediator.emit(ProcessMediator.EVENTS.CLIENT_DISCONNECTED);
 
-    expect(dashCoreRpcClient.getBlockHeader.callCount).to.be.equal(3);
-    dashCoreRpcClient.getBlockHeader.resetHistory();
+    expect(gobyteCoreRpcClient.getBlockHeader.callCount).to.be.equal(3);
+    gobyteCoreRpcClient.getBlockHeader.resetHistory();
 
     subscribeToNewBlockHeaders(
       mediator,
@@ -329,7 +329,7 @@ describe('subscribeToNewBlockHeaders', () => {
 
     mediator.emit(ProcessMediator.EVENTS.HISTORICAL_DATA_SENT);
 
-    expect(dashCoreRpcClient.getBlockHeader.callCount).to.be.equal(0);
+    expect(gobyteCoreRpcClient.getBlockHeader.callCount).to.be.equal(0);
   });
 
   it('should update chain height on new block', async () => {
@@ -341,12 +341,12 @@ describe('subscribeToNewBlockHeaders', () => {
     const hashes = Object.keys(blockHeaders);
 
     const newChainHeight = 105;
-    dashCoreRpcClient.getBestBlockHeight.resolves(newChainHeight);
+    gobyteCoreRpcClient.getBestBlockHeight.resolves(newChainHeight);
 
     zmqClient.subscriberSocket
       .emit('message', zmqClient.topics.hashblock, Buffer.from(hashes[0], 'hex'));
 
-    await new Promise((resolve) => { setImmediate(resolve); });
+    await new Promise((resolve) => setImmediate(resolve));
 
     expect(chainDataProvider.chainHeight).to.equal(newChainHeight);
   });

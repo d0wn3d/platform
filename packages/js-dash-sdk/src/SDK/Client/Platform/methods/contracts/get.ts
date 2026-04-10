@@ -1,8 +1,9 @@
-import { Identifier } from '@dashevo/wasm-dpp';
-import { GetDataContractResponse } from '@dashevo/dapi-client/lib/methods/platform/getDataContract/GetDataContractResponse';
-import { Platform } from '../../Platform';
+import {Platform} from "../../Platform";
 
-const NotFoundError = require('@dashevo/dapi-client/lib/transport/GrpcTransport/errors/NotFoundError');
+// @ts-ignore
+import Identifier from "@gobyteevo/dpp/lib/Identifier";
+import Metadata from "@gobyteevo/dpp/lib/Metadata";
+const NotFoundError = require('@gobyteevo/dapi-client/lib/transport/GrpcTransport/errors/NotFoundError');
 
 declare type ContractIdentifier = string | Identifier;
 
@@ -14,48 +15,52 @@ declare type ContractIdentifier = string | Identifier;
  * @returns contracts
  */
 export async function get(this: Platform, identifier: ContractIdentifier): Promise<any> {
-  this.logger.debug(`[Contracts#get] Get Data Contract "${identifier}"`);
-  await this.initialize();
+    await this.initialize();
 
-  const contractId : Identifier = Identifier.from(identifier);
+    const contractId : Identifier = Identifier.from(identifier);
 
-  // Try to get contract from the cache
-  // eslint-disable-next-line
-  for (const appName of this.client.getApps().getNames()) {
-    const appDefinition = this.client.getApps().get(appName);
-    if (appDefinition.contractId.equals(contractId) && appDefinition.contract) {
-      return appDefinition.contract;
-    }
-  }
-
-  // Fetch contract otherwise
-  let dataContractResponse: GetDataContractResponse;
-  try {
-    dataContractResponse = await this.fetcher.fetchDataContract(contractId);
-    this.logger.silly(`[Contracts#get] Fetched Data Contract "${identifier}"`);
-  } catch (e) {
-    if (e instanceof NotFoundError) {
-      return null;
+    // Try to get contract from the cache
+    for (const appName of this.client.getApps().getNames()) {
+        const appDefinition = this.client.getApps().get(appName);
+        if (appDefinition.contractId.equals(contractId) && appDefinition.contract) {
+            return appDefinition.contract;
+        }
     }
 
-    throw e;
-  }
+    // Fetch contract otherwise
+    let dataContractResponse;
+    try {
+        dataContractResponse = await this.client.getDAPIClient().platform.getDataContract(contractId);
+    } catch (e) {
+        if (e instanceof NotFoundError) {
+            return null;
+        }
 
-  const contract = await this.dpp.dataContract
-    .createFromBuffer(dataContractResponse.getDataContract() as Uint8Array);
-
-  // Store contract to the cache
-  // eslint-disable-next-line
-  for (const appName of this.client.getApps().getNames()) {
-    const appDefinition = this.client.getApps().get(appName);
-    if (appDefinition.contractId.equals(contractId)) {
-      appDefinition.contract = contract;
+        throw e;
     }
-  }
 
-  this.logger.debug(`[Contracts#get] Obtained Data Contract "${identifier}"`);
+    const contract = await this.dpp.dataContract.createFromBuffer(dataContractResponse.getDataContract());
 
-  return contract;
+    let metadata = null;
+    const responseMetadata = dataContractResponse.getMetadata();
+    if (responseMetadata) {
+        metadata = new Metadata({
+            blockHeight: responseMetadata.getHeight(),
+            coreChainLockedHeight: responseMetadata.getCoreChainLockedHeight(),
+        });
+    }
+    contract.setMetadata(metadata);
+
+    // Store contract to the cache
+
+    for (const appName of this.client.getApps().getNames()) {
+        const appDefinition = this.client.getApps().get(appName);
+        if (appDefinition.contractId.equals(contractId)) {
+            appDefinition.contract = contract;
+        }
+    }
+
+    return contract;
 }
 
 export default get;

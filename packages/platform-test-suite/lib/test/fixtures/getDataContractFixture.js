@@ -1,42 +1,31 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
-const crypto = require('crypto');
 const generateRandomIdentifier = require('../utils/generateRandomIdentifier');
 
 const {
-  Platform,
-} = Dash;
+  PlatformProtocol: {
+    DataContractFactory,
+    Identifier,
+    version,
+  },
+} = GoByte;
 
-let randomOwnerId = null;
+const randomOwnerId = generateRandomIdentifier();
 
 /**
- * @param {string|number|bigint} identityNonce
+ *
  * @param {Identifier} [ownerId]
- * @return {Promise<DataContract>}
+ * @return {DataContract}
  */
-module.exports = async function getDataContractFixture(
-  identityNonce,
+module.exports = function getDataContractFixture(
   ownerId = randomOwnerId,
 ) {
-  const { DataContractFactory, Identifier, getLatestProtocolVersion } = await Platform
-    .initializeDppModule();
-
-  if (!randomOwnerId) {
-    randomOwnerId = await generateRandomIdentifier();
-  }
-
-  if (!ownerId) {
-    // eslint-disable-next-line no-param-reassign
-    ownerId = randomOwnerId;
-  }
-
   const documents = {
     niceDocument: {
       type: 'object',
       properties: {
         name: {
           type: 'string',
-          position: 0,
         },
       },
       required: ['$createdAt'],
@@ -57,7 +46,6 @@ module.exports = async function getDataContractFixture(
           type: 'array',
           byteArray: true,
           maxItems: 16,
-          position: 0,
         },
         identifierField: {
           type: 'array',
@@ -65,7 +53,6 @@ module.exports = async function getDataContractFixture(
           contentMediaType: Identifier.MEDIA_TYPE,
           minItems: 32,
           maxItems: 32,
-          position: 1,
         },
       },
       required: ['byteArrayField'],
@@ -120,12 +107,10 @@ module.exports = async function getDataContractFixture(
         firstName: {
           type: 'string',
           maxLength: 63,
-          position: 0,
         },
         lastName: {
           type: 'string',
           maxLength: 63,
-          position: 1,
         },
       },
       required: ['firstName', '$createdAt', '$updatedAt', 'lastName'],
@@ -133,23 +118,11 @@ module.exports = async function getDataContractFixture(
     },
   };
 
-  const entropyGenerator = {
-    generate() {
-      return crypto.randomBytes(32);
-    },
-  };
-  const factory = new DataContractFactory(
-    getLatestProtocolVersion(),
-    entropyGenerator,
-  );
-
-  const config = {
-    canBeDeleted: false,
-    readonly: false,
-    keepsHistory: true,
-    documentsKeepHistoryContractDefault: false,
-    documentsMutableContractDefault: true,
+  const dpp = {
+    getProtocolVersion: () => version,
   };
 
-  return factory.create(ownerId, BigInt(identityNonce), documents, config);
+  const factory = new DataContractFactory(dpp, () => {});
+
+  return factory.create(ownerId, documents);
 };

@@ -1,18 +1,17 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
 const getDAPISeeds = require('../../lib/test/getDAPISeeds');
 
 const createClientWithFundedWallet = require('../../lib/test/createClientWithFundedWallet');
 const waitForBalanceToChange = require('../../lib/test/waitForBalanceToChange');
 
-const { EVENTS } = Dash.WalletLib;
+const { EVENTS } = GoByte.WalletLib;
 
-describe('e2e', function e2eTest() {
-  this.bail(true);
-
+describe('e2e', () => {
   describe('Wallet', function main() {
     this.timeout(950000);
 
+    let failed = false;
     let fundedWallet;
     let fundedAccount;
     let emptyWallet;
@@ -24,19 +23,10 @@ describe('e2e', function e2eTest() {
     let firstTransaction;
     let secondTransaction;
 
-    before(async function createClients() {
-      // TODO: temporarily disabled on browser because of header stream is not syncing
-      //   headers at some point. Our theory is that because wallets aren't offloading properly
-      //   and we have too many streams open.
-      if (typeof window !== 'undefined') {
-        this.skip('temporarily disabled on browser because of header stream is not syncing'
-          + ' headers at some point. Our theory is that because wallets aren\'t offloading'
-          + ' properly and we have too many streams open.');
-      }
-
+    before(async () => {
       fundedWallet = await createClientWithFundedWallet(10000);
       const network = process.env.NETWORK;
-      emptyWallet = new Dash.Client({
+      emptyWallet = new GoByte.Client({
         seeds: getDAPISeeds(),
         network,
         wallet: {
@@ -47,6 +37,17 @@ describe('e2e', function e2eTest() {
       mnemonic = emptyWallet.wallet.exportWallet();
       const { storage } = fundedWallet.wallet;
       emptyWalletHeight = storage.getChainStore(storage.application.network).state.chainHeight;
+    });
+
+    // Skip test if any prior test in this describe failed
+    beforeEach(function beforeEach() {
+      if (failed) {
+        this.skip();
+      }
+    });
+
+    afterEach(function afterEach() {
+      failed = this.currentTest.state === 'failed';
     });
 
     after(async () => {
@@ -93,7 +94,7 @@ describe('e2e', function e2eTest() {
 
     describe('restored wallet', () => {
       it('should have all transaction from before at first', async () => {
-        restoredWallet = new Dash.Client({
+        restoredWallet = new GoByte.Client({
           wallet: {
             mnemonic,
             waitForInstantLockTimeout: 120000,
@@ -111,7 +112,7 @@ describe('e2e', function e2eTest() {
 
         // Wait for new block if transaction has not been propagated yet
         if (Object.keys(transactions).length === 0) {
-          await new Promise((resolve) => { restoredAccount.once(EVENTS.BLOCKHEADER, resolve); });
+          await new Promise((resolve) => restoredAccount.once(EVENTS.BLOCKHEADER, resolve));
           transactions = restoredAccount.getTransactions();
         }
 

@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class InvalidConfigFileFormatError extends AbstractError {
+class InvalidConfigFileFormatError extends AbstractError {
   /**
    * @param {string} configFilePath
    * @param {Error} error
@@ -26,3 +26,5 @@ export default class InvalidConfigFileFormatError extends AbstractError {
     return this.configFilePath;
   }
 }
+
+module.exports = InvalidConfigFileFormatError;

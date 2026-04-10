@@ -1,29 +1,6 @@
-import { Args } from '@oclif/core';
-import ConfigBaseCommand from '../../oclif/command/ConfigBaseCommand.js';
+const ConfigBaseCommand = require('../../oclif/command/ConfigBaseCommand');
 
-export default class ConfigSetCommand extends ConfigBaseCommand {
-  static description = `Set config option
-
-Sets a configuration option in the default config
-`;
-
-  static flags = {
-    ...ConfigBaseCommand.flags,
-  };
-
-  static args = {
-    option: Args.string({
-      name: 'option',
-      required: true,
-      description: 'option path',
-    }),
-    value: Args.string({
-      name: 'value',
-      required: true,
-      description: 'the option value',
-    }),
-  };
-
+class ConfigSetCommand extends ConfigBaseCommand {
   /**
    * @param args
    * @param flags
@@ -38,20 +15,35 @@ Sets a configuration option in the default config
     flags,
     config,
   ) {
-    // check for existence
-    config.get(optionPath);
-
-    let value;
-
-    try {
-      value = JSON.parse(optionValue);
-    } catch (e) {
-      value = optionValue;
+    if (optionValue === 'null') {
+      // eslint-disable-next-line no-param-reassign
+      optionValue = null;
     }
 
-    config.set(optionPath, value);
+    config.set(optionPath, optionValue);
 
     // eslint-disable-next-line no-console
-    console.log(`${optionPath} set to ${optionValue}`);
+    console.log(`${optionPath} set to ${config.get(optionPath)}`);
   }
 }
+
+ConfigSetCommand.description = `Set config option
+
+Sets a configuration option in the default config
+`;
+
+ConfigSetCommand.args = [{
+  name: 'option',
+  required: true,
+  description: 'option path',
+}, {
+  name: 'value',
+  required: true,
+  description: 'the option value',
+}];
+
+ConfigSetCommand.flags = {
+  ...ConfigBaseCommand.flags,
+};
+
+module.exports = ConfigSetCommand;

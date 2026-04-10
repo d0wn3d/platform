@@ -26,11 +26,8 @@ class GetDocumentsResponse extends AbstractResponse {
   static createFromProto(proto) {
     const { metadata, proof } = AbstractResponse.createMetadataAndProofFromProto(proto);
 
-    const documents = proto.getV0().getDocuments();
-
     return new GetDocumentsResponse(
-      documents !== undefined
-        ? documents.getDocumentsList().map((document) => Buffer.from(document)) : [],
+      proto.getDocumentsList().map((document) => Buffer.from(document)),
       metadata,
       proof,
     );

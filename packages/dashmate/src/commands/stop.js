@@ -1,31 +1,12 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Flags } from '@oclif/core';
-import ConfigBaseCommand from '../oclif/command/ConfigBaseCommand.js';
-import MuteOneLineError from '../oclif/errors/MuteOneLineError.js';
+const { Flags } = require('@oclif/core');
 
-export default class StopCommand extends ConfigBaseCommand {
-  static description = 'Stop node';
+const ConfigBaseCommand = require('../oclif/command/ConfigBaseCommand');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    force: Flags.boolean({
-      char: 'f',
-      description: 'force stop even if any service is running or DKG is in progress',
-      default: false,
-    }),
-    platform: Flags.boolean({
-      char: 'p',
-      description: 'stop only platform',
-      default: false,
-    }),
-    safe: Flags.boolean({
-      char: 's',
-      description: 'wait for dkg before stop',
-      default: false,
-    }),
-  };
+const MuteOneLineError = require('../oclif/errors/MuteOneLineError');
 
+class StopCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -37,39 +18,49 @@ export default class StopCommand extends ConfigBaseCommand {
     args,
     {
       force: isForce,
-      safe: isSafe,
       verbose: isVerbose,
-      platform: platformOnly,
     },
     stopNodeTask,
     config,
   ) {
-    const tasks = new Listr(
-      [
-        {
-          task: async () => stopNodeTask(config),
-        },
-      ],
+    const tasks = new Listr([
       {
-        renderer: isVerbose ? 'verbose' : 'default',
-        rendererOptions: {
-          showTimer: isVerbose,
-          clearOutput: false,
-          collapse: false,
-          showSubtasks: true,
-        },
+        task: async () => stopNodeTask(config),
       },
-    );
+    ],
+    {
+      renderer: isVerbose ? 'verbose' : 'default',
+      rendererOptions: {
+        showTimer: isVerbose,
+        clearOutput: false,
+        collapse: false,
+        showSubtasks: true,
+      },
+    });
 
     try {
       await tasks.run({
         isForce,
         isVerbose,
-        isSafe,
-        platformOnly: platformOnly === true,
       });
     } catch (e) {
       throw new MuteOneLineError(e);
     }
   }
 }
+
+StopCommand.description = `Stop node
+
+Stop node
+`;
+
+StopCommand.flags = {
+  ...ConfigBaseCommand.flags,
+  force: Flags.boolean({
+    char: 'f',
+    description: 'force stop even if any is running',
+    default: false,
+  }),
+};
+
+module.exports = StopCommand;

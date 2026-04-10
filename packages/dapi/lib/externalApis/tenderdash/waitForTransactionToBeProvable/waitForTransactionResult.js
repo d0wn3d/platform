@@ -6,33 +6,28 @@ const TransactionOkResult = require('./transactionResult/TransactionOkResult');
  * @typedef {waitForTransactionResult}
  * @param {BlockchainListener} blockchainListener
  * @param {string} hashString - Transaction hash string
- * @param {Logger} requestLogger
  * @return {{
  *    promise: Promise<TransactionOkResult|TransactionErrorResult>,
  *    detach: Function
  * }}
  */
-function waitForTransactionResult(blockchainListener, hashString, requestLogger) {
+function waitForTransactionResult(blockchainListener, hashString) {
   const topic = BlockchainListener.getTransactionEventName(hashString);
 
   let handler;
 
   const promise = new Promise((resolve) => {
-    handler = (data) => {
-      const { data: { value: { result: deliverResult, tx, height } } } = data;
-
+    handler = ({ data: { value: { TxResult: txResult } } }) => {
       blockchainListener.off(topic, handler);
+
+      const { result: deliverResult, tx, height } = txResult;
 
       const txBuffer = Buffer.from(tx, 'base64');
 
       let TransactionResultClass = TransactionOkResult;
-      let code = 0;
       if (deliverResult && deliverResult.code !== undefined && deliverResult.code !== 0) {
-        code = deliverResult.code;
         TransactionResultClass = TransactionErrorResult;
       }
-
-      requestLogger.debug(`sent transition result with code ${code}`);
 
       resolve(
         new TransactionResultClass(
@@ -42,8 +37,6 @@ function waitForTransactionResult(blockchainListener, hashString, requestLogger)
         ),
       );
     };
-
-    requestLogger.debug('subscribed to transition result');
 
     blockchainListener.on(topic, handler);
   });

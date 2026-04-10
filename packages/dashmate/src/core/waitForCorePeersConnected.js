@@ -1,4 +1,4 @@
-import wait from '../util/wait.js';
+const wait = require('../util/wait');
 
 /**
  * Wait Core to connect to peers
@@ -7,7 +7,7 @@ import wait from '../util/wait.js';
  * @param {RpcClient} rpcClient
  * @return {Promise<void>}
  */
-export default async function waitForCorePeersConnected(rpcClient) {
+async function waitForCorePeersConnected(rpcClient) {
   let hasPeers = false;
 
   do {
@@ -20,3 +20,5 @@ export default async function waitForCorePeersConnected(rpcClient) {
     }
   } while (!hasPeers);
 }
+
+module.exports = waitForCorePeersConnected;

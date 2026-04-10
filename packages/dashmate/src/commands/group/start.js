@@ -1,17 +1,11 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Flags } from '@oclif/core';
-import GroupBaseCommand from '../../oclif/command/GroupBaseCommand.js';
-import MuteOneLineError from '../../oclif/errors/MuteOneLineError.js';
+const { Flags } = require('@oclif/core');
 
-export default class GroupStartCommand extends GroupBaseCommand {
-  static flags = {
-    ...GroupBaseCommand.flags,
-    'wait-for-readiness': Flags.boolean({ char: 'w', description: 'wait for nodes to be ready', default: false }),
-  };
+const GroupBaseCommand = require('../../oclif/command/GroupBaseCommand');
+const MuteOneLineError = require('../../oclif/errors/MuteOneLineError');
 
-  static description = 'Start group nodes';
-
+class GroupStartCommand extends GroupBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -62,3 +56,12 @@ export default class GroupStartCommand extends GroupBaseCommand {
     }
   }
 }
+
+GroupStartCommand.description = 'Start group nodes';
+
+GroupStartCommand.flags = {
+  ...GroupBaseCommand.flags,
+  'wait-for-readiness': Flags.boolean({ char: 'w', description: 'wait for nodes to be ready', default: false }),
+};
+
+module.exports = GroupStartCommand;

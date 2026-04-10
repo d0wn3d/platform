@@ -1,25 +1,43 @@
-const {
-  v0: {
-    GetProofsRequest,
-  },
-} = require('@dashevo/dapi-grpc');
-
 /**
- * @param {PlatformPromiseClient} driveClient
+ * @param {DriveClient} driveClient
  * @return {fetchProofForStateTransition}
  */
 function fetchProofForStateTransitionFactory(driveClient) {
   /**
    * @typedef {fetchProofForStateTransition}
-   * @param {Uint8Array} stateTransition
-   * @return {Promise<GetProofsResponse>}
+   * @param {AbstractStateTransition} stateTransition
+   * @return {Promise<Object>}
    */
   async function fetchProofForStateTransition(stateTransition) {
-    const request = new GetProofsRequest();
+    const modifiedIds = stateTransition.getModifiedDataIds();
 
-    request.setStateTransition(stateTransition);
+    let proof;
+    let metadata;
+    if (stateTransition.isDocumentStateTransition()) {
+      ({ documentsProof: proof, metadata } = await driveClient.fetchProofs(
+        {
+          documents: stateTransition.getTransitions().map((documentTransition) => ({
+            dataContractId: documentTransition.getDataContractId().toBuffer(),
+            documentId: documentTransition.getId().toBuffer(),
+            type: documentTransition.getType(),
+          })),
+        },
+      ));
+    } else if (stateTransition.isIdentityStateTransition()) {
+      ({ identitiesProof: proof, metadata } = await driveClient.fetchProofs(
+        {
+          identityIds: modifiedIds.map((identifier) => identifier.toBuffer()),
+        },
+      ));
+    } else if (stateTransition.isDataContractStateTransition()) {
+      ({ dataContractsProof: proof, metadata } = await driveClient.fetchProofs(
+        {
+          dataContractIds: modifiedIds.map((identifier) => identifier.toBuffer()),
+        },
+      ));
+    }
 
-    return driveClient.getProofs(request);
+    return { proof, metadata };
   }
 
   return fetchProofForStateTransition;

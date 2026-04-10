@@ -1,93 +1,166 @@
-import chalk from 'chalk';
-import { Flags } from '@oclif/core';
-import { OUTPUT_FORMATS } from '../../constants.js';
-import colors from '../../status/colors.js';
-import ConfigBaseCommand from '../../oclif/command/ConfigBaseCommand.js';
-import { MasternodeSyncAssetEnum } from '../../status/enums/masternodeSyncAsset.js';
-import { MasternodeStateEnum } from '../../status/enums/masternodeState.js';
-import printObject from '../../printers/printObject.js';
+const chalk = require('chalk');
 
-export default class MasternodeStatusCommand extends ConfigBaseCommand {
-  static description = 'Show masternode status details';
+const { Flags } = require('@oclif/core');
+const { OUTPUT_FORMATS } = require('../../constants');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    format: Flags.string({
-      description: 'display output format',
-      default: OUTPUT_FORMATS.PLAIN,
-      options: Object.values(OUTPUT_FORMATS),
-    }),
-  };
+const ConfigBaseCommand = require('../../oclif/command/ConfigBaseCommand');
+const CoreService = require('../../core/CoreService');
+const blocksToTime = require('../../util/blocksToTime');
+const getPaymentQueuePosition = require('../../util/getPaymentQueuePosition');
+const printObject = require('../../printers/printObject');
 
+const ContainerIsNotPresentError = require('../../docker/errors/ContainerIsNotPresentError');
+
+class MasternodeStatusCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
+   * @param {DockerCompose} dockerCompose
+   * @param {createRpcClient} createRpcClient
    * @param {Config} config
-   * @param getMasternodeScope getMasternodeScope
    * @return {Promise<void>}
    */
   async runWithDependencies(
     args,
     flags,
+    dockerCompose,
+    createRpcClient,
     config,
-    getMasternodeScope,
   ) {
-    const plain = {
-      'Masternode State': 'n/a',
-      'Masternode Sync Status': 'n/a',
-      'ProTx Hash': 'n/a',
-      'PoSe Penalty': 'n/a',
-      'Last paid block': 'n/a',
-      'Last paid time': 'n/a',
-      'Enabled count': 'n/a',
-      'Payment queue position': 'n/a',
-      'Next payment time': 'n/a',
-    };
+    const coreService = new CoreService(
+      config,
+      createRpcClient(
+        {
+          port: config.get('core.rpc.port'),
+          user: config.get('core.rpc.user'),
+          pass: config.get('core.rpc.password'),
+        },
+      ),
+      dockerCompose.docker.getContainer('core'),
+    );
 
     if (config.get('core.masternode.enable') === false) {
-      if (process.env.DEBUG) {
-        // eslint-disable-next-line no-console
-        console.error('This is not a masternode!');
-      }
+      // eslint-disable-next-line no-console
+      console.log('This is not a masternode!');
+      this.exit();
     }
 
-    const scope = await getMasternodeScope(config);
+    // Collect data
+    const { result: mnsyncStatus } = await coreService.getRpcClient().mnsync('status');
+    const {
+      result: {
+        blocks: coreBlocks,
+        verificationprogress: coreVerificationProgress,
+      },
+    } = await coreService.getRpcClient().getBlockchainInfo();
 
-    if (flags.format === OUTPUT_FORMATS.PLAIN) {
-      if (scope.syncAsset === MasternodeSyncAssetEnum.MASTERNODE_SYNC_FINISHED) {
-        plain['Masternode State'] = (scope.state === MasternodeStateEnum.READY
-          ? chalk.green : chalk.red)(scope.state) || 'n/a';
+    const {
+      result: {
+        enabled: masternodeEnabledCount,
+      },
+    } = await coreService.getRpcClient().masternode('count');
+
+    const {
+      result: {
+        dmnState: masternodeDmnState,
+        state: masternodeState,
+        status: masternodeStatus,
+        proTxHash: masternodeProTxHash,
+      },
+    } = await coreService.getRpcClient().masternode('status');
+
+    let sentinelState = (await dockerCompose.execCommand(
+      config.toEnvs(),
+      'sentinel',
+      'python bin/sentinel.py',
+    )).out.split(/\r?\n/)[0];
+
+    // Determine status
+    let status;
+    try {
+      ({
+        State: {
+          Status: status,
+        },
+      } = await dockerCompose.inspectService(config.toEnvs(), 'core'));
+    } catch (e) {
+      if (e instanceof ContainerIsNotPresentError) {
+        status = 'not started';
+      }
+    }
+    if (status === 'running' && mnsyncStatus.AssetName !== 'MASTERNODE_SYNC_FINISHED') {
+      status = `syncing ${(coreVerificationProgress * 100).toFixed(2)}%`;
+    }
+
+    // Determine payment queue position
+    let paymentQueuePosition;
+    let lastPaidTime;
+    if (masternodeState === 'READY') {
+      paymentQueuePosition = getPaymentQueuePosition(
+        masternodeDmnState, masternodeEnabledCount, coreBlocks,
+      );
+
+      // Determine last paid time
+      if (masternodeDmnState.lastPaidHeight === 0) {
+        lastPaidTime = 'Never';
       } else {
-        plain['Masternode Sync Status'] = scope.syncAsset ? chalk.yellow(scope.syncAsset) : 'n/a';
+        lastPaidTime = `${blocksToTime(coreBlocks - masternodeDmnState.lastPaidHeight)} ago`;
       }
-
-      plain['Total Masternodes'] = scope.masternodeTotal ?? 'n/a';
-      plain['Enabled Masternodes'] = scope.masternodeEnabled ?? 'n/a';
-      plain['Total Evonodes'] = scope.evonodeTotal ?? 'n/a';
-      plain['Enabled Evonodes'] = scope.evonodeEnabled ?? 'n/a';
-
-      if (scope.state === MasternodeStateEnum.READY) {
-        const {
-          lastPaidHeight, lastPaidTime,
-          paymentQueuePosition, nextPaymentTime,
-          poSePenalty,
-        } = scope.nodeState;
-
-        plain['ProTx Hash'] = scope.proTxHash || 'n/a';
-        plain['PoSe Penalty'] = colors.poSePenalty(
-          poSePenalty,
-          scope.masternodeEnabled,
-          scope.evonodeEnabled,
-        )(`${poSePenalty}`) || 'n/a';
-        plain['Last paid block'] = lastPaidHeight ?? 'n/a';
-        plain['Last paid time'] = lastPaidHeight === 0 ? 'Never' : (lastPaidTime || 'n/a');
-        plain['Payment queue position'] = paymentQueuePosition ?? 'n/a';
-        plain['Next payment time'] = `in ${nextPaymentTime}` || 'n/a';
-      }
-
-      return printObject(plain, flags.format);
     }
 
-    return printObject(scope, flags.format);
+    // Apply colors
+    if (status === 'running') {
+      status = chalk.green(status);
+    } else if (status.startsWith('syncing')) {
+      status = chalk.yellow(status);
+    } else {
+      status = chalk.red(status);
+    }
+
+    if (sentinelState === '') {
+      sentinelState = chalk.green('No errors');
+    } else {
+      sentinelState = chalk.red(sentinelState);
+    }
+
+    let masternodePoSePenalty;
+    if (masternodeStatus === 'Ready') {
+      if (masternodeDmnState.PoSePenalty === 0) {
+        masternodePoSePenalty = chalk.green(masternodeDmnState.PoSePenalty);
+      } else if (masternodeDmnState.PoSePenalty < masternodeEnabledCount) {
+        masternodePoSePenalty = chalk.yellow(masternodeDmnState.PoSePenalty);
+      } else {
+        masternodePoSePenalty = chalk.red(masternodeDmnState.PoSePenalty);
+      }
+    }
+
+    const outputRows = {
+      'Masternode status': (masternodeState === 'READY' ? chalk.green : chalk.red)(masternodeStatus),
+      'Sentinel status': (sentinelState !== '' ? sentinelState : 'No errors'),
+    };
+
+    if (masternodeState === 'READY') {
+      outputRows['ProTx Hash'] = masternodeProTxHash;
+      outputRows['PoSe Penalty'] = masternodePoSePenalty;
+      outputRows['Last paid block'] = masternodeDmnState.lastPaidHeight;
+      outputRows['Last paid time'] = lastPaidTime;
+      outputRows['Payment queue position'] = `${paymentQueuePosition}/${masternodeEnabledCount}`;
+      outputRows['Next payment time'] = `in ${blocksToTime(paymentQueuePosition)}`;
+    }
+
+    printObject(outputRows, flags.format);
   }
 }
+
+MasternodeStatusCommand.description = 'Show masternode status details';
+
+MasternodeStatusCommand.flags = {
+  ...ConfigBaseCommand.flags,
+  format: Flags.string({
+    description: 'display output format',
+    default: OUTPUT_FORMATS.PLAIN,
+    options: Object.values(OUTPUT_FORMATS),
+  }),
+};
+
+module.exports = MasternodeStatusCommand;

@@ -3,7 +3,7 @@
  * @param docker
  * @return {stopAllContainers}
  */
-export default function stopAllContainersFactory(docker) {
+function stopAllContainersFactory(docker) {
   /**
    * @typedef {stopAllContainers}
    * @param {string[]} containersIds
@@ -13,22 +13,25 @@ export default function stopAllContainersFactory(docker) {
    */
   async function stopAllContainers(containersIds, options = {}) {
     await Promise.all(containersIds.map(async (containerId) => {
-      const container = docker.getContainer(containerId);
-
+      // stop all containers
       try {
-        if (options.remove) {
-          await container.remove({ force: true });
-        } else {
-          await container.kill();
+        const container = docker.getContainer(containerId);
+        const { State: { Status: status } } = await container.inspect();
+
+        if (status === 'running') {
+          await container.stop();
+
+          if (options.remove) {
+            await container.remove();
+          }
         }
       } catch (e) {
-        // Skip if container is not found or already stopped
-        if (e.statusCode !== 404 && e.statusCode !== 409) {
-          throw e;
-        }
+        // just do nothing
       }
     }));
   }
 
   return stopAllContainers;
 }
+
+module.exports = stopAllContainersFactory;

@@ -1,11 +1,7 @@
 const { EventEmitter } = require('events');
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
 const {
-  createBloomFilter,
-  parseRawTransactions,
-  parseRawMerkleBlock,
-  parseRawInstantLocks,
-  getTxHashesFromMerkleBlock,
+  createBloomFilter, parseRawTransactions, parseRawMerkleBlock, parseRawInstantLocks,
 } = require('./utils');
 
 const logger = require('../../../logger');
@@ -46,8 +42,6 @@ class TransactionsReader extends EventEmitter {
    * @param {Function} [createHistoricalSyncStream]
    * @param {Function} [createContinuousSyncStream]
    */
-  // TODO move options to as last param
-  // eslint-disable-next-line default-param-last
   constructor(options = {}, createHistoricalSyncStream, createContinuousSyncStream) {
     super();
     this.network = options.network;
@@ -164,20 +158,10 @@ class TransactionsReader extends EventEmitter {
           const transactions = parseRawTransactions(rawTransactions, addresses, this.network);
 
           if (transactions.length) {
-            this.logger.silly('[TransactionsReader] Received historical transactions from stream', {
-              txids: transactions.map((tx) => tx.hash),
-            });
             this.emit(EVENTS.HISTORICAL_TRANSACTIONS, transactions);
           }
         } else if (rawMerkleBlock) {
           const merkleBlock = parseRawMerkleBlock(rawMerkleBlock);
-          const blockHash = merkleBlock && merkleBlock.header
-            ? merkleBlock.header.hash
-            : undefined;
-
-          this.logger.silly('[TransactionsReader] Received historical merkle block from stream', {
-            blockHash,
-          });
 
           let rejected = false;
           let accepted = false;
@@ -292,9 +276,7 @@ class TransactionsReader extends EventEmitter {
       throw new Error(`Invalid fromBlockHeight: ${fromBlockHeight}`);
     }
 
-    let currentAddresses = addresses;
-
-    const bloomFilter = createBloomFilter(currentAddresses);
+    const bloomFilter = createBloomFilter(addresses);
     const stream = await this.createContinuousSyncStream(bloomFilter, {
       fromBlockHeight,
       count: 0,
@@ -303,42 +285,10 @@ class TransactionsReader extends EventEmitter {
 
     this.logger.silly('[TransactionsReader] Started continuous sync with', {
       fromBlockHeight,
-      _addressesCount: currentAddresses.length,
+      _addressesCount: addresses.length,
     });
 
     let lastSyncedBlockHeight = fromBlockHeight;
-    // Array of addresses generated to maintain BIP32 gap
-    let addressesGenerated = [];
-
-    /**
-     * Restarts stream with newly generated addresses.
-     */
-    const expandBloomFilter = () => {
-      if (addressesGenerated.length === 0) {
-        throw new Error('Can\'t expand bloom filter: no new addresses were generated.');
-      }
-
-      // Restart stream to expand bloom filter
-      this.cancelStream(stream);
-      this.continuousSyncStream = null;
-
-      const resumeFromHeight = Math.max(1, lastSyncedBlockHeight);
-      const newAddresses = [...currentAddresses, ...addressesGenerated];
-      currentAddresses = newAddresses;
-      this.logger.silly('[TransactionsReader] New addresses generated. Restarting continuous sync with', {
-        fromBlockHeight: resumeFromHeight,
-        _addressesCount: newAddresses.length,
-      });
-
-      this.startContinuousSync(
-        resumeFromHeight,
-        newAddresses,
-      ).then((newStream) => {
-        this.continuousSyncStream = newStream;
-      }).catch((e) => {
-        this.emit(EVENTS.ERROR, e);
-      });
-    };
 
     const dataHandler = (data) => {
       const rawTransactions = data.getRawTransactions();
@@ -346,40 +296,38 @@ class TransactionsReader extends EventEmitter {
       const rawMerkleBlock = data.getRawMerkleBlock();
 
       if (rawTransactions) {
-        // Failsafe mechanism to backup bloom filter expansion handled by instant locks.
-        // (in case instant locks were not received by wallet for whatever reason)
-        if (addressesGenerated.length) {
-          expandBloomFilter();
-          return;
-        }
-
-        const transactions = parseRawTransactions(rawTransactions, currentAddresses, this.network);
+        const transactions = parseRawTransactions(rawTransactions, addresses, this.network);
 
         /**
-         * @param {string[]} newAddresses
+         * @param {string[]} addressesGenerated
          */
-        const handleNewAddresses = (newAddresses) => {
-          addressesGenerated = newAddresses;
+        const handleNewAddresses = (addressesGenerated) => {
+          if (addressesGenerated.length) {
+            // Restart stream to expand bloom filter
+            this.cancelStream(stream);
+            this.continuousSyncStream = null;
+
+            const newAddresses = [...addresses, ...addressesGenerated];
+            this.logger.silly('[TransactionsReader] New addresses generated. Restarting continuous sync with', {
+              fromBlockHeight,
+              _addressesCount: newAddresses.length,
+            });
+            this.startContinuousSync(
+              fromBlockHeight,
+              newAddresses,
+            ).then((newStream) => {
+              this.continuousSyncStream = newStream;
+            }).catch((e) => {
+              this.emit(EVENTS.ERROR, e);
+            });
+          }
         };
 
         if (transactions.length) {
-          this.logger.silly('[TransactionsReader] Received continuous transactions from stream', {
-            txids: transactions.map((tx) => tx.hash),
-          });
           this.emit(EVENTS.NEW_TRANSACTIONS, { transactions, handleNewAddresses });
         }
       } else if (rawMerkleBlock) {
         const merkleBlock = parseRawMerkleBlock(rawMerkleBlock);
-        const blockHash = merkleBlock && merkleBlock.header
-          ? merkleBlock.header.hash
-          : undefined;
-
-        const txids = Array.from(getTxHashesFromMerkleBlock(merkleBlock));
-
-        this.logger.silly('[TransactionsReader] Received continuous merkle block from stream', {
-          blockHash,
-          txids,
-        });
 
         let rejected = false;
         let accepted = false;
@@ -417,16 +365,10 @@ class TransactionsReader extends EventEmitter {
 
         this.emit(EVENTS.MERKLE_BLOCK, { merkleBlock, acceptMerkleBlock, rejectMerkleBlock });
       } else if (rawInstantLocks) {
+        // TODO(spv): write tests
         const instantLocks = parseRawInstantLocks(rawInstantLocks);
         this.logger.debug('[TransactionsReader] Obtained instant locks for transactions', { hashes: instantLocks.map((isLock) => isLock.txid).join(',') });
         this.emit(EVENTS.INSTANT_LOCKS, instantLocks);
-
-        // TODO: implement matching logic between tx hashes that produced new addresses
-        //   and instant locks? (To make sure that all instant locks actually made it to the wallet)
-        // Handle addresses generated as an effect of TX data event
-        if (addressesGenerated.length) {
-          expandBloomFilter();
-        }
       }
     };
 
@@ -440,15 +382,14 @@ class TransactionsReader extends EventEmitter {
     };
 
     const beforeReconnectHandler = (updateArguments) => {
-      const resumeFromHeight = Math.max(1, lastSyncedBlockHeight);
       this.logger.silly('[TransactionsReader] Reconnecting to stream with', {
-        fromBlockHeight: resumeFromHeight,
-        _addressesCount: currentAddresses.length,
+        fromBlockHeight: lastSyncedBlockHeight,
+        _addressesCount: addresses.length,
       });
       updateArguments(
-        createBloomFilter(currentAddresses),
+        createBloomFilter(addresses),
         {
-          fromBlockHeight: resumeFromHeight,
+          fromBlockHeight: lastSyncedBlockHeight,
           count: 0,
         },
       );

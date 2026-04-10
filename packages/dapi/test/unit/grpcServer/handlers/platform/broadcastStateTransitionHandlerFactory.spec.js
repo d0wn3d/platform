@@ -3,24 +3,21 @@ const {
     error: {
       InvalidArgumentGrpcError,
       AlreadyExistsGrpcError,
-      UnavailableGrpcError,
-      ResourceExhaustedGrpcError,
-      InternalGrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
     BroadcastStateTransitionResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const { default: loadWasmDpp, DashPlatformProtocol } = require('@dashevo/wasm-dpp');
-const getDataContractFixture = require('@dashevo/wasm-dpp/lib/test/fixtures/getDataContractFixture');
+const GoBytePlatformProtocol = require('@gobyteevo/dpp');
+const getDataContractFixture = require('@gobyteevo/dpp/lib/test/fixtures/getDataContractFixture');
 
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
-const NotFoundGrpcError = require('@dashevo/grpc-common/lib/server/error/NotFoundGrpcError');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const NotFoundGrpcError = require('@gobyteevo/grpc-common/lib/server/error/NotFoundGrpcError');
 const cbor = require('cbor');
 const GrpcCallMock = require('../../../../../lib/test/mock/GrpcCallMock');
 
@@ -37,16 +34,12 @@ describe('broadcastStateTransitionHandlerFactory', () => {
   let log;
   let code;
   let createGrpcErrorFromDriveResponseMock;
-  let requestTenderRpcMock;
-
-  before(async () => {
-    await loadWasmDpp();
-  });
 
   beforeEach(async function beforeEach() {
-    const dpp = new DashPlatformProtocol(null, null);
+    const dpp = new GoBytePlatformProtocol();
+    await dpp.initialize();
 
-    const dataContractFixture = await getDataContractFixture();
+    const dataContractFixture = getDataContractFixture();
     stateTransitionFixture = dpp.dataContract.createDataContractCreateTransition(
       dataContractFixture,
     );
@@ -84,14 +77,11 @@ describe('broadcastStateTransitionHandlerFactory', () => {
       request: this.sinon.stub().resolves(response),
     };
 
-    requestTenderRpcMock = this.sinon.stub();
-
     createGrpcErrorFromDriveResponseMock = this.sinon.stub();
 
     broadcastStateTransitionHandler = broadcastStateTransitionHandlerFactory(
       rpcClientMock,
       createGrpcErrorFromDriveResponseMock,
-      requestTenderRpcMock,
     );
   });
 
@@ -119,84 +109,31 @@ describe('broadcastStateTransitionHandlerFactory', () => {
     const tx = stateTransitionFixture.toBuffer().toString('base64');
 
     expect(result).to.be.an.instanceOf(BroadcastStateTransitionResponse);
-    expect(rpcClientMock.request).to.be.calledOnceWith('broadcast_tx', { tx });
+    expect(rpcClientMock.request).to.be.calledOnceWith('broadcast_tx_sync', { tx });
   });
 
-  it('should throw a UnavailableGrpcError if tenderdash hands up', async () => {
-    const error = new Error('socket hang up');
-    rpcClientMock.request.throws(error);
+  it('should throw an error if transaction broadcast returns error', async () => {
+    const error = { code: -1, message: "Something didn't work", data: 'Some data' };
+
+    response.error = error;
 
     try {
       await broadcastStateTransitionHandler(call);
 
-      expect.fail('should throw UnavailableGrpcError');
+      expect.fail('should throw an error');
     } catch (e) {
-      expect(e).to.be.an.instanceOf(UnavailableGrpcError);
-      expect(e.getMessage()).to.equal('Tenderdash is not available');
+      expect(e.message).to.equal(error.message);
+      expect(e.data).to.equal(error.data);
+      expect(e.code).to.equal(error.code);
     }
   });
 
-  it('should throw a UnavailableGrpcError if broadcast confirmation not received', async () => {
-    response.error = {
-      code: -32603,
-      message: 'Internal error',
-      data: 'broadcast confirmation not received: heya',
-    };
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw UnavailableGrpcError');
-    } catch (e) {
-      expect(e).to.be.an.instanceOf(UnavailableGrpcError);
-      expect(e.getMessage()).to.equal(response.error.data);
-    }
-  });
-
-  it('should throw an InvalidArgumentGrpcError if state transition size is too big', async () => {
-    response.error = {
-      code: -32603,
-      message: 'Internal error',
-      data: 'Tx too large. La la la',
-    };
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw UnavailableGrpcError');
-    } catch (e) {
-      expect(e).to.be.an.instanceOf(InvalidArgumentGrpcError);
-      expect(e.getMessage()).to.equal('state transition is too large. La la la');
-    }
-  });
-
-  it('should throw a ResourceExhaustedGrpcError if mempool is full', async () => {
-    response.error = {
-      code: -32603,
-      message: 'Internal error',
-      data: 'mempool is full: heya',
-    };
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw UnavailableGrpcError');
-    } catch (e) {
-      expect(e).to.be.an.instanceOf(ResourceExhaustedGrpcError);
-      expect(e.getMessage()).to.equal(response.error.data);
-    }
-  });
-
-  it('should throw AlreadyExistsGrpcError if transaction in mempool', async () => {
+  it('should throw FailedPreconditionGrpcError if transaction was broadcasted twice', async () => {
     response.error = {
       code: -32603,
       message: 'Internal error',
       data: 'tx already exists in cache',
     };
-
-    requestTenderRpcMock.withArgs('unconfirmed_txs').resolves({
-      txs: [stateTransitionFixture.toBuffer().toString('base64')],
-    });
 
     try {
       await broadcastStateTransitionHandler(call);
@@ -204,78 +141,11 @@ describe('broadcastStateTransitionHandlerFactory', () => {
       expect.fail('should throw AlreadyExistsGrpcError');
     } catch (e) {
       expect(e).to.be.an.instanceOf(AlreadyExistsGrpcError);
-      expect(e.getMessage()).to.equal('state transition already in mempool');
+      expect(e.getMessage()).to.equal('State transition already in chain');
     }
   });
 
-  it('should throw AlreadyExistsGrpcError if transaction in chain', async () => {
-    response.error = {
-      code: -32603,
-      message: 'Internal error',
-      data: 'tx already exists in cache',
-    };
-
-    requestTenderRpcMock.withArgs('tx').resolves({
-      tx_result: { },
-    });
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw AlreadyExistsGrpcError');
-    } catch (e) {
-      expect(e).to.be.an.instanceOf(AlreadyExistsGrpcError);
-      expect(e.getMessage()).to.equal('state transition already in chain');
-    }
-  });
-
-  it('should throw consensus result for invalid transition in cache', async () => {
-    response.error = {
-      code: -32603,
-      message: 'Internal error',
-      data: 'tx already exists in cache',
-    };
-
-    requestTenderRpcMock.withArgs('check_tx').resolves({
-      code: 1,
-      info: 'some info',
-    });
-
-    const error = new Error('some error');
-
-    createGrpcErrorFromDriveResponseMock.resolves(error);
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw consensus error');
-    } catch (e) {
-      expect(e).to.equal(error);
-    }
-  });
-
-  it('should throw internal error for transition in cache that passing check tx', async () => {
-    response.error = {
-      code: -32603,
-      message: 'Internal error',
-      data: 'tx already exists in cache',
-    };
-
-    requestTenderRpcMock.withArgs('check_tx').resolves({
-      code: 0,
-    });
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw InternalError');
-    } catch (e) {
-      expect(e).to.be.an.instanceOf(InternalGrpcError);
-      expect(e.getMessage()).to.equal('Internal error');
-    }
-  });
-
-  it('should throw a gRPC error based on drive\'s response', async () => {
+  it('should throw call createGrpcErrorFromDriveResponse if error code is not 0', async () => {
     const message = 'not found';
     const metadata = {
       data: 'some data',
@@ -301,22 +171,6 @@ describe('broadcastStateTransitionHandlerFactory', () => {
         response.result.code,
         response.result.info,
       );
-    }
-  });
-
-  it('should throw an error if transaction broadcast returns unknown error', async () => {
-    const error = { code: -1, message: "Something didn't work", data: 'Some data' };
-
-    response.error = error;
-
-    try {
-      await broadcastStateTransitionHandler(call);
-
-      expect.fail('should throw an error');
-    } catch (e) {
-      expect(e.message).to.equal(error.message);
-      expect(e.data).to.equal(error.data);
-      expect(e.code).to.equal(error.code);
     }
   });
 });

@@ -15,7 +15,7 @@ class StateTransitionsBenchmark extends AbstractBenchmark {
 
   /**
    * @param {Context} context
-   * @param {Client} context.dash
+   * @param {Client} context.gobyte
    * @param {Identity} context.identity
    * @returns {Mocha.Suite}
    */
@@ -39,7 +39,7 @@ class StateTransitionsBenchmark extends AbstractBenchmark {
             console.dir(stateTransition.toJSON(), { depth: Infinity });
           }
 
-          await context.dash.platform.broadcastStateTransition(stateTransition);
+          await context.gobyte.platform.broadcastStateTransition(stateTransition);
 
           const match = createStateTransitionMatch(
             stateTransition,

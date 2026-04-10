@@ -1,6 +1,5 @@
-import DashCoreLib from '@dashevo/dashcore-lib';
+const { PrivateKey } = require('@gobyteevo/gobytecore-lib');
 
-const { PrivateKey } = DashCoreLib;
 /**
  *
  * @typedef {generateBlocks}
@@ -10,7 +9,7 @@ const { PrivateKey } = DashCoreLib;
  * @param {function(balance: number)} [progressCallback]
  * @returns {Promise<void>}
  */
-export default async function generateBlocks(
+async function generateBlocks(
   coreService,
   blocks,
   network,
@@ -33,3 +32,5 @@ export default async function generateBlocks(
     }
   } while (generatedBlocks < blocks);
 }
+
+module.exports = generateBlocks;

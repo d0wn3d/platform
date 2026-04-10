@@ -1,13 +1,8 @@
-import { table } from 'table';
-import GroupBaseCommand from '../../oclif/command/GroupBaseCommand.js';
+const { table } = require('table');
 
-export default class GroupListCommand extends GroupBaseCommand {
-  static description = 'List available groups';
+const GroupBaseCommand = require('../../oclif/command/GroupBaseCommand');
 
-  static flags = {
-    ...GroupBaseCommand.flags,
-  };
-
+class GroupListCommand extends GroupBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -27,3 +22,11 @@ export default class GroupListCommand extends GroupBaseCommand {
     console.log(output);
   }
 }
+
+GroupListCommand.description = 'List available groups';
+
+GroupListCommand.flags = {
+  ...GroupBaseCommand.flags,
+};
+
+module.exports = GroupListCommand;

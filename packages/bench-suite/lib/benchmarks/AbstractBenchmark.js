@@ -40,7 +40,7 @@ class AbstractBenchmark {
   /**
    * @abstract
    * @param {Context} context
-   * @param {Client} context.dash
+   * @param {Client} context.gobyte
    * @param {Identity} context.identity
    * @returns {Mocha.Suite}
    */

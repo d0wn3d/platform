@@ -8,14 +8,14 @@ const {
       AcknowledgingWritable,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
     BlockHeadersWithChainLocksResponse,
     BlockHeaders,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 const ProcessMediator = require('./ProcessMediator');
 const wait = require('../../../utils/wait');
 
@@ -121,7 +121,7 @@ function subscribeToBlockHeadersWithChainLocksHandlerFactory(
       throw e;
     }
 
-    const bestBlockHeight = chainDataProvider.getChainHeight();
+    const bestBlockHeight = await coreAPI.getBestBlockHeight();
 
     const historicalCount = count === 0 ? bestBlockHeight - fromBlock.height + 1 : count;
 

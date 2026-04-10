@@ -1,12 +1,8 @@
-const { Metadata, parseMetadata } = require('@dashevo/dapi-grpc');
-const GrpcError = require('@dashevo/grpc-common/lib/server/error/GrpcError');
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
-
-const {
-  ProtocolVersionParsingError,
-} = require('@dashevo/wasm-dpp');
-
+const { Metadata, parseMetadata } = require('@gobyteevo/dapi-grpc');
+const GrpcError = require('@gobyteevo/grpc-common/lib/server/error/GrpcError');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
 const cbor = require('cbor');
+const SerializedObjectParsingError = require('@gobyteevo/dpp/lib/errors/consensus/basic/decode/SerializedObjectParsingError');
 const createGrpcTransportError = require('../../../../lib/transport/GrpcTransport/createGrpcTransportError');
 const DAPIAddress = require('../../../../lib/dapiAddressProvider/DAPIAddress');
 const NotFoundError = require('../../../../lib/transport/GrpcTransport/errors/NotFoundError');
@@ -40,14 +36,14 @@ describe('createGrpcTransportError', () => {
     metadata.set('drive-error-data-bin', driveErrorDataBin);
   });
 
-  it('should return NotFoundError', async () => {
+  it('should return NotFoundError', () => {
     const grpcError = new GrpcError(
       GrpcErrorCodes.NOT_FOUND,
       'Not found',
     );
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -59,7 +55,7 @@ describe('createGrpcTransportError', () => {
     expect(error.getData()).to.deep.equal(errorData);
   });
 
-  it('should get code from metadata', async () => {
+  it('should get code from metadata', () => {
     metadata.set('code', GrpcErrorCodes.INVALID_ARGUMENT);
 
     const grpcError = new GrpcError(
@@ -69,7 +65,7 @@ describe('createGrpcTransportError', () => {
 
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -81,14 +77,14 @@ describe('createGrpcTransportError', () => {
     expect(error.getData()).to.deep.equal(errorData);
   });
 
-  it('should return InvalidRequestError', async () => {
+  it('should return InvalidRequestError', () => {
     const grpcError = new GrpcError(
       GrpcErrorCodes.INVALID_ARGUMENT,
       'Invalid arguments',
     );
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -100,7 +96,7 @@ describe('createGrpcTransportError', () => {
     expect(error.getData()).to.deep.equal(errorData);
   });
 
-  it('should return InternalServerError with stack', async () => {
+  it('should return InternalServerError with stack', () => {
     const errorWithStack = new Error('Some error');
     const grpcError = new GrpcError(
       GrpcErrorCodes.INTERNAL,
@@ -119,7 +115,7 @@ describe('createGrpcTransportError', () => {
 
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -134,14 +130,14 @@ describe('createGrpcTransportError', () => {
     expect(error.stack).to.deep.equal(`[REMOTE STACK] ${errorWithStack.stack}`);
   });
 
-  it('should return ServerError', async () => {
+  it('should return ServerError', () => {
     const grpcError = new GrpcError(
       GrpcErrorCodes.UNAVAILABLE,
       'Unavailable',
     );
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -153,24 +149,29 @@ describe('createGrpcTransportError', () => {
     expect(error.getData()).to.deep.equal(errorData);
   });
 
-  it('should return InvalidRequestDPPError', async () => {
+  it('should return InvalidRequestDPPError', () => {
+    const constructorArguments = ['arguments'];
+
     // grpc-js expects Buffer
-    let serializedError = new ProtocolVersionParsingError('test').serialize();
+    let driveErrorDataBin = cbor.encode({
+      arguments: constructorArguments,
+      ...errorData,
+    });
 
     // and grpc-web expects string
     // TODO: remove when we switch to single grpc implementation for both Node and Web
     if (typeof window !== 'undefined') {
-      serializedError = serializedError.toString('base64');
+      driveErrorDataBin = driveErrorDataBin.toString('base64');
     }
-    metadata.set('dash-serialized-consensus-error-bin', serializedError);
+    metadata.set('drive-error-data-bin', driveErrorDataBin);
 
     const grpcError = new GrpcError(
-      10001,
+      1001,
       'Parsing error',
     );
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -183,17 +184,18 @@ describe('createGrpcTransportError', () => {
 
     const consensusError = error.getConsensusError();
 
-    expect(consensusError).to.be.an.instanceOf(ProtocolVersionParsingError);
+    expect(consensusError).to.be.an.instanceOf(SerializedObjectParsingError);
+    expect(consensusError.getConstructorArguments()).to.deep.equal(constructorArguments);
   });
 
-  it('should return ResponseError', async () => {
+  it('should return ResponseError', () => {
     const grpcError = new GrpcError(
       6000,
       'Unknown error',
     );
     grpcError.metadata = metadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );
@@ -205,7 +207,7 @@ describe('createGrpcTransportError', () => {
     expect(error.getData()).to.deep.equal(errorData);
   });
 
-  it('should handle plain object metadata', async () => {
+  it('should handle plain object metadata', () => {
     const objectMetadata = parseMetadata(metadata);
     const grpcError = new GrpcError(
       GrpcErrorCodes.NOT_FOUND,
@@ -213,7 +215,7 @@ describe('createGrpcTransportError', () => {
     );
     grpcError.metadata = objectMetadata;
 
-    const error = await createGrpcTransportError(
+    const error = createGrpcTransportError(
       grpcError,
       dapiAddress,
     );

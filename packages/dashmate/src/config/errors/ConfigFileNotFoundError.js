@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class ConfigFileNotFoundError extends AbstractError {
+class ConfigFileNotFoundError extends AbstractError {
   /**
    * @param {string} configFilePath
    */
@@ -17,3 +17,5 @@ export default class ConfigFileNotFoundError extends AbstractError {
     return this.configFilePath;
   }
 }
+
+module.exports = ConfigFileNotFoundError;

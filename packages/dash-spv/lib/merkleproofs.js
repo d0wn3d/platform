@@ -1,4 +1,4 @@
-const DashUtil = require('@dashevo/dash-util');
+const GoByteUtil = require('@gobyteevo/gobyte-util');
 
 const merkleproofs = {
   /**
@@ -11,7 +11,7 @@ const merkleproofs = {
   validateTxProofs: (merkleBlock, transactions) => {
     let txToFilter = transactions.slice();
     if (typeof transactions[0] === 'string') {
-      txToFilter = txToFilter.map((tx) => DashUtil.toHash(tx).toString('hex'));
+      txToFilter = txToFilter.map((tx) => GoByteUtil.toHash(tx).toString('hex'));
     }
     return merkleBlock.validMerkleTree
       && txToFilter.filter((tx) => merkleBlock.hasTransaction(tx)).length === transactions.length;

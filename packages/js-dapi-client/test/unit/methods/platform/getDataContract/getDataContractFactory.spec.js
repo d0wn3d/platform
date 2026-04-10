@@ -6,9 +6,9 @@ const {
     ResponseMetadata,
     Proof,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const getDataContractFixture = require('@dashevo/wasm-dpp/lib/test/fixtures/getDataContractFixture');
+const getDataContractFixture = require('@gobyteevo/dpp/lib/test/fixtures/getDataContractFixture');
 
 const getDataContractFactory = require('../../../../../lib/methods/platform/getDataContract/getDataContractFactory');
 const getMetadataFixture = require('../../../../../lib/test/fixtures/getMetadataFixture');
@@ -25,11 +25,11 @@ describe('getDataContractFactory', () => {
   let proofFixture;
   let proof;
 
-  beforeEach(async function beforeEach() {
-    dataContractFixture = await getDataContractFixture();
+  beforeEach(function beforeEach() {
+    dataContractFixture = getDataContractFixture();
 
-    const { GetDataContractResponseV0 } = GetDataContractResponse;
     response = new GetDataContractResponse();
+    response.setDataContract(dataContractFixture.toBuffer());
 
     metadataFixture = getMetadataFixture();
     proofFixture = getProofFixture();
@@ -37,14 +37,8 @@ describe('getDataContractFactory', () => {
     const metadata = new ResponseMetadata();
     metadata.setHeight(metadataFixture.height);
     metadata.setCoreChainLockedHeight(metadataFixture.coreChainLockedHeight);
-    metadata.setTimeMs(metadataFixture.timeMs);
-    metadata.setProtocolVersion(metadataFixture.protocolVersion);
 
-    response.setV0(
-      new GetDataContractResponseV0()
-        .setMetadata(metadata)
-        .setDataContract(dataContractFixture.toBuffer()),
-    );
+    response.setMetadata(metadata);
 
     grpcTransportMock = {
       request: this.sinon.stub().resolves(response),
@@ -58,23 +52,18 @@ describe('getDataContractFactory', () => {
 
     proof = new Proof();
 
-    proof.setQuorumHash(proofFixture.quorumHash);
+    proof.setSignatureLlmqHash(proofFixture.signatureLLMQHash);
     proof.setSignature(proofFixture.signature);
-    proof.setGrovedbProof(proofFixture.merkleProof);
-    proof.setRound(proofFixture.round);
+    proof.setMerkleProof(proofFixture.merkleProof);
   });
 
   it('should return data contract', async () => {
     const contractId = dataContractFixture.getId();
     const result = await getDataContract(contractId, options);
 
-    const { GetDataContractRequestV0 } = GetDataContractRequest;
     const request = new GetDataContractRequest();
-    request.setV0(
-      new GetDataContractRequestV0()
-        .setId(contractId)
-        .setProve(false),
-    );
+    request.setId(contractId);
+    request.setProve(false);
 
     expect(grpcTransportMock.request.getCall(0).args).to.have.deep.members([
       PlatformPromiseClient,
@@ -84,32 +73,24 @@ describe('getDataContractFactory', () => {
     ]);
     expect(result.getDataContract()).to.deep.equal(dataContractFixture.toBuffer());
     expect(result.getProof()).to.equal(undefined);
-
-    expect(result.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
-    expect(result.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(result.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(result.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
+    expect(result.getMetadata()).to.deep.equal(metadataFixture);
+    expect(result.getMetadata().getHeight()).to.equal(metadataFixture.height);
+    expect(result.getMetadata().getCoreChainLockedHeight()).to.equal(
+      metadataFixture.coreChainLockedHeight,
+    );
   });
 
   it('should return proof', async () => {
     options.prove = true;
-    response.getV0().setProof(proof);
-    response.getV0().setDataContract(undefined);
+    response.setProof(proof);
+    response.setDataContract(undefined);
 
     const contractId = dataContractFixture.getId();
     const result = await getDataContract(contractId, options);
 
-    const { GetDataContractRequestV0 } = GetDataContractRequest;
     const request = new GetDataContractRequest();
-    request.setV0(
-      new GetDataContractRequestV0()
-        .setId(contractId)
-        .setProve(true),
-    );
+    request.setId(contractId);
+    request.setProve(true);
 
     expect(grpcTransportMock.request.getCall(0).args).to.have.deep.members([
       PlatformPromiseClient,
@@ -119,21 +100,15 @@ describe('getDataContractFactory', () => {
     ]);
 
     expect(result.getDataContract()).to.deep.equal(Buffer.alloc(0));
-
     expect(result.getProof()).to.be.an.instanceOf(ProofClass);
-    expect(result.getProof().getGrovedbProof()).to.deep.equal(proofFixture.merkleProof);
-    expect(result.getProof().getQuorumHash()).to.deep.equal(proofFixture.quorumHash);
+    expect(result.getProof().getMerkleProof()).to.deep.equal(proofFixture.merkleProof);
+    expect(result.getProof().getSignatureLLMQHash()).to.deep.equal(proofFixture.signatureLLMQHash);
     expect(result.getProof().getSignature()).to.deep.equal(proofFixture.signature);
-    expect(result.getProof().getRound()).to.deep.equal(proofFixture.round);
-
-    expect(result.getMetadata().getHeight())
-      .to.deep.equal(BigInt(metadataFixture.height));
-    expect(result.getMetadata().getCoreChainLockedHeight())
-      .to.deep.equal(metadataFixture.coreChainLockedHeight);
-    expect(result.getMetadata().getTimeMs())
-      .to.deep.equal(BigInt(metadataFixture.timeMs));
-    expect(result.getMetadata().getProtocolVersion())
-      .to.deep.equal(metadataFixture.protocolVersion);
+    expect(result.getMetadata()).to.deep.equal(metadataFixture);
+    expect(result.getMetadata().getHeight()).to.equal(metadataFixture.height);
+    expect(result.getMetadata().getCoreChainLockedHeight()).to.equal(
+      metadataFixture.coreChainLockedHeight,
+    );
   });
 
   it('should throw unknown error', async () => {
@@ -142,13 +117,9 @@ describe('getDataContractFactory', () => {
 
     grpcTransportMock.request.throws(error);
 
-    const { GetDataContractRequestV0 } = GetDataContractRequest;
     const request = new GetDataContractRequest();
-    request.setV0(
-      new GetDataContractRequestV0()
-        .setId(contractId.toBuffer())
-        .setProve(false),
-    );
+    request.setId(contractId.toBuffer());
+    request.setProve(false);
 
     try {
       await getDataContract(contractId, options);

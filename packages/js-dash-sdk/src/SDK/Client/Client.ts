@@ -1,17 +1,16 @@
 import { EventEmitter } from 'events';
-import { Account, Wallet } from '@dashevo/wallet-lib';
-import DAPIClientTransport from '@dashevo/wallet-lib/src/transport/DAPIClientTransport/DAPIClientTransport';
-import { Network } from '@dashevo/dashcore-lib';
-import DAPIClient from '@dashevo/dapi-client';
-import { contractId as dpnsContractId } from '@dashevo/dpns-contract/lib/systemIds';
-import { contractId as dashpayContractId } from '@dashevo/dashpay-contract/lib/systemIds';
-import { contractId as masternodeRewardSharesContractId } from '@dashevo/masternode-reward-shares-contract/lib/systemIds';
-import { contractId as withdrawalsContractId } from '@dashevo/withdrawals-contract/lib/systemIds';
+import { Account, Wallet } from "@gobyteevo/wallet-lib";
+import DAPIClientTransport from "@gobyteevo/wallet-lib/src/transport/DAPIClientTransport/DAPIClientTransport"
 import { Platform } from './Platform';
-import { ClientApps, ClientAppsOptions } from './ClientApps';
+import { Network } from "@gobyteevo/gobytecore-lib";
+import DAPIClient from "@gobyteevo/dapi-client";
+import { contractId as dpnsContractId } from "@gobyteevo/dpns-contract/lib/systemIds";
+import { contractId as gobytepayContractId } from "@gobyteevo/gobytepay-contract/lib/systemIds";
+import { contractId as masternodeRewardSharesContractId } from "@gobyteevo/masternode-reward-shares-contract/lib/systemIds";
+import { ClientApps, ClientAppsOptions } from "./ClientApps";
 
 export interface WalletOptions extends Wallet.IWalletOptions {
-  defaultAccountIndex?: number;
+    defaultAccountIndex?: number;
 }
 
 /**
@@ -28,170 +27,147 @@ export interface WalletOptions extends Wallet.IWalletOptions {
  * @param {number} [baseBanTime=60000]
  */
 export interface ClientOpts {
-  apps?: ClientAppsOptions,
-  wallet?: WalletOptions,
-  dapiAddressProvider?: any,
-  dapiAddresses?: any[],
-  seeds?: any[],
-  network?: Network | string,
-  timeout?: number,
-  retries?: number,
-  baseBanTime?: number,
-  driveProtocolVersion?: number,
-  blockHeadersProviderOptions?: any,
-  blockHeadersProvider?: any
+    apps?: ClientAppsOptions,
+    wallet?: WalletOptions,
+    dapiAddressProvider?: any,
+    dapiAddresses?: any[],
+    seeds?: any[],
+    network?: Network | string,
+    timeout?: number,
+    retries?: number,
+    baseBanTime?: number,
+    driveProtocolVersion?: number,
 }
 
 /**
- * Client class that wraps all components together
- * to allow integrated payments on both the Dash Network (layer 1)
- * and the Dash Platform (layer 2).
+ * Client class that wraps all components together to allow integrated payments on both the GoByte Network (layer 1)
+ * and the GoByte Platform (layer 2).
  */
 export class Client extends EventEmitter {
-  public network: string = 'mainnet';
+    public network: string = 'testnet';
+    public wallet: Wallet | undefined;
+    public account: Account | undefined;
+    public platform: Platform;
+    public defaultAccountIndex: number | undefined = 0;
+    private readonly dapiClient: DAPIClient;
+    private readonly apps: ClientApps;
+    private options: ClientOpts;
 
-  public wallet: Wallet | undefined;
-
-  public account: Account | undefined;
-
-  public platform: Platform;
-
-  public defaultAccountIndex: number | undefined = 0;
-
-  private readonly dapiClient: DAPIClient;
-
-  private readonly apps: ClientApps;
-
-  private options: ClientOpts;
-
-  /**
+    /**
      * Construct some instance of SDK Client
      *
      * @param {ClientOpts} [options] - options for SDK Client
      */
-  constructor(options: ClientOpts = {}) {
-    super();
+    constructor(options: ClientOpts = {}) {
+        super();
 
-    this.options = options;
+        this.options = options;
 
-    this.network = this.options.network ? this.options.network.toString() : 'mainnet';
+        this.network = this.options.network ? this.options.network.toString() : 'testnet';
 
-    // Initialize DAPI Client
-    const dapiClientOptions = {
-      network: this.network,
-      loggerOptions: {
-        identifier: '',
-      },
-    };
+        // Initialize DAPI Client
+        const dapiClientOptions = {
+            network: this.network,
+        };
 
-    [
-      'dapiAddressProvider',
-      'dapiAddresses',
-      'seeds',
-      'timeout',
-      'retries',
-      'baseBanTime',
-      'blockHeadersProviderOptions',
-      'blockHeadersProvider',
-    ].forEach((optionName) => {
-      // eslint-disable-next-line
-      if (this.options.hasOwnProperty(optionName)) {
-        dapiClientOptions[optionName] = this.options[optionName];
-      }
-    });
+        [
+            'dapiAddressProvider',
+            'dapiAddresses',
+            'seeds',
+            'timeout',
+            'retries',
+            'baseBanTime',
+            'blockHeadersProviderOptions',
+            'blockHeadersProvider'
+        ].forEach((optionName) => {
+            if (this.options.hasOwnProperty(optionName)) {
+                dapiClientOptions[optionName] = this.options[optionName];
+            }
+        });
 
-    // Initialize a wallet if `wallet` option is preset
-    if (this.options.wallet !== undefined) {
-      if (this.options.wallet.network !== undefined
-        && this.options.wallet.network !== this.network) {
-        throw new Error('Wallet and Client networks are different');
-      }
+        this.dapiClient = new DAPIClient(dapiClientOptions);
 
-      this.wallet = new Wallet({
-        transport: null,
-        network: this.network,
-        ...this.options.wallet,
-      });
+        // Initialize a wallet if `wallet` option is preset
+        if (this.options.wallet !== undefined) {
+            if (this.options.wallet.network !== undefined && this.options.wallet.network !== this.network) {
+                throw new Error('Wallet and Client networks are different');
+            }
 
-      // @ts-ignore
-      this.wallet.on('error', (error, context) => (
-        this.emit('error', error, { wallet: context })
-      ));
+            const transport = new DAPIClientTransport(this.dapiClient);
+
+            this.wallet = new Wallet({
+                transport,
+                network: this.network,
+                ...this.options.wallet,
+            });
+
+            // @ts-ignore
+            this.wallet.on('error', (error, context) => (
+                this.emit('error', error, { wallet: context })
+            ));
+        }
+
+        // @ts-ignore
+        this.defaultAccountIndex = this.options.wallet?.defaultAccountIndex || 0;
+
+        this.apps = new ClientApps(Object.assign({
+            dpns: {
+                contractId: dpnsContractId,
+            },
+            gobytepay: {
+                contractId: gobytepayContractId,
+            },
+            masternodeRewardShares: {
+                contractId: masternodeRewardSharesContractId,
+            }
+        }, this.options.apps));
+
+        this.platform = new Platform({
+            client: this,
+            network: this.network,
+            driveProtocolVersion: this.options.driveProtocolVersion,
+        });
     }
 
-    dapiClientOptions.loggerOptions.identifier = this.wallet ? this.wallet.walletId : 'noid';
-
-    this.dapiClient = new DAPIClient(dapiClientOptions);
-
-    if (this.wallet) {
-      this.wallet.transport = new DAPIClientTransport(this.dapiClient);
-    }
-
-    this.defaultAccountIndex = this.options.wallet?.defaultAccountIndex || 0;
-
-    this.apps = new ClientApps({
-      dpns: {
-        contractId: dpnsContractId,
-      },
-      dashpay: {
-        contractId: dashpayContractId,
-      },
-      masternodeRewardShares: {
-        contractId: masternodeRewardSharesContractId,
-      },
-      withdrawals: {
-        contractId: withdrawalsContractId,
-      },
-      ...this.options.apps,
-    });
-
-    this.platform = new Platform({
-      client: this,
-      network: this.network,
-      driveProtocolVersion: this.options.driveProtocolVersion,
-    });
-  }
-
-  /**
+    /**
      * Get Wallet account
      *
      * @param {Account.Options} [options]
      * @returns {Promise<Account>}
      */
-  async getWalletAccount(options: Account.Options = {}) : Promise<Account> {
-    if (!this.wallet) {
-      throw new Error('Wallet is not initialized, pass `wallet` option to Client');
+    async getWalletAccount(options: Account.Options = {}) : Promise<Account> {
+        if (!this.wallet) {
+            throw new Error('Wallet is not initialized, pass `wallet` option to Client');
+        }
+
+        options = {
+            index: this.defaultAccountIndex,
+            ...options,
+        }
+
+        return this.wallet.getAccount(options);
     }
 
-    return this.wallet.getAccount({
-      index: this.defaultAccountIndex,
-      synchronize: true,
-      ...options,
-    });
-  }
-
-  /**
+    /**
      * disconnect wallet from Dapi
      * @returns {void}
      */
-  async disconnect() {
-    if (this.wallet) {
-      await this.wallet.disconnect();
+    async disconnect() {
+        if (this.wallet) {
+            await this.wallet.disconnect();
+        }
     }
 
-    await this.dapiClient.disconnect();
-  }
-
-  /**
+    /**
      * Get DAPI Client instance
      *
      * @returns {DAPIClient}
      */
-  getDAPIClient() : DAPIClient {
-    return this.dapiClient;
-  }
+    getDAPIClient() : DAPIClient {
+        return this.dapiClient;
+    }
 
-  /**
+    /**
      * fetch list of applications
      *
      * @remarks
@@ -199,9 +175,9 @@ export class Client extends EventEmitter {
      *
      * @returns {ClientApps} applications list
      */
-  getApps(): ClientApps {
-    return this.apps;
-  }
+    getApps(): ClientApps {
+        return this.apps;
+    }
 }
 
 export default Client;

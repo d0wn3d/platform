@@ -1,23 +1,12 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import { Flags } from '@oclif/core';
-import ConfigBaseCommand from '../oclif/command/ConfigBaseCommand.js';
-import MuteOneLineError from '../oclif/errors/MuteOneLineError.js';
+const { Flags } = require('@oclif/core');
 
-export default class StartCommand extends ConfigBaseCommand {
-  static description = 'Start node';
+const ConfigBaseCommand = require('../oclif/command/ConfigBaseCommand');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    'wait-for-readiness': Flags.boolean({ char: 'w', description: 'wait for nodes to be ready', default: false }),
-    platform: Flags.boolean({ char: 'p', description: 'start only platform', default: false }),
-    force: Flags.boolean({
-      char: 'f',
-      description: 'force start even if any services are already running',
-      default: false,
-    }),
-  };
+const MuteOneLineError = require('../oclif/errors/MuteOneLineError');
 
+class StartCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -32,8 +21,6 @@ export default class StartCommand extends ConfigBaseCommand {
     {
       'wait-for-readiness': waitForReadiness,
       verbose: isVerbose,
-      force: isForce,
-      platform: platformOnly,
     },
     dockerCompose,
     startNodeTask,
@@ -66,11 +53,21 @@ export default class StartCommand extends ConfigBaseCommand {
     try {
       await tasks.run({
         isVerbose,
-        isForce,
-        platformOnly: platformOnly === true,
       });
     } catch (e) {
       throw new MuteOneLineError(e);
     }
   }
 }
+
+StartCommand.description = `Start node
+
+Start node
+`;
+
+StartCommand.flags = {
+  ...ConfigBaseCommand.flags,
+  'wait-for-readiness': Flags.boolean({ char: 'w', description: 'wait for nodes to be ready', default: false }),
+};
+
+module.exports = StartCommand;

@@ -14,19 +14,15 @@ class SimplifiedMasternodeListDAPIAddressProvider {
 
   /**
    * Get random live DAPI address from SML
+   *
    * @returns {Promise<DAPIAddress>}
    */
   async getLiveAddress() {
     const sml = await this.smlProvider.getSimplifiedMNList();
-    const validMasternodeList = sml.getValidMasternodesList()
-      // Keep only HP masternodes
-      .filter((smlEntry) => smlEntry.nType === 1);
+    const validMasternodeList = sml.getValidMasternodesList();
 
     const addressesByRegProTxHashes = {};
-    let allowSelfSignedCertificate;
     this.listDAPIAddressProvider.getAllAddresses().forEach((address) => {
-      allowSelfSignedCertificate = address.isSelfSignedCertificateAllowed();
-
       if (!address.getProRegTxHash()) {
         return;
       }
@@ -40,8 +36,6 @@ class SimplifiedMasternodeListDAPIAddressProvider {
       if (!address) {
         address = new DAPIAddress({
           host: smlEntry.getIp(),
-          port: smlEntry.platformHTTPPort,
-          allowSelfSignedCertificate,
           proRegTxHash: smlEntry.proRegTxHash,
         });
       } else {
@@ -65,6 +59,7 @@ class SimplifiedMasternodeListDAPIAddressProvider {
 
   /**
    * Check if we have live addresses left
+   *
    * @returns {Promise<boolean>}
    */
   async hasLiveAddresses() {

@@ -1,31 +1,32 @@
 ### Core Packages
 
-| Package                                                               | Version | Description |
-|-----------------------------------------------------------------------|---------|-------------|
-| [`@dashevo/wasm-dpp`](/packages/wasm-dpp)                             |  | JS implementation of Dash Platform Protocol, the core data structures used by the Platform |
-| [`@dashevo/dpns-contract`](/packages/dpns-contract)                   | [![npm](https://img.shields.io/npm/v/@dashevo/dpns-contract.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/dpns-contract) | Data Contract for DashPay Naming Service |
-| [`@dashevo/grpc-common`](/packages/js-grpc-common)                    | [![npm](https://img.shields.io/npm/v/@dashevo/grpc-common.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/grpc-common) | Common gRPC packages |
-| [`@dashevo/feature-flags-contract`](/packages/feature-flags-contract) | [![npm](https://img.shields.io/npm/v/@dashevo/feature-flags-contract.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/feature-flags-contract) | System data contract to enable feature flags |
+| Package | Version | Description |
+|---------|---------|-------------|
+| [`@gobyteevo/dpp`](/packages/js-dpp) | [![npm](https://img.shields.io/npm/v/@gobyteevo/dpp.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/dpp) | JS implementation of GoByte Platform Protocol, the core data structures used by the Platform |
+| [`@gobyteevo/dpns-contract`](/packages/dpns-contract) | [![npm](https://img.shields.io/npm/v/@gobyteevo/dpns-contract.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/dpns-contract) | Data Contract for GoBytePay Naming Service |
+| [`@gobyteevo/grpc-common`](/packages/js-grpc-common) | [![npm](https://img.shields.io/npm/v/@gobyteevo/grpc-common.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/grpc-common) | Common gRPC packages |
+| [`@gobyteevo/feature-flags-contract`](/packages/feature-flags-contract) | [![npm](https://img.shields.io/npm/v/@gobyteevo/feature-flags-contract.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/feature-flags-contract) | System data contract to enable feature flags |
 
 ### Fullnode & Masternode tools
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| [`dashmate`](/packages/dashmate) | [![npm](https://img.shields.io/npm/v/dashmate.svg?maxAge=3600)](https://www.npmjs.com/package/dashmate) | A tool for managing full nodes and masternodes |
+| [`gobytemate`](/packages/gobytemate) | [![npm](https://img.shields.io/npm/v/gobytemate.svg?maxAge=3600)](https://www.npmjs.com/package/gobytemate) | A tool for managing full nodes and masternodes |
 
 ### Platform Client Packages
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| [`dash`](/packages/js-dash-sdk) | [![npm](https://img.shields.io/npm/v/dash.svg?maxAge=3600)](https://www.npmjs.com/package/dash) | JavaScript SDK and light client |
-| [`@dashevo/wallet-lib`](/packages/wallet-lib) | [![npm](https://img.shields.io/npm/v/@dashevo/wallet-lib.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/wallet-lib) | JavaScript light client wallet library |
-| [`@dashevo/dapi-client`](/packages/js-dapi-client) | [![npm](https://img.shields.io/npm/v/@dashevo/dapi-client.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/js-dapi-client) | JavaScript client to connect to DAPI |
-| [`@dashevo/dapi-grpc`](/packages/dapi-grpc) | [![npm](https://img.shields.io/npm/v/@dashevo/dapi-grpc.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/dapi-grpc) | gRPC clients for various platforms (Web, Android, iOS, Java, Python) to interact with DAPI |
-| [`@dashevo/dashpay-contract`](/packages/dashpay-contract) | [![npm](https://img.shields.io/npm/v/@dashevo/dashpay-contract.svg?maxAge=3600)](https://www.npmjs.com/package/@dashevo/dashpay-contract) | DashPay social payments app data contract |
+| [`gobyte`](/packages/js-gobyte-sdk) | [![npm](https://img.shields.io/npm/v/gobyte.svg?maxAge=3600)](https://www.npmjs.com/package/gobyte) | JavaScript SDK and light client |
+| [`@gobyteevo/wallet-lib`](/packages/wallet-lib) | [![npm](https://img.shields.io/npm/v/@gobyteevo/wallet-lib.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/wallet-lib) | JavaScript light client wallet library |
+| [`@gobyteevo/dapi-client`](/packages/js-dapi-client) | [![npm](https://img.shields.io/npm/v/@gobyteevo/dapi-client.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/js-dapi-client) | JavaScript client to connect to DAPI |
+| [`@gobyteevo/dapi-grpc`](/packages/dapi-grpc) | [![npm](https://img.shields.io/npm/v/@gobyteevo/dapi-grpc.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/dapi-grpc) | gRPC clients for various platforms (Web, Android, iOS, Java, Python) to interact with DAPI |
+| [`@gobyteevo/gobytepay-contract`](/packages/gobytepay-contract) | [![npm](https://img.shields.io/npm/v/@gobyteevo/gobytepay-contract.svg?maxAge=3600)](https://www.npmjs.com/package/@gobyteevo/gobytepay-contract) | GoBytePay social payments app data contract |
 
 ### Platform Node Packages
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| [`@dashevo/drive`](/packages/js-drive) | [![docker](https://img.shields.io/docker/v/dashpay/drive?label=docker&&maxAge=3600)](https://hub.docker.com/r/dashpay/drive) | Platform replicated state machine |
-| [`@dashevo/dapi`](/packages/dapi) | [![docker](https://img.shields.io/docker/v/dashpay/dapi?label=docker&maxAge=3600)](https://hub.docker.com/r/dashpay/dapi) | Platform Decentralized API |
+| [`@gobyteevo/drive`](/packages/js-drive) | [![docker](https://img.shields.io/docker/v/gobytepay/drive?label=docker&&maxAge=3600)](https://hub.docker.com/r/gobytepay/drive) | Platform replicated state machine |
+| [`@gobyteevo/dapi`](/packages/dapi) | [![docker](https://img.shields.io/docker/v/gobytepay/dapi?label=docker&maxAge=3600)](https://hub.docker.com/r/gobytepay/dapi) | Platform Decentralized API |
+

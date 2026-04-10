@@ -1,29 +1,27 @@
-import Config from '../Config.js';
-import ConfigIsNotPresentError from '../errors/ConfigIsNotPresentError.js';
-import GroupIsNotPresentError from '../errors/GroupIsNotPresentError.js';
-import ConfigAlreadyPresentError from '../errors/ConfigAlreadyPresentError.js';
+const Config = require('../Config');
 
-export default class ConfigFile {
+const ConfigAlreadyPresentError = require('../errors/ConfigAlreadyPresentError');
+const ConfigIsNotPresentError = require('../errors/ConfigIsNotPresentError');
+const GroupIsNotPresentError = require('../errors/GroupIsNotPresentError');
+
+class ConfigFile {
   /**
    * @param {Config[]} configs
    * @param {string} configFormatVersion
-   * @param {string|null} projectId
    * @param {string|null} defaultConfigName
    * @param {string|null} defaultGroupName
    */
-  constructor(
-    configs,
-    configFormatVersion,
-    projectId,
-    defaultConfigName,
-    defaultGroupName,
-  ) {
-    this.setConfigs(configs);
+  constructor(configs, configFormatVersion, defaultConfigName, defaultGroupName) {
+    this.configsMap = configs.reduce((configsMap, config) => {
+      // eslint-disable-next-line no-param-reassign
+      configsMap[config.getName()] = config;
+
+      return configsMap;
+    }, {});
+
     this.configFormatVersion = configFormatVersion;
     this.defaultConfigName = defaultConfigName;
     this.defaultGroupName = defaultGroupName;
-    this.projectId = projectId || null;
-    this.changed = false;
   }
 
   /**
@@ -47,8 +45,6 @@ export default class ConfigFile {
     }
 
     this.defaultConfigName = name;
-
-    this.changed = true;
 
     return this;
   }
@@ -119,8 +115,6 @@ export default class ConfigFile {
       throw new GroupIsNotPresentError(defaultGroupName);
     }
 
-    this.changed = true;
-
     this.defaultGroupName = defaultGroupName;
   }
 
@@ -187,9 +181,6 @@ export default class ConfigFile {
     const fromConfig = this.getConfig(fromConfigName);
 
     this.configsMap[name] = new Config(name, fromConfig.getOptions());
-    this.configsMap[name].markAsChanged();
-
-    this.changed = true;
 
     return this.configsMap[name];
   }
@@ -211,98 +202,21 @@ export default class ConfigFile {
 
     delete this.configsMap[name];
 
-    this.changed = true;
-
     return this;
-  }
-
-  /**
-   * Set config
-   *
-   * @param {Config} config
-   */
-  setConfig(config) {
-    this.configsMap[config.getName()] = config;
-
-    this.changed = true;
-  }
-
-  /**
-   * Set configs
-   * @param {Config[]} configs
-   */
-  setConfigs(configs) {
-    this.configsMap = configs.reduce((configsMap, config) => {
-      // eslint-disable-next-line no-param-reassign
-      configsMap[config.getName()] = config;
-
-      return configsMap;
-    }, {});
-
-    this.changed = true;
-  }
-
-  /**
-   * Set project id
-   *
-   * @param {string} projectId
-   * @returns {ConfigFile}
-   */
-  setProjectId(projectId) {
-    this.projectId = projectId;
-
-    this.changed = true;
-
-    return this;
-  }
-
-  /**
-   * Get project id
-   *
-   * @returns {string}
-   */
-  getProjectId() {
-    return this.projectId;
-  }
-
-  /**
-   * Is config file changed
-   *
-   * @return {boolean}
-   */
-  isChanged() {
-    return this.changed
-      || Object.values(this.configsMap)
-        .find((config) => config.isChanged()) !== undefined;
-  }
-
-  /**
-   * Mark config file as changed
-   */
-  markAsChanged() {
-    this.changed = true;
-  }
-
-  /**
-   * Mark config file as saved
-   */
-  markAsSaved() {
-    this.changed = false;
   }
 
   /**
    * Get config file as plain object
    *
    * @return {{
-   *  configs: Config,
-   *  defaultGroupName: string,
-   *  configFormatVersion: (string|null),
-   *  defaultConfigName: (string|null),
-   *  [projectId]: (string|null),
+   *     configs: Object<string, Object>,
+   *     defaultGroupName: string,
+   *     configFormatVersion: (string|null),
+   *     defaultConfigName: (string|null)
    * }}
    */
   toObject() {
-    const result = {
+    return {
       configFormatVersion: this.getConfigFormatVersion(),
       defaultConfigName: this.getDefaultConfigName(),
       defaultGroupName: this.getDefaultGroupName(),
@@ -313,12 +227,7 @@ export default class ConfigFile {
         return configsMap;
       }, {}),
     };
-
-    const projectId = this.getProjectId();
-    if (projectId !== null) {
-      result.projectId = projectId;
-    }
-
-    return result;
   }
 }
+
+module.exports = ConfigFile;

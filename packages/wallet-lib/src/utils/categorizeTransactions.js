@@ -72,13 +72,13 @@ function categorizeTransactions(
     let inputsHasUnknownAddress = false;
 
     /**
-     * Total duffs amount sent with current account (if any)
+     * Total gobits amount sent with current account (if any)
      * @type {number}
      */
     let totalAccountInput = 0;
 
     /**
-     * Total duffs amount within the tx outputs
+     * Total gobits amount within the tx outputs
      * @type {number}
      */
     let totalTxOutput = 0;

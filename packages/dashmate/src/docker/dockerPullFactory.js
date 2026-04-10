@@ -2,7 +2,7 @@
  * @param {Docker} docker
  * @return {dockerPull}
  */
-export default function dockerPullFactory(docker) {
+function dockerPullFactory(docker) {
   /**
    * @typedef {dockerPull}
    * @param {string} image
@@ -32,3 +32,5 @@ export default function dockerPullFactory(docker) {
 
   return dockerPull;
 }
+
+module.exports = dockerPullFactory;

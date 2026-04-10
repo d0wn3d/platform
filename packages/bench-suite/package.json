@@ -1,30 +1,34 @@
 {
-  "name": "@dashevo/bench-suite",
+  "name": "@gobyteevo/bench-suite",
   "private": true,
-  "version": "3.1.0-dev.1",
-  "description": "Dash Platform benchmark tool",
+  "version": "0.23.2",
+  "description": "GoByte Platform benchmark tool",
   "scripts": {
     "bench": "node ./bin/bench.js",
     "lint": "eslint ."
   },
   "dependencies": {
-    "@dashevo/dashcore-lib": "~0.22.0",
-    "@dashevo/dpns-contract": "workspace:*",
-    "@dashevo/wallet-lib": "workspace:*",
-    "@dashevo/wasm-dpp": "workspace:*",
+    "@gobyteevo/gobytecore-lib": "~0.19.44",
+    "@gobyteevo/dpns-contract": "workspace:*",
+    "@gobyteevo/dpp": "workspace:*",
+    "@gobyteevo/wallet-lib": "workspace:*",
     "console-table-printer": "^2.11.0",
-    "dash": "workspace:*",
+    "gobyte": "workspace:*",
     "dotenv-safe": "^8.2.0",
-    "lodash": "^4.17.23",
+    "lodash.clone": "~4.5.0",
+    "lodash.matches": "^4.6.0",
     "mathjs": "^10.4.3",
-    "mocha": "^11.1.0"
+    "mocha": "^9.1.2"
   },
   "devDependencies": {
-    "eslint": "^9.18.0"
+    "babel-eslint": "^10.1.0",
+    "eslint": "^7.32.0",
+    "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-plugin-import": "^2.24.2"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dashevo/dapi.git"
+    "url": "git+https://github.com/gobyteevo/dapi.git"
   },
   "contributors": [
     {
@@ -34,23 +38,23 @@
     },
     {
       "name": "Djavid Gabibiyan",
-      "email": "djavid@dash.org",
+      "email": "djavid@gobyte.org",
       "url": "https://github.com/jawid-h"
     },
     {
       "name": "Anton Suprunchuk",
-      "email": "anton.suprunchuk@dash.org",
+      "email": "anton.suprunchuk@gobyte.org",
       "url": "https://github.com/antouhou"
     },
     {
       "name": "Konstantin Shuplenkov",
-      "email": "konstantin.shuplenkov@dash.org",
+      "email": "konstantin.shuplenkov@gobyte.org",
       "url": "https://github.com/shuplenkov"
     }
   ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/dashevo/platform/issues"
+    "url": "https://github.com/gobyteevo/platform/issues"
   },
-  "homepage": "https://github.com/dashevo/platform#readme"
+  "homepage": "https://github.com/gobyteevo/platform#readme"
 }

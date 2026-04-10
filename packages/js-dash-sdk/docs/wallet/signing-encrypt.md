@@ -7,7 +7,7 @@ const account = await client.wallet.getAccount();
 
 
 ```js
-const tx = new Dash.Core.Transaction({
+const tx = new GoByte.Core.Transaction({
   // ...txOpts
 });
 const signedTx = account.sign(tx);

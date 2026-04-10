@@ -5,24 +5,27 @@ const {
       DeadlineExceededGrpcError,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
     WaitForStateTransitionResultResponse,
     StateTransitionBroadcastError,
+    Proof,
+    ResponseMetadata,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const UnavailableGrpcError = require('@dashevo/grpc-common/lib/server/error/UnavailableGrpcError');
+const cbor = require('cbor');
 const TransactionWaitPeriodExceededError = require('../../../errors/TransactionWaitPeriodExceededError');
-const TransactionErrorResult = require('../../../externalApis/tenderdash/waitForTransactionToBeProvable/transactionResult/TransactionErrorResult');
+const TransactionErrorResult = require('../../../externalApis/tendergobyte/waitForTransactionToBeProvable/transactionResult/TransactionErrorResult');
 
 /**
  *
  * @param {fetchProofForStateTransition} fetchProofForStateTransition
  * @param {waitForTransactionToBeProvable} waitForTransactionToBeProvable
  * @param {BlockchainListener} blockchainListener
+ * @param {GoBytePlatformProtocol} dpp
  * @param {createGrpcErrorFromDriveResponse} createGrpcErrorFromDriveResponse
  * @param {number} stateTransitionWaitTimeout
  * @return {waitForStateTransitionResultHandler}
@@ -31,28 +34,22 @@ function waitForStateTransitionResultHandlerFactory(
   fetchProofForStateTransition,
   waitForTransactionToBeProvable,
   blockchainListener,
+  dpp,
   createGrpcErrorFromDriveResponse,
-  stateTransitionWaitTimeout,
+  stateTransitionWaitTimeout = 80000,
 ) {
   /**
    * @param {Object} txDeliverResult
    * @return {StateTransitionBroadcastError}
    */
-  async function createStateTransitionDeliverError(txDeliverResult) {
-    const grpcError = await createGrpcErrorFromDriveResponse(
-      txDeliverResult.code,
-      txDeliverResult.info,
-    );
+  function createStateTransitionDeliverError(txDeliverResult) {
+    const grpcError = createGrpcErrorFromDriveResponse(txDeliverResult.code, txDeliverResult.info);
 
     const error = new StateTransitionBroadcastError();
 
-    const metadata = grpcError.getRawMetadata();
-    if (metadata['dash-serialized-consensus-error-bin']) {
-      error.setData(metadata['dash-serialized-consensus-error-bin']);
-    }
-
     error.setCode(txDeliverResult.code);
     error.setMessage(grpcError.getMessage());
+    error.setData(cbor.encode(grpcError.getRawMetadata()));
 
     return error;
   }
@@ -65,12 +62,8 @@ function waitForStateTransitionResultHandlerFactory(
   async function waitForStateTransitionResultHandler(call) {
     const { request } = call;
 
-    if (!blockchainListener.wsClient.isConnected) {
-      throw new UnavailableGrpcError('Tenderdash is not available');
-    }
-
-    const stateTransitionHash = request.getV0().getStateTransitionHash();
-    const prove = request.getV0().getProve();
+    const stateTransitionHash = request.getStateTransitionHash();
+    const prove = request.getProve();
 
     if (!stateTransitionHash) {
       throw new InvalidArgumentGrpcError('state transition hash is not specified');
@@ -100,28 +93,38 @@ function waitForStateTransitionResultHandlerFactory(
     }
 
     const response = new WaitForStateTransitionResultResponse();
-    const v0 = new WaitForStateTransitionResultResponse
-      .WaitForStateTransitionResultResponseV0();
 
     if (result instanceof TransactionErrorResult) {
-      const error = await createStateTransitionDeliverError(
-        result.getResult(),
-      );
+      const error = createStateTransitionDeliverError(result.getResult());
 
-      v0.setError(error);
-      response.setV0(v0);
+      response.setError(error);
 
       return response;
     }
 
     if (prove) {
-      const stateTransitionProof = await fetchProofForStateTransition(result.getTransaction());
+      const stateTransition = await dpp.stateTransition.createFromBuffer(
+        result.getTransaction(),
+        { skipValidation: true },
+      );
 
-      v0.setMetadata(stateTransitionProof.getMetadata());
-      v0.setProof(stateTransitionProof.getProof());
+      const { proof: proofObject, metadata } = await fetchProofForStateTransition(stateTransition);
+
+      const responseMetadata = new ResponseMetadata();
+
+      responseMetadata.setHeight(metadata.height);
+      responseMetadata.setCoreChainLockedHeight(metadata.coreChainLockedHeight);
+
+      response.setMetadata(responseMetadata);
+
+      const proof = new Proof();
+
+      proof.setMerkleProof(proofObject.merkleProof);
+      proof.setSignatureLlmqHash(proofObject.signatureLlmqHash);
+      proof.setSignature(proofObject.signature);
+
+      response.setProof(proof);
     }
-
-    response.setV0(v0);
 
     return response;
   }

@@ -1,62 +1,56 @@
-import path from 'path';
-import fs from 'fs';
-import url from 'url';
+const path = require('path');
+const os = require('os');
 
-export const NETWORK_LOCAL = 'local';
-export const NETWORK_DEVNET = 'devnet';
-export const NETWORK_TESTNET = 'testnet';
-export const NETWORK_MAINNET = 'mainnet';
-
-export const NETWORKS = {
-  NETWORK_LOCAL,
-  NETWORK_DEVNET,
-  NETWORK_TESTNET,
-  NETWORK_MAINNET,
+const networks = {
+  NETWORK_LOCAL: 'local',
+  NETWORK_DEVNET: 'devnet',
+  NETWORK_TESTNET: 'testnet',
+  NETWORK_MAINNET: 'mainnet',
 };
 
-export const PRESET_MAINNET = 'mainnet';
-export const PRESET_TESTNET = 'testnet';
-export const PRESET_LOCAL = 'local';
-
-export const PRESETS = {
-  PRESET_MAINNET,
-  PRESET_TESTNET,
-  PRESET_LOCAL,
+const presets = {
+  PRESET_LOCAL: 'local',
+  PRESET_TESTNET: 'testnet',
+  PRESET_MAINNET: 'mainnet',
 };
 
-export const NODE_TYPE_MASTERNODE = 'masternode';
-export const NODE_TYPE_FULLNODE = 'fullnode';
+const nodeTypes = {
+  NODE_TYPE_MASTERNODE: 'masternode',
+  NODE_TYPE_FULLNODE: 'fullnode',
+};
 
-export const LLMQ_TYPE_TEST = 'llmq_test';
-export const LLMQ_TYPE_TEST_PLATFORM = 'llmq_test_platform';
+const quorumNames = {
+  LLMQ_TYPE_TEST: 'llmq_test',
+};
 
-export const QUORUM_TYPES = {
+const quorumTypes = {
   LLMQ_TYPE_TEST: 100,
-  LLMQ_TYPE_TEST_PLATFORM: 106,
 };
 
-export const MASTERNODE_COLLATERAL_AMOUNT = 1000;
-export const HPMN_COLLATERAL_AMOUNT = 4000;
+const MASTERNODE_GOBYTE_AMOUNT = 1000;
 
-// number of blocks to wait before core DKG exchange session
-export const MIN_BLOCKS_BEFORE_DKG = 6;
+const HOME_DIR_PATH = process.env.GOBYTEMATE_HOME_DIR
+  ? process.env.GOBYTEMATE_HOME_DIR
+  : path.resolve(os.homedir(), '.gobytemate');
+const CONFIG_FILE_PATH = path.join(HOME_DIR_PATH, 'config.json');
 
-export const PACKAGE_ROOT_DIR = path.join(url.fileURLToPath(import.meta.url), '../..');
-export const TEMPLATES_DIR = path.join(PACKAGE_ROOT_DIR, 'templates');
-
-const { version } = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT_DIR, 'package.json'), 'utf8'));
-
-export const DASHMATE_VERSION = version;
-export const DASHMATE_HELPER_DOCKER_IMAGE = `dashpay/dashmate-helper:${version}`;
-
-export const OUTPUT_FORMATS = {
+const OUTPUT_FORMATS = {
   JSON: 'json',
   PLAIN: 'plain',
 };
 
-export const SSL_PROVIDERS = {
-  ZEROSSL: 'zerossl',
-  LETSENCRYPT: 'letsencrypt',
-  FILE: 'file',
-  SELF_SIGNED: 'self-signed',
+module.exports = {
+  ...networks,
+  ...presets,
+  ...nodeTypes,
+  ...quorumNames,
+  NETWORKS: Object.values(networks),
+  PRESETS: Object.values(presets),
+  NODE_TYPES: Object.values(nodeTypes),
+  QUORUM_NAMES: Object.values(quorumNames),
+  QUORUM_TYPES: quorumTypes,
+  MASTERNODE_GOBYTE_AMOUNT,
+  HOME_DIR_PATH,
+  CONFIG_FILE_PATH,
+  OUTPUT_FORMATS,
 };

@@ -2,7 +2,7 @@ const EventEmitter = require('events');
 
 const {
   Transaction, BlockHeader,
-} = require('@dashevo/dashcore-lib');
+} = require('@gobyteevo/gobytecore-lib');
 const CONSTANTS = require('../../CONSTANTS');
 
 const SCHEMA = {

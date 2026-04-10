@@ -1,8 +1,8 @@
-import { Identifier, Metadata } from '@dashevo/wasm-dpp';
-import { GetIdentityResponse } from '@dashevo/dapi-client/lib/methods/platform/getIdentity/GetIdentityResponse';
-import { Platform } from '../../Platform';
-
-const NotFoundError = require('@dashevo/dapi-client/lib/transport/GrpcTransport/errors/NotFoundError');
+import {Platform} from "../../Platform";
+// @ts-ignore
+import Identifier from "@gobyteevo/dpp/lib/Identifier";
+import Metadata from "@gobyteevo/dpp/lib/Metadata";
+const NotFoundError = require('@gobyteevo/dapi-client/lib/transport/GrpcTransport/errors/NotFoundError');
 
 /**
  * Get an identity from the platform
@@ -11,37 +11,36 @@ const NotFoundError = require('@dashevo/dapi-client/lib/transport/GrpcTransport/
  * @param {string|Identifier} id - id
  * @returns Identity
  */
-export async function get(this: Platform, id: Identifier | string): Promise<any> {
-  await this.initialize();
+export async function get(this: Platform, id: Identifier|string): Promise<any> {
+    await this.initialize();
 
-  const identifier = Identifier.from(id);
+    const identifier = Identifier.from(id);
 
-  let identityResponse: GetIdentityResponse;
-  try {
-    identityResponse = await this.fetcher.fetchIdentity(identifier);
-  } catch (e) {
-    if (e instanceof NotFoundError) {
-      return null;
+    let identityResponse;
+    try {
+        identityResponse = await this.client.getDAPIClient().platform.getIdentity(identifier);
+    } catch (e) {
+        if (e instanceof NotFoundError) {
+            return null;
+        }
+
+        throw e;
     }
 
-    throw e;
-  }
-  const identity = this.dpp.identity.createFromBuffer(identityResponse.getIdentity() as Uint8Array);
+    const identity = this.dpp.identity.createFromBuffer(identityResponse.getIdentity());
 
-  let metadata;
-  const responseMetadata = identityResponse.getMetadata();
-  if (responseMetadata) {
-    metadata = new Metadata(
-      responseMetadata.getHeight(),
-      responseMetadata.getCoreChainLockedHeight(),
-      responseMetadata.getTimeMs(),
-      responseMetadata.getProtocolVersion(),
-    );
-  }
+    let metadata = null;
+    const responseMetadata = identityResponse.getMetadata();
+    if (responseMetadata) {
+        metadata = new Metadata({
+            blockHeight: responseMetadata.getHeight(),
+            coreChainLockedHeight: responseMetadata.getCoreChainLockedHeight(),
+        });
+    }
 
-  identity.setMetadata(metadata);
+    identity.setMetadata(metadata);
 
-  return identity;
+    return identity;
 }
 
 export default get;

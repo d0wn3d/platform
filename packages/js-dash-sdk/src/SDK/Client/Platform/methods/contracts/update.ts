@@ -1,6 +1,6 @@
-import { Platform } from '../../Platform';
-import broadcastStateTransition from '../../broadcastStateTransition';
-import { signStateTransition } from '../../signStateTransition';
+import { Platform } from "../../Platform";
+import broadcastStateTransition from "../../broadcastStateTransition";
+import { signStateTransition } from "../../signStateTransition";
 
 /**
  * Publish contract onto the platform
@@ -10,39 +10,24 @@ import { signStateTransition } from '../../signStateTransition';
  * @param identity - identity
  * @return {DataContractUpdateTransition}
  */
-export default async function update(
-  this: Platform,
-  dataContract: any,
-  identity: any,
-): Promise<any> {
-  this.logger.debug(`[DataContract#update] Update data contract ${dataContract.getId()}`);
+export default async function update(this: Platform, dataContract: any, identity: any): Promise<any> {
   await this.initialize();
 
   const { dpp } = this;
 
   // Clone contract
-  const updatedDataContract = dataContract.clone();
+  const updatedDataContract = await this.dpp.dataContract.createFromObject(
+    dataContract.toObject(),
+  );
 
   updatedDataContract.incrementVersion();
 
-  const identityId = identity.getId();
-  const dataContractId = dataContract.getId();
+  const dataContractUpdateTransition = dpp.dataContract.createDataContractUpdateTransition(updatedDataContract);
 
-  const identityContractNonce = await this.nonceManager
-    .bumpIdentityContractNonce(identityId, dataContractId);
-
-  const dataContractUpdateTransition = dpp.dataContract
-    .createDataContractUpdateTransition(updatedDataContract, identityContractNonce);
-
-  this.logger.silly(`[DataContract#update] Created data contract update transition ${dataContract.getId()}`);
-
-  await signStateTransition(this, dataContractUpdateTransition, identity, 2);
-  // Broadcast state transition also wait for the result to be obtained
+  await signStateTransition(this, dataContractUpdateTransition, identity, 1);
   await broadcastStateTransition(this, dataContractUpdateTransition);
 
-  this.logger.silly(`[DataContract#update] Broadcasted data contract update transition ${dataContract.getId()}`);
   // Update app with updated data contract if available
-  // eslint-disable-next-line
   for (const appName of this.client.getApps().getNames()) {
     const appDefinition = this.client.getApps().get(appName);
     if (appDefinition.contractId.equals(updatedDataContract.getId()) && appDefinition.contract) {
@@ -50,6 +35,5 @@ export default async function update(
     }
   }
 
-  this.logger.debug(`[DataContract#updated] Update data contract ${dataContract.getId()}`);
   return dataContractUpdateTransition;
 }

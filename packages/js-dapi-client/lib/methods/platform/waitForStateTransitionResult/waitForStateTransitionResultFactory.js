@@ -3,7 +3,7 @@ const {
     PlatformPromiseClient,
     WaitForStateTransitionResultRequest,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const WaitForStateTransitionResultResponse = require('./WaitForStateTransitionResultResponse');
 const InvalidResponseError = require('../response/errors/InvalidResponseError');
@@ -24,20 +24,17 @@ function waitForStateTransitionResultFactory(grpcTransport) {
     // eslint-disable-next-line no-param-reassign
     options = {
       // Set default timeout
-      timeout: 120000,
+      timeout: 60000,
       prove: false,
       retry: 0,
       throwDeadlineExceeded: true,
       ...options,
     };
 
-    const { WaitForStateTransitionResultRequestV0 } = WaitForStateTransitionResultRequest;
     const waitForStateTransitionResultRequest = new WaitForStateTransitionResultRequest();
-    waitForStateTransitionResultRequest.setV0(
-      new WaitForStateTransitionResultRequestV0()
-        .setStateTransitionHash(stateTransitionHash)
-        .setProve(options.prove),
-    );
+
+    waitForStateTransitionResultRequest.setStateTransitionHash(stateTransitionHash);
+    waitForStateTransitionResultRequest.setProve(options.prove);
 
     let lastError;
 

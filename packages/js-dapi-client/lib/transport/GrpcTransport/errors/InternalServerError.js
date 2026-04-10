@@ -1,6 +1,6 @@
-const RetriableResponseError = require('../../errors/response/RetriableResponseError');
+const ServerError = require('../../errors/response/RetriableResponseError');
 
-class InternalServerError extends RetriableResponseError {
+class InternalServerError extends ServerError {
   /**
    * @param {number} code
    * @param {string} message

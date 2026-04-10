@@ -1,13 +1,13 @@
 ## Paying to another address
 
-In order to pay, you need to have an [existing balance](../examples/receive-money-and-check-balance.md).   
+In order to pay, you need to have an [existing balance](../examples/receive-money-and-check-balance.md).
 The below code will allow you to pay to a single address a specific amount of satoshis.
 
 ```js
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
 const mnemonic = ''; // your mnemonic here.
-const client = new Dash.Client({
+const client = new GoByte.Client({
   wallet: {
     mnemonic,
   },
@@ -25,4 +25,4 @@ client.wallet.getAccount().then(payToRecipient);
 
 ```
 
-See more on create [transaction options here](https://dashpay.github.io/platform/Wallet-library/account/createTransaction/).
+See more on create [transaction options here](https://gobytepay.github.io/platform/Wallet-library/account/createTransaction/).

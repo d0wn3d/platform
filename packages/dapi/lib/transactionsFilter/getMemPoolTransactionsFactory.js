@@ -1,4 +1,4 @@
-const getTransactions = require('./getTransactions');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 
 /**
  * @param {CoreRpcClient} coreAPI
@@ -10,8 +10,17 @@ function getMemPoolTransactionsFactory(coreAPI) {
    * @returns {Promise<Transaction[]>}
    */
   async function getMemPoolTransactions() {
+    const result = [];
     const memPoolTransactionIds = await coreAPI.getRawMemPool(false);
-    return getTransactions(coreAPI, memPoolTransactionIds);
+
+    for (const txId of memPoolTransactionIds) {
+      const rawTransaction = await coreAPI.getRawTransaction(txId);
+
+      const transaction = new Transaction(rawTransaction);
+      result.push(transaction);
+    }
+
+    return result;
   }
 
   return getMemPoolTransactions;

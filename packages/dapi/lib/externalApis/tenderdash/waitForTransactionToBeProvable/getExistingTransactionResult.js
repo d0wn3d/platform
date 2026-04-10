@@ -26,9 +26,9 @@ function getExistingTransactionResultFactory(rpcClient) {
       );
     }
 
-    const TransactionResultClass = (result.tx_result.code || 0) > 0
-      ? TransactionErrorResult
-      : TransactionOkResult;
+    const TransactionResultClass = result.tx_result.code === 0
+      ? TransactionOkResult
+      : TransactionErrorResult;
 
     return new TransactionResultClass(
       result.tx_result,

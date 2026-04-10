@@ -1,29 +1,30 @@
-import Ajv from 'ajv';
-import lodash from 'lodash';
+const Ajv = require('ajv');
 
-import addFormats from 'ajv-formats';
-import configJsonSchema from './configJsonSchema.js';
+const nodePath = require('path');
 
-import InvalidOptionPathError from './errors/InvalidOptionPathError.js';
-import OptionIsNotSetError from './errors/OptionIsNotSetError.js';
-import InvalidOptionError from './errors/InvalidOptionError.js';
-import InvalidOptionsError from './errors/InvalidOptionsError.js';
+const lodashGet = require('lodash.get');
+const lodashSet = require('lodash.set');
+const lodashCloneDeep = require('lodash.clonedeep');
 
-const {
-  get: lodashGet, set: lodashSet, cloneDeep: lodashCloneDeep, isEqual: lodashIsEqual,
-} = lodash;
+const addFormats = require('ajv-formats');
+const configJsonSchema = require('../../configs/schema/configJsonSchema');
 
-export default class Config {
+const convertObjectToEnvs = require('./convertObjectToEnvs');
+
+const InvalidOptionPathError = require('./errors/InvalidOptionPathError');
+const InvalidOptionError = require('./errors/InvalidOptionError');
+const InvalidOptionsError = require('./errors/InvalidOptionsError');
+const OptionIsNotSetError = require('./errors/OptionIsNotSetError');
+
+class Config {
   /**
    * @param {string} name
    * @param {Object} options
-   * @param {boolean} [skipValidation=false] - Skip schema validation (use with --force)
    */
-  constructor(name, options = {}, skipValidation = false) {
+  constructor(name, options = {}) {
     this.name = name;
-    this.changed = false;
 
-    this.setOptions(options, skipValidation);
+    this.setOptions(options);
   }
 
   /**
@@ -83,13 +84,7 @@ export default class Config {
     const isValid = Config.ajv.validate(configJsonSchema, clonedOptions);
 
     if (!isValid) {
-      const [error] = Config.ajv.errors;
-
-      const pathSegments = path.split('.');
-      pathSegments.pop();
-      const parentPath = `/${pathSegments.join('/')}`;
-
-      if (error.keyword === 'additionalProperties' && error.instancePath === parentPath) {
+      if (Config.ajv.errors[0].keyword === 'additionalProperties') {
         throw new InvalidOptionPathError(path);
       }
 
@@ -104,8 +99,6 @@ export default class Config {
     }
 
     this.options = clonedOptions;
-
-    this.changed = true;
 
     return this;
   }
@@ -123,67 +116,84 @@ export default class Config {
    * Set options
    *
    * @param {Object} options
-   * @param {boolean} [skipValidation=false] - Skip schema validation (use with --force)
    *
    * @return {Config}
    */
-  setOptions(options, skipValidation = false) {
+  setOptions(options) {
     const clonedOptions = lodashCloneDeep(options);
 
-    if (!skipValidation) {
-      const isValid = Config.ajv.validate(configJsonSchema, clonedOptions);
+    const isValid = Config.ajv.validate(configJsonSchema, clonedOptions);
 
-      if (!isValid) {
-        const message = Config.ajv.errorsText(undefined, { dataVar: 'config' });
+    if (!isValid) {
+      const message = Config.ajv.errorsText(undefined, { dataVar: 'config' });
 
-        throw new InvalidOptionsError(
-          clonedOptions,
-          Config.ajv.errors,
-          message,
-        );
-      }
+      throw new InvalidOptionsError(
+        clonedOptions,
+        Config.ajv.errors,
+        message,
+      );
     }
 
     this.options = clonedOptions;
-
-    this.changed = true;
 
     return this;
   }
 
   /**
-   * Compare two configs
    *
-   * @param {Config} config
-   * @returns {boolean}
+   * @return {{CONFIG_NAME: string, COMPOSE_PROJECT_NAME: string}}
    */
-  isEqual(config) {
-    return lodashIsEqual(this.getOptions(), config.getOptions());
-  }
+  toEnvs() {
+    const dockerComposeFiles = ['docker-compose.yml'];
 
-  /**
-   * Is config changed
-   *
-   * @return {boolean}
-   */
-  isChanged() {
-    return this.changed;
-  }
+    if (this.get('core.masternode.enable') === true) {
+      dockerComposeFiles.push('docker-compose.sentinel.yml');
+    }
 
-  /**
-   * Mark config as changed
-   */
-  markAsChanged() {
-    this.changed = true;
-  }
+    if (this.has('platform')) {
+      dockerComposeFiles.push('docker-compose.platform.yml');
 
-  /**
-   * Mark config as saved
-   */
-  markAsSaved() {
-    this.changed = false;
+      if (this.get('platform.sourcePath') !== null) {
+        dockerComposeFiles.push('docker-compose.platform.build.yml');
+      }
+    }
+
+    let envs = {
+      CONFIG_NAME: this.getName(),
+      COMPOSE_PROJECT_NAME: `gobyte_masternode_${this.getName()}`,
+      COMPOSE_FILE: dockerComposeFiles.join(':'),
+      COMPOSE_PATH_SEPARATOR: ':',
+      DOCKER_BUILDKIT: 1,
+      ...convertObjectToEnvs(this.getOptions()),
+    };
+
+    if (this.has('platform')) {
+      envs = {
+        ...envs,
+
+        PLATFORM_DRIVE_ABCI_LOG_PRETTY_DIRECTORY_PATH: nodePath.dirname(
+          this.get('platform.drive.abci.log.prettyFile.path'),
+        ),
+
+        PLATFORM_DRIVE_ABCI_LOG_JSON_DIRECTORY_PATH: nodePath.dirname(
+          this.get('platform.drive.abci.log.jsonFile.path'),
+        ),
+
+        PLATFORM_DRIVE_ABCI_LOG_PRETTY_FILE_NAME: nodePath.basename(
+          this.get('platform.drive.abci.log.prettyFile.path'),
+        ),
+
+        PLATFORM_DRIVE_ABCI_LOG_JSON_FILE_NAME: nodePath.basename(
+          this.get('platform.drive.abci.log.jsonFile.path'),
+        ),
+      };
+    }
+
+    return envs;
   }
 }
 
 Config.ajv = new Ajv({ coerceTypes: true });
 addFormats(Config.ajv, { mode: 'fast', formats: ['ipv4'] });
+
+module.exports = Config;

@@ -1,15 +1,15 @@
-# DashPay Contract
+# GoBytePay Contract
 
-[![NPM Version](https://img.shields.io/npm/v/@dashevo/dashpay-contract)](https://www.npmjs.com/package/@dashevo/dashpay-contract)
-[![Build Status](https://github.com/dashpay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/dashpay/platform/actions/workflows/release.yml)
-[![Release Date](https://img.shields.io/github/release-date/dashpay/platform)](https://github.com/dashpay/platform/releases/latest)
-[![license](https://img.shields.io/github/license/dashevo/dashpay-contract.svg)](LICENSE)
+[![NPM Version](https://img.shields.io/npm/v/@gobyteevo/gobytepay-contract)](https://www.npmjs.com/package/@gobyteevo/gobytepay-contract)
+[![Build Status](https://github.com/gobytepay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/gobytepay/platform/actions/workflows/release.yml)
+[![Release Date](https://img.shields.io/github/release-date/gobytepay/platform)](https://github.com/gobytepay/platform/releases/latest)
+[![license](https://img.shields.io/github/license/gobyteevo/gobytepay-contract.svg)](LICENSE)
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen)](https://github.com/RichardLitt/standard-readme)
 
-Reference contract of the DashPay Application Contract 
+Reference contract of the GoBytePay Application Contract
 
-DashPay allows Dash user to create a DashPay profile on the Platform chain.   
-This profile can be used to interact with other DashPay profiles, may it be for the purpose of sending/receiving transactions without having to go around the process of querying the public address of the recipient.  
+GoBytePay allows GoByte user to create a GoBytePay profile on the Platform chain.
+This profile can be used to interact with other GoBytePay profiles, may it be for the purpose of sending/receiving transactions without having to go around the process of querying the public address of the recipient.
 
 ## Table of Contents
 - [Install](#install)
@@ -27,7 +27,7 @@ Ensure you have the latest [NodeJS](https://nodejs.org/en/download/) installed.
 Clone the repo:
 
 ```shell
-git clone https://github.com/dashevo/dashpay-contract
+git clone https://github.com/gobyteevo/gobytepay-contract
 ```
 
 Install npm packages:
@@ -39,13 +39,13 @@ npm install
 #### From NPM
 
 ```sh
-npm install @dashevo/dashpay-contract
+npm install @gobyteevo/gobytepay-contract
 ```
 
 ## Usage
 
 
-#### Publish the contract 
+#### Publish the contract
 
 ```shell
 npm run publish-contract
@@ -61,8 +61,8 @@ npm test
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/dashpay/platform/issues/new/choose) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/gobytepay/platform/issues/new/choose) or submit PRs.
 
 ## License
 
-[MIT](LICENSE) © Dash Core Group, Inc.
+[MIT](LICENSE) © GoByte Core Group, Inc.

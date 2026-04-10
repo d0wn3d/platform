@@ -1,3 +1,2 @@
-import * as Core from '@dashevo/dashcore-lib';
-
+import * as Core from '@gobyteevo/gobytecore-lib';
 export { Core };

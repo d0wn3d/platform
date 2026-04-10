@@ -2,7 +2,7 @@ const _ = require('lodash');
 const {expect} = require('chai');
 const ChainStore = require('../../src/types/ChainStore/ChainStore');
 const castItemTypes = require('./castStorageItemsTypes');
-const {BlockHeader, Transaction} = require('@dashevo/dashcore-lib')
+const {BlockHeader, Transaction} = require('@gobyteevo/gobytecore-lib')
 const WalletStore = require("../types/WalletStore/WalletStore");
 
 const mockChainStorage = {

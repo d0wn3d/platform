@@ -1,10 +1,10 @@
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 const { is } = require('../../../utils');
 const DerivableKeyChain = require('../../DerivableKeyChain/DerivableKeyChain');
 const { WALLET_TYPES } = require('../../../CONSTANTS');
 const KeyChainStore = require('../../KeyChainStore/KeyChainStore');
 
-const normalizeHDPubKey = (key) => (is.string(key) ? Dashcore.HDPublicKey(key) : key);
+const normalizeHDPubKey = (key) => (is.string(key) ? GoBytecore.HDPublicKey(key) : key);
 /**
  * Will set a wallet to work with a on readonly mode from a HDPublicKey
  * @param HDPublicKey

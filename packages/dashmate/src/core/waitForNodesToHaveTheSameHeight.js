@@ -5,11 +5,7 @@
  * @param {number} [waitTime] - wait interval
  * @return {Promise<void>}
  */
-export default async function waitForNodesToHaveTheSameHeight(
-  rpcClients,
-  timeout = 60000,
-  waitTime = 1000,
-) {
+async function waitForNodesToHaveTheSameHeight(rpcClients, timeout = 60000, waitTime = 1000) {
   const heights = await Promise.all(
     rpcClients.map(async (rpc) => {
       const promise = rpc.getBlockCount();
@@ -57,3 +53,5 @@ export default async function waitForNodesToHaveTheSameHeight(
     }
   }
 }
+
+module.exports = waitForNodesToHaveTheSameHeight;

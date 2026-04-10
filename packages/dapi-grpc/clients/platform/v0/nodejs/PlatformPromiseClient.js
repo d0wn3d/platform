@@ -15,12 +15,11 @@ const {
       protobufToJsonFactory,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
-const { URL } = require('url');
 const {
   org: {
-    dash: {
+    gobyte: {
       platform: {
         dapi: {
           v0: {
@@ -28,40 +27,16 @@ const {
             BroadcastStateTransitionResponse: PBJSBroadcastStateTransitionResponse,
             GetIdentityRequest: PBJSGetIdentityRequest,
             GetIdentityResponse: PBJSGetIdentityResponse,
-            GetIdentitiesContractKeysRequest: PBJSGetIdentitiesContractKeysRequest,
-            GetIdentitiesContractKeysResponse: PBJSGetIdentitiesContractKeysResponse,
             GetDataContractRequest: PBJSGetDataContractRequest,
             GetDataContractResponse: PBJSGetDataContractResponse,
-            GetDataContractHistoryRequest: PBJSGetDataContractHistoryRequest,
-            GetDataContractHistoryResponse: PBJSGetDataContractHistoryResponse,
             GetDocumentsRequest: PBJSGetDocumentsRequest,
             GetDocumentsResponse: PBJSGetDocumentsResponse,
-            GetIdentityByPublicKeyHashRequest: PBJSGetIdentityByPublicKeyHashRequest,
-            GetIdentityByPublicKeyHashResponse: PBJSGetIdentityByPublicKeyHashResponse,
+            GetIdentitiesByPublicKeyHashesRequest: PBJSGetIdentitiesByPublicKeyHashesRequest,
+            GetIdentitiesByPublicKeyHashesResponse: PBJSGetIdentitiesByPublicKeyHashesResponse,
             WaitForStateTransitionResultRequest: PBJSWaitForStateTransitionResultRequest,
             WaitForStateTransitionResultResponse: PBJSWaitForStateTransitionResultResponse,
             GetConsensusParamsRequest: PBJSGetConsensusParamsRequest,
             GetConsensusParamsResponse: PBJSGetConsensusParamsResponse,
-            GetEpochsInfoRequest: PBJSGetEpochsInfoRequest,
-            GetEpochsInfoResponse: PBJSGetEpochsInfoResponse,
-            GetProtocolVersionUpgradeVoteStatusRequest:
-              PBJSGetProtocolVersionUpgradeVoteStatusRequest,
-            GetProtocolVersionUpgradeVoteStatusResponse:
-              PBJSGetProtocolVersionUpgradeVoteStatusResponse,
-            GetProtocolVersionUpgradeStateRequest: PBJSGetProtocolVersionUpgradeStateRequest,
-            GetProtocolVersionUpgradeStateResponse: PBJSGetProtocolVersionUpgradeStateResponse,
-            GetIdentityContractNonceRequest: PBJSGetIdentityContractNonceRequest,
-            GetIdentityContractNonceResponse: PBJSGetIdentityContractNonceResponse,
-            GetIdentityNonceRequest: PBJSGetIdentityNonceRequest,
-            GetIdentityNonceResponse: PBJSGetIdentityNonceResponse,
-            GetIdentityKeysRequest: PBJSGetIdentityKeysRequest,
-            GetIdentityKeysResponse: PBJSGetIdentityKeysResponse,
-            GetTotalCreditsInPlatformRequest: PBJSGetTotalCreditsInPlatformRequest,
-            GetTotalCreditsInPlatformResponse: PBJSGetTotalCreditsInPlatformResponse,
-            GetStatusRequest: PBJSGetStatusRequest,
-            GetStatusResponse: PBJSGetStatusResponse,
-            GetIdentityBalanceRequest: PBJSGetIdentityBalanceRequest,
-            GetIdentityBalanceResponse: PBJSGetIdentityBalanceResponse,
           },
         },
       },
@@ -72,25 +47,15 @@ const {
 const {
   BroadcastStateTransitionResponse: ProtocBroadcastStateTransitionResponse,
   GetIdentityResponse: ProtocGetIdentityResponse,
-  GetIdentitiesContractKeysResponse: ProtocGetIdentitiesContractKeysResponse,
   GetDataContractResponse: ProtocGetDataContractResponse,
-  GetDataContractHistoryResponse: ProtocGetDataContractHistoryResponse,
   GetDocumentsResponse: ProtocGetDocumentsResponse,
-  GetIdentityByPublicKeyHashResponse: ProtocGetIdentityByPublicKeyHashResponse,
+  GetIdentitiesByPublicKeyHashesResponse: ProtocGetIdentitiesByPublicKeyHashesResponse,
   WaitForStateTransitionResultResponse: ProtocWaitForStateTransitionResultResponse,
   GetConsensusParamsResponse: ProtocGetConsensusParamsResponse,
-  GetEpochsInfoResponse: ProtocGetEpochsInfoResponse,
-  GetProtocolVersionUpgradeVoteStatusResponse: ProtocGetProtocolVersionUpgradeVoteStatusResponse,
-  GetProtocolVersionUpgradeStateResponse: ProtocGetProtocolVersionUpgradeStateResponse,
-  GetIdentityContractNonceResponse: ProtocGetIdentityContractNonceResponse,
-  GetIdentityNonceResponse: ProtocGetIdentityNonceResponse,
-  GetIdentityKeysResponse: ProtocGetIdentityKeysResponse,
-  GetTotalCreditsInPlatformResponse: ProtocGetTotalCreditsInPlatformResponse,
-  GetStatusResponse: ProtocGetStatusResponse,
-  GetIdentityBalanceResponse: ProtocGetIdentityBalanceResponse,
 } = require('./platform_protoc');
 
 const getPlatformDefinition = require('../../../../lib/getPlatformDefinition');
+const stripHostname = require('../../../../lib/utils/stripHostname');
 
 const PlatformNodeJSClient = getPlatformDefinition(0);
 
@@ -100,17 +65,8 @@ class PlatformPromiseClient {
    * @param {?Object} credentials
    * @param {?Object} options
    */
-  constructor(hostname, credentials, options = {}) {
-    if (credentials !== undefined) {
-      throw new Error('"credentials" option is not supported yet');
-    }
-
-    const url = new URL(hostname);
-    const { protocol, host: strippedHostname } = url;
-
-    // See this issue https://github.com/nodejs/node/issues/3176
-    // eslint-disable-next-line no-param-reassign
-    credentials = protocol.replace(':', '') === 'https' ? grpc.credentials.createSsl() : grpc.credentials.createInsecure();
+  constructor(hostname, credentials = grpc.credentials.createInsecure(), options = {}) {
+    const strippedHostname = stripHostname(hostname);
 
     this.client = new PlatformNodeJSClient(strippedHostname, credentials, options);
 
@@ -122,24 +78,16 @@ class PlatformPromiseClient {
       this.client.getIdentity.bind(this.client),
     );
 
-    this.client.getIdentitiesContractKeys = promisify(
-      this.client.getIdentitiesContractKeys.bind(this.client),
-    );
-
     this.client.getDataContract = promisify(
       this.client.getDataContract.bind(this.client),
-    );
-
-    this.client.getDataContractHistory = promisify(
-      this.client.getDataContractHistory.bind(this.client),
     );
 
     this.client.getDocuments = promisify(
       this.client.getDocuments.bind(this.client),
     );
 
-    this.client.getIdentityByPublicKeyHash = promisify(
-      this.client.getIdentityByPublicKeyHash.bind(this.client),
+    this.client.getIdentitiesByPublicKeyHashes = promisify(
+      this.client.getIdentitiesByPublicKeyHashes.bind(this.client),
     );
 
     this.client.waitForStateTransitionResult = promisify(
@@ -148,42 +96,6 @@ class PlatformPromiseClient {
 
     this.client.getConsensusParams = promisify(
       this.client.getConsensusParams.bind(this.client),
-    );
-
-    this.client.getEpochsInfo = promisify(
-      this.client.getEpochsInfo.bind(this.client),
-    );
-
-    this.client.getProtocolVersionUpgradeVoteStatus = promisify(
-      this.client.getProtocolVersionUpgradeVoteStatus.bind(this.client),
-    );
-
-    this.client.getProtocolVersionUpgradeState = promisify(
-      this.client.getProtocolVersionUpgradeState.bind(this.client),
-    );
-
-    this.client.getIdentityContractNonce = promisify(
-      this.client.getIdentityContractNonce.bind(this.client),
-    );
-
-    this.client.getIdentityNonce = promisify(
-      this.client.getIdentityNonce.bind(this.client),
-    );
-
-    this.client.getIdentityKeys = promisify(
-      this.client.getIdentityKeys.bind(this.client),
-    );
-
-    this.client.getTotalCreditsInPlatform = promisify(
-      this.client.getTotalCreditsInPlatform.bind(this.client),
-    );
-
-    this.client.getStatus = promisify(
-      this.client.getStatus.bind(this.client),
-    );
-
-    this.client.getIdentityBalance = promisify(
-      this.client.getIdentityBalance.bind(this.client),
     );
 
     this.protocolVersion = undefined;
@@ -252,40 +164,6 @@ class PlatformPromiseClient {
   }
 
   /**
-   * @param {!GetIdentitiesContractKeysRequest} getIdentitiesContractKeysRequest
-   * @param {?Object<string, string>} metadata
-   * @param {CallOptions} [options={}]
-   * @returns {Promise<!GetIdentitiesContractKeysResponse>}
-   */
-  getIdentitiesContractKeys(
-    getIdentitiesContractKeysRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-    return this.client.getIdentitiesContractKeys(
-      getIdentitiesContractKeysRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetIdentitiesContractKeysResponse,
-              PBJSGetIdentitiesContractKeysResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetIdentitiesContractKeysRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  /**
    *
    * @param {!GetDataContractRequest} getDataContractRequest
    * @param {?Object<string, string>} metadata
@@ -309,38 +187,6 @@ class PlatformPromiseClient {
             ),
             protobufToJsonFactory(
               PBJSGetDataContractRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  /**
-   *
-   * @param {!GetDataContractHistoryRequest} getDataContractHistoryRequest
-   * @param {?Object<string, string>} metadata
-   * @param {CallOptions} [options={}]
-   * @returns {Promise<!GetDataContractResponse>}
-   */
-  getDataContractHistory(getDataContractHistoryRequest, metadata = {}, options = {}) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getDataContractHistory(
-      getDataContractHistoryRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetDataContractHistoryResponse,
-              PBJSGetDataContractHistoryResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetDataContractHistoryRequest,
             ),
           ),
         ],
@@ -382,32 +228,30 @@ class PlatformPromiseClient {
   }
 
   /**
-   * @param {!GetIdentityByPublicKeyHashRequest} getIdentityByPublicKeyHashRequest
+   * @param {!GetIdentitiesByPublicKeyHashesRequest} getIdentitiesByPublicKeyHashesRequest
    * @param {?Object<string, string>} metadata
    * @param {CallOptions} [options={}]
-   * @returns {Promise<!GetIdentityByPublicKeyHashResponse>}
+   * @returns {Promise<!GetIdentitiesByPublicKeyHashesResponse>}
    */
-  getIdentityByPublicKeyHash(
-    getIdentityByPublicKeyHashRequest,
-    metadata = {},
-    options = {},
+  getIdentitiesByPublicKeyHashes(
+    getIdentitiesByPublicKeyHashesRequest, metadata = {}, options = {},
   ) {
     if (!isObject(metadata)) {
       throw new Error('metadata must be an object');
     }
 
-    return this.client.getIdentityByPublicKeyHash(
-      getIdentityByPublicKeyHashRequest,
+    return this.client.getIdentitiesByPublicKeyHashes(
+      getIdentitiesByPublicKeyHashesRequest,
       convertObjectToMetadata(metadata),
       {
         interceptors: [
           jsonToProtobufInterceptorFactory(
             jsonToProtobufFactory(
-              ProtocGetIdentityByPublicKeyHashResponse,
-              PBJSGetIdentityByPublicKeyHashResponse,
+              ProtocGetIdentitiesByPublicKeyHashesResponse,
+              PBJSGetIdentitiesByPublicKeyHashesResponse,
             ),
             protobufToJsonFactory(
-              PBJSGetIdentityByPublicKeyHashRequest,
+              PBJSGetIdentitiesByPublicKeyHashesRequest,
             ),
           ),
         ],
@@ -422,7 +266,9 @@ class PlatformPromiseClient {
    * @param {CallOptions} [options={}]
    * @returns {Promise<!WaitForStateTransitionResultResponse>}
    */
-  waitForStateTransitionResult(waitForStateTransitionResultRequest, metadata = {}, options = {}) {
+  waitForStateTransitionResult(
+    waitForStateTransitionResultRequest, metadata = {}, options = {},
+  ) {
     if (!isObject(metadata)) {
       throw new Error('metadata must be an object');
     }
@@ -453,7 +299,9 @@ class PlatformPromiseClient {
    * @param {CallOptions} [options={}]
    * @returns {Promise<!GetConsensusParamsResponse>}
    */
-  getConsensusParams(getConsensusParamsRequest, metadata = {}, options = {}) {
+  getConsensusParams(
+    getConsensusParamsRequest, metadata = {}, options = {},
+  ) {
     if (!isObject(metadata)) {
       throw new Error('metadata must be an object');
     }
@@ -470,287 +318,6 @@ class PlatformPromiseClient {
             ),
             protobufToJsonFactory(
               PBJSGetConsensusParamsRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  /**
-   * @param {!GetEpochsInfoRequest} getEpochsInfoRequest
-   * @param {?Object<string, string>} metadata
-   * @param {CallOptions} [options={}]
-   * @return {Promise<!GetEpochsInfoResponse>}
-   */
-  getEpochsInfo(getEpochsInfoRequest, metadata = {}, options = {}) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getEpochsInfo(
-      getEpochsInfoRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetEpochsInfoResponse,
-              PBJSGetEpochsInfoResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetEpochsInfoRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  /**
-   * @param {!GetProtocolVersionUpgradeVoteStatusRequest} getProtocolVersionUpgradeVoteStatusRequest
-   * @param {?Object<string, string>} metadata
-   * @param {CallOptions} [options={}]
-   * @return {Promise<!GetProtocolVersionUpgradeVoteStatusResponse>}
-   */
-  getProtocolVersionUpgradeVoteStatus(
-    getProtocolVersionUpgradeVoteStatusRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getProtocolVersionUpgradeVoteStatus(
-      getProtocolVersionUpgradeVoteStatusRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetProtocolVersionUpgradeVoteStatusResponse,
-              PBJSGetProtocolVersionUpgradeVoteStatusResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetProtocolVersionUpgradeVoteStatusRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  /**
-   * @param {!GetProtocolVersionUpgradeStateRequest} getProtocolVersionUpgradeStateRequest
-   * @param {?Object<string, string>} metadata
-   * @param {CallOptions} [options={}]
-   * @return {Promise<!GetProtocolVersionUpgradeStateResponse>}
-   */
-  getProtocolVersionUpgradeState(
-    getProtocolVersionUpgradeStateRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getProtocolVersionUpgradeState(
-      getProtocolVersionUpgradeStateRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetProtocolVersionUpgradeStateResponse,
-              PBJSGetProtocolVersionUpgradeStateResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetProtocolVersionUpgradeStateRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  /**
-   * @param {!PBJSGetIdentityContractNonceRequest} getIdentityContractNonceRequest
-   * @param {?Object<string, string>} metadata
-   * @param {CallOptions} [options={}]
-   * @return {Promise<!GetIdentityContractNonceResponse>}
-   */
-  getIdentityContractNonce(
-    getIdentityContractNonceRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getIdentityContractNonce(
-      getIdentityContractNonceRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetIdentityContractNonceResponse,
-              PBJSGetIdentityContractNonceResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetIdentityContractNonceRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  getIdentityNonce(
-    getIdentityNonceRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getIdentityNonce(
-      getIdentityNonceRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetIdentityNonceResponse,
-              PBJSGetIdentityNonceResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetIdentityNonceRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  getIdentityKeys(
-    getIdentityKeysRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getIdentityKeys(
-      getIdentityKeysRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetIdentityKeysResponse,
-              PBJSGetIdentityKeysResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetIdentityKeysRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  getTotalCreditsInPlatform(
-    getTotalCreditsInPlatformRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getTotalCreditsInPlatform(
-      getTotalCreditsInPlatformRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetTotalCreditsInPlatformResponse,
-              PBJSGetTotalCreditsInPlatformResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetTotalCreditsInPlatformRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  getStatus(
-    getStatusRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getStatus(
-      getStatusRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetStatusResponse,
-              PBJSGetStatusResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetStatusRequest,
-            ),
-          ),
-        ],
-        ...options,
-      },
-    );
-  }
-
-  getIdentityBalance(
-    getIdentityBalanceRequest,
-    metadata = {},
-    options = {},
-  ) {
-    if (!isObject(metadata)) {
-      throw new Error('metadata must be an object');
-    }
-
-    return this.client.getIdentityBalance(
-      getIdentityBalanceRequest,
-      convertObjectToMetadata(metadata),
-      {
-        interceptors: [
-          jsonToProtobufInterceptorFactory(
-            jsonToProtobufFactory(
-              ProtocGetIdentityBalanceResponse,
-              PBJSGetIdentityBalanceResponse,
-            ),
-            protobufToJsonFactory(
-              PBJSGetIdentityBalanceRequest,
             ),
           ),
         ],

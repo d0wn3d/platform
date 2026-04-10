@@ -1,27 +1,20 @@
-import chalk from 'chalk';
-import { Flags } from '@oclif/core';
-import { OUTPUT_FORMATS } from '../../constants.js';
-import ConfigBaseCommand from '../../oclif/command/ConfigBaseCommand.js';
-import printArrayOfObjects from '../../printers/printArrayOfObjects.js';
+const chalk = require('chalk');
 
-export default class ServicesStatusCommand extends ConfigBaseCommand {
-  static description = 'Show service status details';
+const { Flags } = require('@oclif/core');
+const { OUTPUT_FORMATS } = require('../../constants');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    format: Flags.string({
-      description: 'display output format',
-      default: OUTPUT_FORMATS.PLAIN,
-      options: Object.values(OUTPUT_FORMATS),
-    }),
-  };
+const printArrayOfObjects = require('../../printers/printArrayOfObjects');
 
+const ConfigBaseCommand = require('../../oclif/command/ConfigBaseCommand');
+
+const ContainerIsNotPresentError = require('../../docker/errors/ContainerIsNotPresentError');
+
+class ServicesStatusCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
    * @param {DockerCompose} dockerCompose
    * @param {Config} config
-   * @param {getServicesScope} getServicesScope
    * @return {Promise<void>}
    */
   async runWithDependencies(
@@ -29,38 +22,76 @@ export default class ServicesStatusCommand extends ConfigBaseCommand {
     flags,
     dockerCompose,
     config,
-    getServicesScope,
   ) {
-    const scope = await getServicesScope(config);
+    const serviceHumanNames = {
+      core: 'Core',
+    };
+
+    if (config.get('core.masternode.enable')) {
+      Object.assign(serviceHumanNames, {
+        sentinel: 'Sentinel',
+      });
+    }
+
+    if (config.get('network') !== 'mainnet') {
+      Object.assign(serviceHumanNames, {
+        drive_abci: 'Drive ABCI',
+        drive_tendergobyte: 'Drive Tendergobyte',
+        dapi_api: 'DAPI API',
+        dapi_tx_filter_stream: 'DAPI Transactions Filter Stream',
+        dapi_envoy: 'DAPI Envoy',
+      });
+    }
 
     const outputRows = [];
 
-    for (const [serviceName, service] of Object.entries(scope)) {
-      const {
-        title, containerId, image, status,
-      } = service;
-      if (flags.format === OUTPUT_FORMATS.PLAIN) {
-        let statusText;
-        if (status) {
-          statusText = (status === 'running' ? chalk.green : chalk.red)(status);
-        }
+    for (const [serviceName, serviceDescription] of Object.entries(serviceHumanNames)) {
+      let containerId;
+      let status;
+      let image;
 
-        outputRows.push({
-          Service: title || 'n/a',
-          'Container ID': containerId ? containerId.slice(0, 12) : 'n/a',
-          Image: image || 'n/a',
-          Status: statusText || 'n/a',
-        });
-      } else {
-        outputRows.push({
-          service: serviceName,
-          containerId,
-          image,
-          status,
-        });
+      try {
+        ({
+          Id: containerId,
+          State: {
+            Status: status,
+          },
+          Config: {
+            Image: image,
+          },
+        } = await dockerCompose.inspectService(config.toEnvs(), serviceName));
+      } catch (e) {
+        if (e instanceof ContainerIsNotPresentError) {
+          status = 'not started';
+        }
       }
+
+      let statusText;
+      if (status) {
+        statusText = (status === 'running' ? chalk.green : chalk.red)(status);
+      }
+
+      outputRows.push({
+        Service: serviceDescription,
+        'Container ID': containerId ? containerId.slice(0, 12) : undefined,
+        Image: image,
+        Status: statusText,
+      });
     }
 
     printArrayOfObjects(outputRows, flags.format);
   }
 }
+
+ServicesStatusCommand.description = 'Show service status details';
+
+ServicesStatusCommand.flags = {
+  ...ConfigBaseCommand.flags,
+  format: Flags.string({
+    description: 'display output format',
+    default: OUTPUT_FORMATS.PLAIN,
+    options: Object.values(OUTPUT_FORMATS),
+  }),
+};
+
+module.exports = ServicesStatusCommand;

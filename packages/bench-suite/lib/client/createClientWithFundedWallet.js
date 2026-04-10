@@ -1,15 +1,15 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
-const clone = require('lodash/clone');
+const clone = require('lodash.clone');
 
-const fundWallet = require('@dashevo/wallet-lib/src/utils/fundWallet');
+const fundWallet = require('@gobyteevo/wallet-lib/src/utils/fundWallet');
 
 /**
- * Create and fund DashJS client
+ * Create and fund GoByteJS client
  *
  * @param {number} amount
  * @param {Object} config
- * @param {{host: string, port: string}[]} config.seeds
+ * @param {{host: string, httpPort: string, grpcPort: string}[]} config.seeds
  * @param {string} config.network
  * @param {string} config.faucetPrivateKey
  * @param {number} [config.skipSyncBeforeHeight]
@@ -33,7 +33,7 @@ async function createClientWithFundedWallet(amount, config) {
     wallet: walletOptions,
   };
 
-  const faucetClient = new Dash.Client({
+  const faucetClient = new GoByte.Client({
     ...clientOpts,
     wallet: {
       ...walletOptions,
@@ -43,7 +43,7 @@ async function createClientWithFundedWallet(amount, config) {
 
   walletOptions = clone(walletOptions);
 
-  const client = new Dash.Client({
+  const client = new GoByte.Client({
     ...clientOpts,
     wallet: walletOptions,
   });

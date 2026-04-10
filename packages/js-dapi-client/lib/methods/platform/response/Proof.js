@@ -2,29 +2,27 @@ class Proof {
   /**
    * @param {object} properties
    * @param {Buffer} properties.merkleProof
-   * @param {Buffer} properties.quorumHash
+   * @param {Buffer} properties.signatureLLMQHash
    * @param {Buffer} properties.signature
-   * @param {number} properties.round
    */
   constructor(properties) {
     this.merkleProof = properties.merkleProof;
-    this.quorumHash = properties.quorumHash;
+    this.signatureLLMQHash = properties.signatureLLMQHash;
     this.signature = properties.signature;
-    this.round = properties.round;
   }
 
   /**
    * @returns {Buffer}
    */
-  getGrovedbProof() {
+  getMerkleProof() {
     return this.merkleProof;
   }
 
   /**
    * @returns {Buffer}
    */
-  getQuorumHash() {
-    return this.quorumHash;
+  getSignatureLLMQHash() {
+    return this.signatureLLMQHash;
   }
 
   /**
@@ -35,23 +33,15 @@ class Proof {
   }
 
   /**
+   * @param {Object} proofProto
    *
-   * @returns {number}
-   */
-  getRound() {
-    return this.round;
-  }
-
-  /**
-   * @param {object} proofProto
    * @returns {Proof}
    */
   static createFromProto(proofProto) {
     return new Proof({
-      merkleProof: Buffer.from(proofProto.getGrovedbProof()),
-      quorumHash: Buffer.from(proofProto.getQuorumHash()),
+      merkleProof: Buffer.from(proofProto.getMerkleProof()),
+      signatureLLMQHash: Buffer.from(proofProto.getSignatureLlmqHash()),
       signature: Buffer.from(proofProto.getSignature()),
-      round: proofProto.getRound(),
     });
   }
 }

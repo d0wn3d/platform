@@ -1,23 +1,6 @@
-import { Args } from '@oclif/core';
-import BaseCommand from '../../oclif/command/BaseCommand.js';
+const BaseCommand = require('../../oclif/command/BaseCommand');
 
-export default class GroupDefaultCommand extends BaseCommand {
-  static description = `Manage default group
-
-Shows default group name or sets another group as default
-`;
-
-  static args = {
-    group: Args.string(
-      {
-        name: 'group',
-        required: false,
-        description: 'group name',
-        default: null, // only allow input to be from a discrete set
-      },
-    ),
-  };
-
+class GroupDefaultCommand extends BaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -42,3 +25,17 @@ Shows default group name or sets another group as default
     }
   }
 }
+
+GroupDefaultCommand.description = `Manage default group
+
+Shows default group name or sets another group as default
+`;
+
+GroupDefaultCommand.args = [{
+  name: 'group',
+  required: false,
+  description: 'group name',
+  default: null,
+}];
+
+module.exports = GroupDefaultCommand;

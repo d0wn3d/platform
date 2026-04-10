@@ -1,50 +1,40 @@
 const crypto = require('crypto');
 
-const {
-  DashPlatformProtocol,
-  JsonSchemaError,
-} = require('@dashevo/wasm-dpp');
-const generateRandomIdentifier = require('@dashevo/wasm-dpp/lib/test/utils/generateRandomIdentifierAsync');
+const GoBytePlatformProtocol = require('@gobyteevo/dpp');
 
-const { expect } = require('chai');
-const dpnsContractDocumentsSchema = require('../../schema/v1/dpns-contract-documents.json');
+const generateRandomIdentifier = require('@gobyteevo/dpp/lib/test/utils/generateRandomIdentifier');
 
-const expectJsonSchemaError = (validationResult, errorCount = 1) => {
-  const errors = validationResult.getErrors();
-  expect(errors)
-    .to
-    .have
-    .length(errorCount);
-
-  const error = validationResult.getErrors()[0];
-  expect(error)
-    .to
-    .be
-    .instanceof(JsonSchemaError);
-
-  return error;
-};
+const dpnsContractDocumentsSchema = require('../../schema/dpns-contract-documents.json');
 
 describe('DPNS Contract', () => {
   let dpp;
   let dataContract;
   let identityId;
 
-  beforeEach(async () => {
-    dpp = new DashPlatformProtocol(
-      { generate: () => crypto.randomBytes(32) },
-    );
+  beforeEach(async function beforeEach() {
+    const fetchContractStub = this.sinon.stub();
 
-    identityId = await generateRandomIdentifier();
+    dpp = new GoBytePlatformProtocol({
+      stateRepository: {
+        fetchDataContract: fetchContractStub,
+      },
+    });
 
-    dataContract = dpp.dataContract.create(identityId, BigInt(1), dpnsContractDocumentsSchema);
+    await dpp.initialize();
+
+    identityId = generateRandomIdentifier();
+
+    dataContract = dpp.dataContract.create(identityId, dpnsContractDocumentsSchema);
+
+    fetchContractStub.resolves(dataContract);
   });
 
-  it('should have a valid contract definition', async () => {
-    expect(() => dpp.dataContract.create(identityId, BigInt(1), dpnsContractDocumentsSchema))
-      .to
-      .not
-      .throw();
+  it('should have a valid contract definition', async function shouldHaveValidContract() {
+    this.timeout(5000);
+
+    const validationResult = await dpp.dataContract.validate(dataContract);
+
+    expect(validationResult.isValid()).to.be.true();
   });
 
   describe('documents', () => {
@@ -61,104 +51,119 @@ describe('DPNS Contract', () => {
         it('should be defined', async () => {
           delete rawPreorderDocument.saltedDomainHash;
 
-          const document = dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('saltedDomainHash');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('saltedDomainHash');
+          }
         });
 
         it('should not be empty', async () => {
           rawPreorderDocument.saltedDomainHash = Buffer.alloc(0);
 
-          const document = dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/saltedDomainHash');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/saltedDomainHash');
+          }
         });
 
         it('should be not less than 32 bytes', async () => {
           rawPreorderDocument.saltedDomainHash = crypto.randomBytes(10);
 
-          const document = dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .equal('/saltedDomainHash');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/saltedDomainHash');
+          }
         });
 
         it('should be not longer than 32 bytes', async () => {
           rawPreorderDocument.saltedDomainHash = crypto.randomBytes(40);
 
-          const document = dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .equal('/saltedDomainHash');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/saltedDomainHash');
+          }
         });
       });
 
       it('should not have additional properties', async () => {
         rawPreorderDocument.someOtherProperty = 42;
 
-        const document = dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
-        const validationResult = document.validate(dpp.protocolVersion);
-        const error = expectJsonSchemaError(validationResult);
+        try {
+          dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
 
-        expect(error.keyword)
-          .to
-          .equal('additionalProperties');
-        expect(error.params.additionalProperties)
-          .to
-          .deep
-          .equal(['someOtherProperty']);
+          expect.fail('should throw error');
+        } catch (e) {
+          expect(e.name).to.equal('InvalidDocumentError');
+          expect(e.getErrors()).to.have.a.lengthOf(1);
+
+          const [error] = e.getErrors();
+
+          expect(error.name).to.equal('JsonSchemaError');
+          expect(error.keyword).to.equal('additionalProperties');
+          expect(error.params.additionalProperty).to.equal('someOtherProperty');
+        }
       });
 
       it('should be valid', async () => {
         const preorder = dpp.document.create(dataContract, identityId, 'preorder', rawPreorderDocument);
 
-        const result = await preorder.validate(dpp.protocolVersion);
+        const result = await dpp.document.validate(preorder);
 
-        expect(result.isValid())
-          .to
-          .be
-          .true();
+        expect(result.isValid()).to.be.true();
       });
     });
 
     describe('domain', () => {
       let rawDomainDocument;
 
-      beforeEach(async () => {
+      beforeEach(() => {
         rawDomainDocument = {
           label: 'Wallet',
-          normalizedLabel: 'wa11et', // lower case and base58 chars only
-          normalizedParentDomainName: 'dash',
+          normalizedLabel: 'wallet',
+          normalizedParentDomainName: 'gobyte',
           preorderSalt: crypto.randomBytes(32),
           records: {
-            identity: await generateRandomIdentifier(),
+            gobyteUniqueIdentityId: generateRandomIdentifier(),
           },
           subdomainRules: {
             allowSubdomains: false,
@@ -170,61 +175,77 @@ describe('DPNS Contract', () => {
         it('should be present', async () => {
           delete rawDomainDocument.label;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('label');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('label');
+          }
         });
 
         it('should follow pattern', async () => {
           rawDomainDocument.label = 'invalid label';
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('pattern');
-          expect(error.instancePath)
-            .to
-            .equal('/label');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('pattern');
+            expect(error.instancePath).to.equal('/label');
+          }
         });
 
         it('should be longer than 3 chars', async () => {
           rawDomainDocument.label = 'ab';
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('minLength');
-          expect(error.instancePath)
-            .to
-            .equal('/label');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minLength');
+            expect(error.instancePath).to.equal('/label');
+          }
         });
 
         it('should be less than 63 chars', async () => {
           rawDomainDocument.label = 'a'.repeat(64);
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('pattern');
-          expect(error.instancePath)
-            .to
-            .equal('/label');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxLength');
+            expect(error.instancePath).to.equal('/label');
+          }
         });
       });
 
@@ -232,46 +253,58 @@ describe('DPNS Contract', () => {
         it('should be defined', async () => {
           delete rawDomainDocument.normalizedLabel;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('normalizedLabel');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('normalizedLabel');
+          }
         });
 
         it('should follow pattern', async () => {
           rawDomainDocument.normalizedLabel = 'InValiD label';
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('pattern');
-          expect(error.instancePath)
-            .to
-            .equal('/normalizedLabel');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('pattern');
+            expect(error.instancePath).to.equal('/normalizedLabel');
+          }
         });
 
         it('should be less than 63 chars', async () => {
           rawDomainDocument.normalizedLabel = 'a'.repeat(64);
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('pattern');
-          expect(error.instancePath)
-            .to
-            .equal('/normalizedLabel');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxLength');
+            expect(error.instancePath).to.equal('/normalizedLabel');
+          }
         });
       });
 
@@ -279,46 +312,58 @@ describe('DPNS Contract', () => {
         it('should be defined', async () => {
           delete rawDomainDocument.normalizedParentDomainName;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('normalizedParentDomainName');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('normalizedParentDomainName');
+          }
         });
 
         it('should be less than 190 chars', async () => {
           rawDomainDocument.normalizedParentDomainName = 'a'.repeat(191);
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult, 2);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('pattern');
-          expect(error.instancePath)
-            .to
-            .equal('/normalizedParentDomainName');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxLength');
+            expect(error.instancePath).to.equal('/normalizedParentDomainName');
+          }
         });
 
         it('should follow pattern', async () => {
           rawDomainDocument.normalizedParentDomainName = '&'.repeat(50);
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('pattern');
-          expect(error.instancePath)
-            .to
-            .equal('/normalizedParentDomainName');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('pattern');
+            expect(error.instancePath).to.equal('/normalizedParentDomainName');
+          }
         });
       });
 
@@ -326,124 +371,144 @@ describe('DPNS Contract', () => {
         it('should be defined', async () => {
           delete rawDomainDocument.preorderSalt;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('preorderSalt');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('preorderSalt');
+          }
         });
 
         it('should not be empty', async () => {
           rawDomainDocument.preorderSalt = Buffer.alloc(0);
 
-          dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/preorderSalt');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/preorderSalt');
+          }
         });
 
         it('should be not less than 32 bytes', async () => {
           rawDomainDocument.preorderSalt = crypto.randomBytes(10);
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('minItems');
-          expect(error.instancePath)
-            .to
-            .equal('/preorderSalt');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minItems');
+            expect(error.instancePath).to.equal('/preorderSalt');
+          }
         });
 
         it('should be not longer than 32 bytes', async () => {
           rawDomainDocument.preorderSalt = crypto.randomBytes(40);
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('maxItems');
-          expect(error.instancePath)
-            .to
-            .equal('/preorderSalt');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('maxItems');
+            expect(error.instancePath).to.equal('/preorderSalt');
+          }
         });
       });
 
       it('should not have additional properties', async () => {
-        rawDomainDocument.someOtherProperty = [];
+        rawDomainDocument.someOtherProperty = 42;
 
-        const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
+        try {
+          dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-        const validationResult = document.validate(dpp.protocolVersion);
-        const error = expectJsonSchemaError(validationResult);
+          expect.fail('should throw error');
+        } catch (e) {
+          expect(e.name).to.equal('InvalidDocumentError');
+          expect(e.getErrors()).to.have.a.lengthOf(1);
 
-        expect(error.keyword)
-          .to
-          .equal('additionalProperties');
-        expect(error.params.additionalProperties)
-          .to
-          .deep
-          .equal(['someOtherProperty']);
+          const [error] = e.getErrors();
+
+          expect(error.name).to.equal('JsonSchemaError');
+          expect(error.keyword).to.equal('additionalProperties');
+          expect(error.params.additionalProperty).to.equal('someOtherProperty');
+        }
       });
 
       it('should be valid', async () => {
         const domain = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-        const result = await domain.validate(dpp.protocolVersion);
+        const result = await dpp.document.validate(domain);
 
-        expect(result.isValid())
-          .to
-          .be
-          .true();
+        expect(result.isValid()).to.be.true();
       });
 
       describe('Records', () => {
         it('should be defined', async () => {
           delete rawDomainDocument.records;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('records');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('records');
+          }
         });
 
         it('should not be empty', async () => {
           rawDomainDocument.records = {};
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('minProperties');
-          expect(error.instancePath)
-            .to
-            .deep
-            .equal('/records');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('minProperties');
+            expect(error.instancePath).to.equal('/records');
+          }
         });
 
         it('should not have additional properties', async () => {
@@ -451,46 +516,131 @@ describe('DPNS Contract', () => {
             someOtherProperty: 42,
           };
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('additionalProperties');
-          expect(error.instancePath)
-            .to
-            .equal('/records');
-          expect(error.params.additionalProperties)
-            .to
-            .deep
-            .equal(['someOtherProperty']);
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('additionalProperties');
+            expect(error.instancePath).to.equal('/records');
+            expect(error.params.additionalProperty).to.equal('someOtherProperty');
+          }
         });
 
-        describe('Dash Identity', () => {
-          describe('identity record', () => {
+        describe('GoByte Identity', () => {
+          it('should have either `gobyteUniqueIdentityId` or `gobyteAliasIdentityId`', async () => {
+            rawDomainDocument.records = {
+              gobyteUniqueIdentityId: identityId,
+              gobyteAliasIdentityId: identityId,
+            };
+
+            try {
+              dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
+
+              expect.fail('should throw error');
+            } catch (e) {
+              expect(e.name).to.equal('InvalidDocumentError');
+              expect(e.getErrors()).to.have.a.lengthOf(1);
+
+              const [error] = e.getErrors();
+
+              expect(error.name).to.equal('JsonSchemaError');
+              expect(error.keyword).to.equal('maxProperties');
+              expect(error.instancePath).to.equal('/records');
+            }
+          });
+
+          describe('gobyteUniqueIdentityId', () => {
             it('should no less than 32 bytes', async () => {
               rawDomainDocument.records = {
-                identity: crypto.randomBytes(30),
+                gobyteUniqueIdentityId: crypto.randomBytes(30),
               };
 
-              expect(() => {
+              try {
                 dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-              })
-                .to
-                .throw();
+
+                expect.fail('should throw error');
+              } catch (e) {
+                expect(e.name).to.equal('InvalidDocumentError');
+                expect(e.getErrors()).to.have.a.lengthOf(1);
+
+                const [error] = e.getErrors();
+
+                expect(error.name).to.equal('JsonSchemaError');
+                expect(error.keyword).to.equal('minItems');
+                expect(error.instancePath).to.equal('/records/gobyteUniqueIdentityId');
+              }
             });
 
             it('should no more than 32 bytes', async () => {
               rawDomainDocument.records = {
-                identity: crypto.randomBytes(64),
+                gobyteUniqueIdentityId: crypto.randomBytes(64),
               };
 
-              expect(() => {
+              try {
                 dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-              })
-                .to
-                .throw();
+
+                expect.fail('should throw error');
+              } catch (e) {
+                expect(e.name).to.equal('InvalidDocumentError');
+                expect(e.getErrors()).to.have.a.lengthOf(1);
+
+                const [error] = e.getErrors();
+
+                expect(error.name).to.equal('JsonSchemaError');
+                expect(error.keyword).to.equal('maxItems');
+                expect(error.instancePath).to.equal('/records/gobyteUniqueIdentityId');
+              }
+            });
+          });
+
+          describe('gobyteAliasIdentityId', () => {
+            it('should no less than 32 bytes', async () => {
+              rawDomainDocument.records = {
+                gobyteAliasIdentityId: crypto.randomBytes(30),
+              };
+
+              try {
+                dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
+
+                expect.fail('should throw error');
+              } catch (e) {
+                expect(e.name).to.equal('InvalidDocumentError');
+                expect(e.getErrors()).to.have.a.lengthOf(1);
+
+                const [error] = e.getErrors();
+
+                expect(error.name).to.equal('JsonSchemaError');
+                expect(error.keyword).to.equal('minItems');
+                expect(error.instancePath).to.equal('/records/gobyteAliasIdentityId');
+              }
+            });
+
+            it('should no more than 32 bytes', async () => {
+              rawDomainDocument.records = {
+                gobyteAliasIdentityId: crypto.randomBytes(64),
+              };
+
+              try {
+                dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
+
+                expect.fail('should throw error');
+              } catch (e) {
+                expect(e.name).to.equal('InvalidDocumentError');
+                expect(e.getErrors()).to.have.a.lengthOf(1);
+
+                const [error] = e.getErrors();
+
+                expect(error.name).to.equal('JsonSchemaError');
+                expect(error.keyword).to.equal('maxItems');
+                expect(error.instancePath).to.equal('/records/gobyteAliasIdentityId');
+              }
             });
           });
         });
@@ -500,52 +650,59 @@ describe('DPNS Contract', () => {
         it('should be defined', async () => {
           delete rawDomainDocument.subdomainRules;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('required');
-          expect(error.params.missingProperty)
-            .to
-            .equal('subdomainRules');
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('required');
+            expect(error.params.missingProperty).to.equal('subdomainRules');
+          }
         });
 
         it('should not have additional properties', async () => {
           rawDomainDocument.subdomainRules.someOtherProperty = 42;
 
-          const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-          const validationResult = document.validate(dpp.protocolVersion);
-          const error = expectJsonSchemaError(validationResult);
+          try {
+            dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-          expect(error.keyword)
-            .to
-            .equal('additionalProperties');
-          expect(error.instancePath)
-            .to
-            .equal('/subdomainRules');
-          expect(error.params.additionalProperties)
-            .to
-            .deep
-            .equal(['someOtherProperty']);
+            expect.fail('should throw error');
+          } catch (e) {
+            expect(e.name).to.equal('InvalidDocumentError');
+            expect(e.getErrors()).to.have.a.lengthOf(1);
+
+            const [error] = e.getErrors();
+
+            expect(error.name).to.equal('JsonSchemaError');
+            expect(error.keyword).to.equal('additionalProperties');
+            expect(error.instancePath).to.equal('/subdomainRules');
+          }
         });
 
         describe('allowSubdomains', () => {
           it('should be boolean', async () => {
             rawDomainDocument.subdomainRules.allowSubdomains = 'data';
 
-            const document = dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
-            const validationResult = document.validate(dpp.protocolVersion);
-            const error = expectJsonSchemaError(validationResult);
+            try {
+              dpp.document.create(dataContract, identityId, 'domain', rawDomainDocument);
 
-            expect(error.keyword)
-              .to
-              .equal('type');
-            expect(error.instancePath)
-              .to
-              .deep
-              .equal('/subdomainRules/allowSubdomains');
+              expect.fail('should throw error');
+            } catch (e) {
+              expect(e.name).to.equal('InvalidDocumentError');
+              expect(e.getErrors()).to.have.a.lengthOf(1);
+
+              const [error] = e.getErrors();
+
+              expect(error.name).to.equal('JsonSchemaError');
+              expect(error.keyword).to.equal('type');
+              expect(error.instancePath).to.equal('/subdomainRules/allowSubdomains');
+            }
           });
         });
       });

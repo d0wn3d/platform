@@ -1,65 +1,22 @@
-import { Listr } from 'listr2';
-import fs from 'fs';
-import path from 'path';
-import wait from '../../util/wait.js';
+const { Listr } = require('listr2');
 
 /**
  * @param {DockerCompose} dockerCompose
  * @param {Docker} docker
+ * @param {tendergobyteInitTask} tendergobyteInitTask
  * @param {startNodeTask} startNodeTask
  * @param {generateToAddressTask} generateToAddressTask
- * @param {DefaultConfigs} defaultConfigs
- * @param {ConfigFile} configFile
- * @param {HomeDir} homeDir
- * @param {generateEnvs} generateEnvs
- * @param {getConfigProfiles} getConfigProfiles
+ * @param {systemConfigs} systemConfigs
  * @return {resetNodeTask}
  */
-export default function resetNodeTaskFactory(
+function resetNodeTaskFactory(
   dockerCompose,
   docker,
+  tendergobyteInitTask,
   startNodeTask,
   generateToAddressTask,
-  defaultConfigs,
-  configFile,
-  homeDir,
-  generateEnvs,
-  getConfigProfiles,
+  systemConfigs,
 ) {
-  function selectPlatformProfiles(config, options) {
-    return getConfigProfiles(config, options)
-      .filter((profile) => profile.startsWith('platform'));
-  }
-
-  /**
-   * Remove path but ignore permission issues to avoid failing reset on root-owned directories.
-   *
-   * @param {string} targetPath
-   * @param {Object} [task]
-   */
-  function removePathSafely(targetPath, task) {
-    try {
-      fs.rmSync(targetPath, {
-        recursive: true,
-        force: true,
-      });
-    } catch (e) {
-      if (e?.code === 'EACCES' || e?.code === 'EPERM') {
-        const message = `Skipping removal of '${targetPath}' due to insufficient permissions`;
-
-        if (task) {
-          // eslint-disable-next-line no-param-reassign
-          task.output = message;
-        } else if (process.env.DEBUG) {
-          // eslint-disable-next-line no-console
-          console.warn(message);
-        }
-      } else if (e?.code !== 'ENOENT') {
-        throw e;
-      }
-    }
-  }
-
   /**
    * @typedef {resetNodeTask}
    * @param {Config} config
@@ -67,24 +24,10 @@ export default function resetNodeTaskFactory(
   function resetNodeTask(config) {
     return new Listr([
       {
-        task: (ctx) => {
-          if (!config.get('platform.enable') && ctx.isPlatformOnlyReset) {
-            throw new Error('Cannot reset platform only if platform services are not enabled in config');
-          }
-        },
-      },
-      {
         title: 'Check services are not running',
         skip: (ctx) => ctx.isForce,
-        task: async (ctx) => {
-          const profiles = ctx.isPlatformOnlyReset
-            ? selectPlatformProfiles(config, { includeAll: true })
-            : [];
-
-          if (await dockerCompose.isNodeRunning(
-            config,
-            { profiles },
-          )) {
+        task: async () => {
+          if (await dockerCompose.isServiceRunning(config.toEnvs())) {
             throw new Error('Running services detected. Please ensure all services are stopped for this config before starting');
           }
         },
@@ -92,131 +35,61 @@ export default function resetNodeTaskFactory(
       {
         title: 'Remove all services and associated data',
         enabled: (ctx) => !ctx.isPlatformOnlyReset,
-        task: async (ctx, task) => {
-          if (ctx.keepData) {
-            // eslint-disable-next-line no-param-reassign
-            task.title = 'Remove all services and keep associated data';
-          }
-
-          const options = {
-            removeVolumes: !ctx.keepData,
-          };
-
-          return dockerCompose.down(config, options);
-        },
+        task: async () => dockerCompose.down(config.toEnvs()),
       },
       {
         title: 'Remove platform services and associated data',
-        enabled: (ctx) => ctx.isPlatformOnlyReset,
-        task: async (ctx, task) => {
-          const profiles = selectPlatformProfiles(config, { includeAll: true });
+        enabled: (ctx) => ctx.isPlatformOnlyReset && config.has('platform'),
+        task: async () => {
+          // Remove containers
+          const coreContainerNames = ['core', 'sentinel'];
+          const containerNames = await dockerCompose
+            .getContainersList(config.toEnvs(), undefined, true);
+          const platformContainerNames = containerNames
+            .filter((containerName) => !coreContainerNames.includes(containerName));
 
-          if (ctx.keepData) {
-            // eslint-disable-next-line no-param-reassign
-            task.title = 'Remove platform services and keep associated data';
-          }
-
-          await dockerCompose.rm(config, { profiles });
+          await dockerCompose.rm(config.toEnvs(), platformContainerNames);
 
           // Remove volumes
-          if (!ctx.keepData) {
-            const { COMPOSE_PROJECT_NAME: composeProjectName } = generateEnvs(config);
+          const coreVolumeNames = ['core_data'];
+          const { COMPOSE_PROJECT_NAME: composeProjectName } = config.toEnvs();
 
-            const projectVolumeNames = await dockerCompose.getVolumeNames(
-              config,
-              { profiles },
-            );
+          const projectVolumeNames = await dockerCompose.getVolumeNames(config.toEnvs());
 
-            await Promise.all(
-              projectVolumeNames
-                .map((volumeName) => `${composeProjectName}_${volumeName}`)
-                .map(async (volumeName) => {
-                  const volume = await docker.getVolume(volumeName);
-
-                  let isRetry;
-                  do {
-                    isRetry = false;
-
-                    try {
-                      await volume.remove({ force: true });
-                    } catch (e) {
-                      // volume is in use
-                      if (e.statusCode === 409) {
-                        await wait(1000);
-
-                        // Remove containers
-                        await dockerCompose.rm(config, { profiles });
-
-                        isRetry = true;
-
-                        continue;
-                      }
-
-                      // volume does not exist
-                      if (e.statusCode === 404) {
-                        break;
-                      }
-
-                      throw e;
-                    }
-                  } while (isRetry);
-                }),
-            );
-          }
-        },
-      },
-      {
-        title: `Remove config ${config.getName()}`,
-        enabled: (ctx) => ctx.removeConfig,
-        task: (_, task) => {
-          configFile.removeConfig(config.getName());
-
-          const serviceConfigsPath = homeDir.joinPath(config.getName());
-
-          removePathSafely(serviceConfigsPath, task);
+          await Promise.all(
+            projectVolumeNames
+              .filter((volumeName) => !coreVolumeNames.includes(volumeName))
+              .map((volumeName) => `${composeProjectName}_${volumeName}`)
+              .map(async (volumeName) => docker.getVolume(volumeName).remove()),
+          );
         },
       },
       {
         title: `Reset config ${config.getName()}`,
-        enabled: (ctx) => !ctx.removeConfig && ctx.isHardReset,
-        task: (ctx, task) => {
-          const groupName = config.get('group');
-          const defaultConfigName = groupName || config.getName();
+        enabled: (ctx) => ctx.isHardReset,
+        task: (ctx) => {
+          const name = config.get('group') || config.getName();
 
-          if (defaultConfigs.has(defaultConfigName)) {
-            // Reset config if the corresponding default config exists
-            if (ctx.isPlatformOnlyReset) {
-              const defaultPlatformConfig = defaultConfigs.get(defaultConfigName).get('platform');
-              config.set('platform', defaultPlatformConfig);
-            } else {
-              const defaultConfigOptions = defaultConfigs.get(defaultConfigName).getOptions();
-
-              config.setOptions(defaultConfigOptions);
-            }
-
-            config.set('group', groupName);
-
-            // Remove service configs
-            let serviceConfigsPath = homeDir.joinPath(defaultConfigName);
-
-            if (ctx.isPlatformOnlyReset) {
-              serviceConfigsPath = path.join(serviceConfigsPath, 'platform');
-            }
-
-            removePathSafely(serviceConfigsPath, task);
+          if (ctx.isPlatformOnlyReset) {
+            // TODO: This won't work for user created configs
+            const { platform: systemPlatformConfig } = systemConfigs[name];
+            config.set('platform', systemPlatformConfig);
           } else {
-            // Delete config if no base config
-            configFile.removeConfig(config.getName());
-
-            // Remove service configs
-            const serviceConfigsPath = homeDir.joinPath(defaultConfigName);
-
-            removePathSafely(serviceConfigsPath, task);
+            config.setOptions(systemConfigs[name]);
           }
         },
+      },
+      {
+        title: 'Initialize Tendergobyte',
+        enabled: (ctx) => (
+          !ctx.isHardReset && !ctx.skipPlatformInitialization && config.has('platform')
+        ),
+        task: () => tendergobyteInitTask(config),
       },
     ]);
   }
 
   return resetNodeTask;
 }
+
+module.exports = resetNodeTaskFactory;

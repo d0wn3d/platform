@@ -37,11 +37,8 @@ function getHistoricalBlockHeadersIteratorFactory(chainDataProvider) {
 
       const blockHash = await chainDataProvider.getBlockHash(currentHeight);
 
-      const blockHeaders = await chainDataProvider.getBlockHeaders(
-        blockHash,
-        currentHeight,
-        blocksToScan,
-      );
+      const blockHeaders = await chainDataProvider.getBlockHeaders(blockHash,
+        currentHeight, blocksToScan);
 
       yield blockHeaders;
     }

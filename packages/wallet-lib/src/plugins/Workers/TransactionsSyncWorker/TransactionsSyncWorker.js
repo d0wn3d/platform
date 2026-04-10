@@ -1,5 +1,5 @@
-const BlockHeadersProvider = require('@dashevo/dapi-client/lib/BlockHeadersProvider/BlockHeadersProvider');
-const ReconnectableStream = require('@dashevo/dapi-client/lib/transport/ReconnectableStream');
+const BlockHeadersProvider = require('@gobyteevo/dapi-client/lib/BlockHeadersProvider/BlockHeadersProvider');
+const ReconnectableStream = require('@gobyteevo/dapi-client/lib/transport/ReconnectableStream');
 const Worker = require('../../Worker');
 const logger = require('../../../logger');
 const TransactionsReader = require('./TransactionsReader');
@@ -616,14 +616,7 @@ class TransactionsSyncWorker extends Worker {
     chainStore.pruneHeadersMetadata(headerHeight);
     this.storage.scheduleStateSave();
 
-    const pendingTransactions = Array
-      .from(this.historicalTransactionsToVerify.values())
-      .map((tx) => ({ hash: tx.hash }));
-
-    this.logger.debug(
-      `[TransactionsSyncWorker#newMerkleBlockHandler] ${$transactionsFound} txs found, ${this.historicalTransactionsToVerify.size} pending to be verified.`,
-      { pendingTransactions },
-    );
+    this.logger.debug(`[TransactionsSyncWorker#newMerkleBlockHandler] ${$transactionsFound} txs found, ${this.historicalTransactionsToVerify.size} pending to be verified.`);
   }
 
   /**
@@ -632,7 +625,6 @@ class TransactionsSyncWorker extends Worker {
    * @param {InstantLock[]} instantLocks
    */
   instantLocksHandler(instantLocks) {
-    // TODO: perform IS locks verification
     instantLocks.forEach((instantLock) => {
       this.importInstantLock(instantLock);
     });

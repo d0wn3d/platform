@@ -1,4 +1,4 @@
-const { isUnsignedInteger } = require('@dashevo/dashcore-lib').util.js;
+const { isUnsignedInteger } = require('@gobyteevo/gobytecore-lib').util.js;
 
 /**
  * @param host
@@ -38,10 +38,12 @@ function validatePort(port, parameterName) {
  */
 function validateConfig(config) {
   const validationResults = [];
-  validationResults.push(validateHost(config.dashcore.rpc.host, 'DASHCORE_RPC_HOST'));
-  validationResults.push(validatePort(config.dashcore.rpc.port, 'DASHCORE_RPC_PORT'));
-  validationResults.push(validateHost(config.dashcore.zmq.host, 'DASHCORE_ZMQ_HOST'));
-  validationResults.push(validatePort(config.dashcore.zmq.port, 'DASHCORE_ZMQ_PORT'));
+  validationResults.push(validateHost(config.gobytecore.p2p.host, 'GOBYTECORE_P2P_HOST'));
+  validationResults.push(validatePort(config.gobytecore.p2p.port, 'GOBYTECORE_P2P_PORT'));
+  validationResults.push(validateHost(config.gobytecore.rpc.host, 'GOBYTECORE_RPC_HOST'));
+  validationResults.push(validatePort(config.gobytecore.rpc.port, 'GOBYTECORE_RPC_PORT'));
+  validationResults.push(validateHost(config.gobytecore.zmq.host, 'GOBYTECORE_ZMQ_HOST'));
+  validationResults.push(validatePort(config.gobytecore.zmq.port, 'GOBYTECORE_ZMQ_PORT'));
   validationResults.push(validateHost(config.tendermintCore.host, 'TENDERMINT_RPC_HOST'));
   validationResults.push(validatePort(config.tendermintCore.port, 'TENDERMINT_RPC_PORT'));
   validationResults.push(validatePort(config.rpcServer.port.toString(), 'API_JSON_RPC_PORT'));

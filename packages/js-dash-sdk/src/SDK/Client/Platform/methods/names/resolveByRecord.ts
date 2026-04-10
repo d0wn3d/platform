@@ -1,23 +1,23 @@
-import { Identifier } from '@dashevo/wasm-dpp';
-import { Platform } from '../../Platform';
+import { Platform } from "../../Platform";
+import Identifier from "@gobyteevo/dpp/lib/Identifier";
 
 /**
  * @param record - the exact name of the record to resolve
  * @param value - the exact value for this record to resolve
- * @returns {ExtendedDocument[]} - Resolved domains
+ * @returns {Document[]} - Resolved domains
  */
 export async function resolveByRecord(this: Platform, record: string, value: any): Promise<any> {
-  await this.initialize();
+    await this.initialize();
 
-  if (record === 'identity') {
-    value = Identifier.from(value);
-  }
+    if (record === 'gobyteUniqueIdentityId' || record === 'gobyteAliasIdentityId') {
+        value = Identifier.from(value);
+    }
 
-  return await this.documents.get('dpns.domain', {
-    where: [
-      [`records.${record}`, '==', value],
-    ],
-  });
+    return await this.documents.get('dpns.domain', {
+        where: [
+            [`records.${record}`, '==', value],
+        ],
+    });
 }
 
 export default resolveByRecord;

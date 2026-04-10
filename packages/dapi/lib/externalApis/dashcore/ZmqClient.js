@@ -1,5 +1,5 @@
-const zeromq = require('@pshenmic/zeromq/v5-compat');
 const { EventEmitter } = require('events');
+const zeromq = require('zeromq');
 const { ZMQ_TOPICS } = require('./constants');
 
 const defaultOptions = { topics: ZMQ_TOPICS, maxRetryCount: 20 };
@@ -58,11 +58,11 @@ class ZmqClient extends EventEmitter {
    */
   initErrorHandlers() {
     this.subscriberSocket.on('connect_delay', () => {
-      this.emit(ZmqClient.events.CONNECTION_DELAY, 'Dashcore ZMQ connection delay');
+      this.emit(ZmqClient.events.CONNECTION_DELAY, 'GoBytecore ZMQ connection delay');
       this.incrementErrorCount();
     });
     this.subscriberSocket.on('disconnect', () => {
-      this.emit(ZmqClient.events.DISCONNECTED, 'Dashcore ZMQ connection is lost');
+      this.emit(ZmqClient.events.DISCONNECTED, 'GoBytecore ZMQ connection is lost');
       this.incrementErrorCount();
     });
     this.subscriberSocket.on('monitor_error', (error) => {

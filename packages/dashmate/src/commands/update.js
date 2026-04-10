@@ -1,60 +1,60 @@
-import { Flags } from '@oclif/core';
-import chalk from 'chalk';
-import { OUTPUT_FORMATS } from '../constants.js';
-import ConfigBaseCommand from '../oclif/command/ConfigBaseCommand.js';
-import printArrayOfObjects from '../printers/printArrayOfObjects.js';
+const { Listr } = require('listr2');
 
-export default class UpdateCommand extends ConfigBaseCommand {
-  static description = 'Update node software';
+const ConfigBaseCommand = require('../oclif/command/ConfigBaseCommand');
 
-  static flags = {
-    ...ConfigBaseCommand.flags,
-    format: Flags.string({
-      description: 'display output format',
-      default: OUTPUT_FORMATS.PLAIN,
-      options: Object.values(OUTPUT_FORMATS),
-    }),
-  };
+const MuteOneLineError = require('../oclif/errors/MuteOneLineError');
 
+class UpdateCommand extends ConfigBaseCommand {
   /**
    * @param {Object} args
-   * @param {string} format
-   * @param {docker} docker
+   * @param {Object} flags
+   * @param {DockerCompose} dockerCompose
    * @param {Config} config
-   * @param updateNode
    * @return {Promise<void>}
    */
   async runWithDependencies(
     args,
     {
-      format,
+      verbose: isVerbose,
     },
-    docker,
+    dockerCompose,
     config,
-    updateNode,
   ) {
-    const updateInfo = await updateNode(config);
+    const tasks = new Listr(
+      [
+        {
+          title: 'Download updates',
+          task: () => dockerCompose.pull(config.toEnvs()),
+        },
+      ],
+      {
+        renderer: isVerbose ? 'verbose' : 'default',
+        rendererOptions: {
+          showTimer: isVerbose,
+          clearOutput: false,
+          collapse: false,
+          showSubtasks: true,
+        },
+      },
+    );
 
-    const colors = {
-      updated: chalk.yellow,
-      'up to date': chalk.green,
-      error: chalk.red,
-    };
-
-    // Draw table or show json
-    printArrayOfObjects(updateInfo
-      .reduce(
-        (acc, {
-          name, title, updated, image,
-        }) => ([
-          ...acc,
-          format === OUTPUT_FORMATS.PLAIN
-            ? { Service: title, Image: image, Updated: colors[updated](updated) }
-            : {
-              name, title, updated, image,
-            },
-        ]),
-        [],
-      ), format);
+    try {
+      await tasks.run({
+        isVerbose,
+      });
+    } catch (e) {
+      throw new MuteOneLineError(e);
+    }
   }
 }
+
+UpdateCommand.description = `Update node
+
+Download and update node software
+`;
+
+UpdateCommand.flags = {
+  ...ConfigBaseCommand.flags,
+};
+
+module.exports = UpdateCommand;

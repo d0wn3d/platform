@@ -3,9 +3,9 @@
 Initialize the SDK Client with your [generated mnemonic](../examples/generate-a-new-mnemonic.md) passed as an option.
 
 ```js
-const Dash = require("dash");
+const GoByte = require("gobyte");
 const mnemonic = ''// your mnemonic here.
-const client = new Dash.Client({
+const client = new GoByte.Client({
   wallet: {
     mnemonic,
   }
@@ -14,22 +14,22 @@ const client = new Dash.Client({
 async function showBalance() {
   const account = await client.wallet.getAccount();
   const totalBalance = account.getTotalBalance();
-  console.log(`Account's total balance: ${totalBalance} duffs`);
+  console.log(`Account's total balance: ${totalBalance} gobits`);
 }
 ```
 
 Having your `client` instance set up, you will be able to access the `account` and `wallet` instance generated from your mnemonic.
 
-By default `getAccount()` returns the first BIP44 account. 
+By default `getAccount()` returns the first BIP44 account.
 You can read more on [how to use a different account](../examples/use-different-account.md).
 
 
 ## Generate a receiving address
 
-Dash wallet supports two different types of addresses: 
+GoByte wallet supports two different types of addresses:
 - `external` addresses used for receiving funds from other addresses
-- `internal` addresses used for change outputs of outgoing transactions  
-- 
+- `internal` addresses used for change outputs of outgoing transactions
+-
 For your privacy, you might want to generate a new address for each payment:
 
 ```js
@@ -40,11 +40,11 @@ async function generateUnusedAddress() {
 }
 ```
 
-This above code will generate a new unique (never used) address. 
+This above code will generate a new unique (never used) address.
 
 ## Displaying your balance
 
-_Dash Wallet returns the balance in duffs (1 Dash is equal to 100.000.000 duffs)_
+_GoByte Wallet returns the balance in gobits (1 GoByte is equal to 100.000.000 gobits)_
 
 `getTotalBalance()` function takes into account `confirmed` and `unconfirmed` transactions (not included in a block).
 It is recommended to check the confirmed balance before making a payment:
@@ -62,11 +62,11 @@ async function showBalance() {
   `);
 }
 ```
- 
 
-## Listen for event on received transaction 
 
-When a new unconfirmed transaction is received, you can receive an event, and then validate the address or perform an action if needed.   
+## Listen for event on received transaction
+
+When a new unconfirmed transaction is received, you can receive an event, and then validate the address or perform an action if needed.
 
 ```js
 // FETCHED/UNCONFIRMED_TRANSACTION event is currently disabled
@@ -79,9 +79,9 @@ async function listenUnconfirmedTransaction() {
 }
 ```
 
-## Get address at specific index 
+## Get address at specific index
 
-In case you want to retrieve an address at specific index: 
+In case you want to retrieve an address at specific index:
 
 ```js
 async function getAddressAtIndex() {

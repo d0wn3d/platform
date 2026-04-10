@@ -1,34 +1,22 @@
+const fs = require('fs');
 const path = require('path');
-const TOML = require('@iarna/toml')
-const {workspaces} = require('../../package.json');
-const {readdirSync, readFileSync} = require('fs')
 
 /**
+ *
+ * @param {string} packagesDir
  * @return {Generator<{filename: string, json: Object}, void, *>}
  */
-module.exports = {
-  npm: function *() {
-    const rootDir = path.join(__dirname, '..', '..');
+module.exports = function *packagesIterator (packagesDir) {
+  const items = fs.readdirSync(packagesDir);
 
-    for (const item of workspaces) {
-      const packageFile = path.join(rootDir, item, 'package.json');
+  for (const item of items) {
+    const fullPath = path.join(packagesDir, item);
 
-      yield {filename: packageFile, json: require(packageFile)};
+    if (fs.lstatSync(fullPath).isDirectory()) {
+      const packageFile = path.join(fullPath, 'package.json');
+
+      yield { filename: packageFile, json: require(packageFile) };
     }
-  },
-  rust: function *() {
-    const rootDir = path.join(__dirname, '..', '..');
-
-    const rootCargoPath = path.join(rootDir, 'Cargo.toml');
-    const rootCargoFileString = readFileSync(rootCargoPath);
-
-    const { workspace : { members }} = TOML.parse(rootCargoFileString);
-
-    for (const rustPackage of members) {
-      const filename = path.join(rootDir, rustPackage, 'Cargo.toml');
-      const cargoFile = readFileSync(filename);
-
-      yield {filename, toml: TOML.parse(cargoFile)};
-    }
-  },
+  }
 };
+

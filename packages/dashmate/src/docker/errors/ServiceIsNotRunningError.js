@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class ServiceIsNotRunningError extends AbstractError {
+class ServiceIsNotRunningError extends AbstractError {
   /**
    * @param {string} configName
    * @param {string} serviceName
@@ -30,3 +30,5 @@ export default class ServiceIsNotRunningError extends AbstractError {
     return this.serviceName;
   }
 }
+
+module.exports = ServiceIsNotRunningError;

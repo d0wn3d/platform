@@ -1,5 +1,5 @@
-import crypto from 'crypto';
-import BlsSignatures from '@dashevo/bls';
+const crypto = require('crypto');
+const BlsSignatures = require('bls-signatures');
 
 /**
  * Generate BLS keys
@@ -7,22 +7,18 @@ import BlsSignatures from '@dashevo/bls';
  * @typedef {generateBlsKeys}
  * @return {Promise<{privateKey: *, address: *}>}
  */
-export default async function generateBlsKeys() {
+async function generateBlsKeys() {
   const blsSignatures = await BlsSignatures();
-  const { BasicSchemeMPL } = blsSignatures;
+  const { PrivateKey: BlsPrivateKey } = blsSignatures;
 
   const randomBytes = new Uint8Array(crypto.randomBytes(256));
-  const operatorPrivateKey = BasicSchemeMPL.keyGen(randomBytes);
-  const operatorPublicKey = operatorPrivateKey.getG1();
-
-  const operatorPrivateKeyHex = Buffer.from(operatorPrivateKey.serialize()).toString('hex');
-  const operatorPublicKeyHex = Buffer.from(operatorPublicKey.serialize()).toString('hex');
-
-  operatorPrivateKey.delete();
-  operatorPublicKey.delete();
+  const operatorPrivateKey = BlsPrivateKey.fromBytes(randomBytes, true);
+  const operatorPublicKey = operatorPrivateKey.getPublicKey();
 
   return {
-    publicKey: operatorPublicKeyHex,
-    privateKey: operatorPrivateKeyHex,
+    publicKey: Buffer.from(operatorPublicKey.serialize()).toString('hex'),
+    privateKey: Buffer.from(operatorPrivateKey.serialize()).toString('hex'),
   };
 }
+
+module.exports = generateBlsKeys;

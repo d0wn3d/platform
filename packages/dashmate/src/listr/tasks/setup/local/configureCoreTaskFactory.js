@@ -1,14 +1,18 @@
-import { Listr } from 'listr2';
-import { Observable } from 'rxjs';
-import DashCoreLib from '@dashevo/dashcore-lib';
-import waitForNodesToHaveTheSameHeight from '../../../../core/waitForNodesToHaveTheSameHeight.js';
+const { Listr } = require('listr2');
+const { Observable } = require('rxjs');
 
-import { NETWORK_LOCAL, HPMN_COLLATERAL_AMOUNT } from '../../../../constants.js';
+const {
+  PrivateKey,
+} = require('@gobyteevo/gobytecore-lib');
 
-const { PrivateKey } = DashCoreLib;
+const waitForNodesToHaveTheSameSporks = require('../../../../core/waitForNodesToHaveTheSameSporks');
+const waitForNodesToHaveTheSameHeight = require('../../../../core/waitForNodesToHaveTheSameHeight');
+
+const { NETWORK_LOCAL, MASTERNODE_GOBYTE_AMOUNT } = require('../../../../constants');
 
 /**
- * @param {writeConfigTemplates} writeConfigTemplates
+ * @param {renderServiceTemplates} renderServiceTemplates
+ * @param {writeServiceConfigs} writeServiceConfigs
  * @param {startCore} startCore
  * @param {generateBlocks} generateBlocks
  * @param {waitForCoreSync} waitForCoreSync
@@ -18,11 +22,11 @@ const { PrivateKey } = DashCoreLib;
  * @param {generateBlsKeys} generateBlsKeys
  * @param {enableCoreQuorumsTask} enableCoreQuorumsTask
  * @param {waitForMasternodesSync} waitForMasternodesSync
- * @param {ConfigFile} configFile
  * @return {configureCoreTask}
  */
-export default function configureCoreTaskFactory(
-  writeConfigTemplates,
+function configureCoreTaskFactory(
+  renderServiceTemplates,
+  writeServiceConfigs,
   startCore,
   generateBlocks,
   waitForCoreSync,
@@ -32,7 +36,6 @@ export default function configureCoreTaskFactory(
   generateBlsKeys,
   enableCoreQuorumsTask,
   waitForMasternodesSync,
-  configFile,
 ) {
   const WAIT_FOR_NODES_TIMEOUT = 60 * 5 * 1000;
 
@@ -76,7 +79,8 @@ export default function configureCoreTaskFactory(
             );
 
             // Write configs
-            writeConfigTemplates(config);
+            const configFiles = renderServiceTemplates(config);
+            writeServiceConfigs(config.getName(), configFiles);
           });
 
           return new Listr([
@@ -85,47 +89,13 @@ export default function configureCoreTaskFactory(
               task: async () => {
                 const config = configGroup.find((c) => c.getName() === 'local_seed');
 
-                ctx.coreService = await startCore(
-                  config,
-                  { wallet: true, addressIndex: true },
-                );
+                ctx.coreService = await startCore(config, { wallet: true, addressIndex: true });
               },
             },
             {
-              title: 'Create wallet',
-              task: async () => {
-                const disablePrivateKeys = false;
-                const createBlankWallet = false;
-                const walletPassphrase = '';
-                const avoidReuse = false;
-                const loadOnStartup = true;
-                const descriptors = false;
-
-                await ctx.coreService.getRpcClient().createWallet(
-                  'main',
-                  disablePrivateKeys,
-                  createBlankWallet,
-                  walletPassphrase,
-                  avoidReuse,
-                  descriptors,
-                  loadOnStartup,
-                );
-              },
-            },
-            {
-              title: 'Generating funds to use as a collateral for masternodes',
-              task: () => {
-                const amount = HPMN_COLLATERAL_AMOUNT * configGroup.length;
-                return generateToAddressTask(
-                  configGroup.find((c) => c.getName() === 'local_seed'),
-                  amount,
-                );
-              },
-            },
-            {
-              title: 'Activating v19 and v20',
+              title: 'Activating DIP3',
               task: () => new Observable(async (observer) => {
-                const dip3ActivationHeight = 901;
+                const dip3ActivationHeight = 500;
                 const blocksToGenerateInOneStep = 10;
 
                 let blocksGenerated = 0;
@@ -157,12 +127,48 @@ export default function configureCoreTaskFactory(
               }),
             },
             {
+              title: 'Create wallet',
+              task: async () => {
+                const disablePrivateKeys = false;
+                const createBlankWallet = false;
+                const walletPassphrase = '';
+                const avoidReuse = false;
+                const loadOnStartup = true;
+
+                await ctx.coreService.getRpcClient().createWallet(
+                  'main',
+                  disablePrivateKeys,
+                  createBlankWallet,
+                  walletPassphrase,
+                  avoidReuse,
+                  loadOnStartup,
+                );
+              },
+            },
+            {
+              title: 'Generating funds to use as a collateral for masternodes',
+              task: () => {
+                const amount = MASTERNODE_GOBYTE_AMOUNT * configGroup.length;
+                return generateToAddressTask(
+                  configGroup.find((c) => c.getName() === 'local_seed'),
+                  amount,
+                );
+              },
+            },
+            {
               title: 'Register masternodes',
               task: async () => {
                 const masternodeConfigs = configGroup.filter((config) => config.get('core.masternode.enable'));
 
-                const subTasks = masternodeConfigs.map((config, index) => ({
+                const subTasks = masternodeConfigs.map((config, masternodeNumber) => ({
                   title: `Register ${config.getName()} masternode`,
+                  skip: () => {
+                    if (config.get('core.masternode.operator.privateKey')) {
+                      return `Masternode operator private key ('core.masternode.operator.privateKey') is already set in ${config.getName()} config`;
+                    }
+
+                    return false;
+                  },
                   task: () => new Listr([
                     {
                       title: 'Generate a masternode operator key',
@@ -171,10 +177,9 @@ export default function configureCoreTaskFactory(
 
                         config.set('core.masternode.operator.privateKey', ctx.operator.privateKey);
 
-                        configFile.markAsChanged();
-
                         // Write configs
-                        writeConfigTemplates(config);
+                        const configFiles = renderServiceTemplates(config);
+                        writeServiceConfigs(config.getName(), configFiles);
 
                         // eslint-disable-next-line no-param-reassign
                         task.output = `Public key: ${ctx.operator.publicKey}\nPrivate key: ${ctx.operator.privateKey}`;
@@ -183,7 +188,7 @@ export default function configureCoreTaskFactory(
                     },
                     {
                       // first masternode has 10% operatorReward
-                      task: () => registerMasternodeTask(config, true, index === 0 ? '10.00' : '0.00'),
+                      task: () => registerMasternodeTask(config, masternodeNumber === 0 ? 10 : 0),
                     },
                   ]),
                 }));
@@ -212,6 +217,15 @@ export default function configureCoreTaskFactory(
                 ));
 
                 ctx.seedRpcClient = ctx.seedCoreService.getRpcClient();
+
+                ctx.mockTime = 0;
+                ctx.bumpMockTime = async (time = 1) => {
+                  ctx.mockTime += time;
+
+                  await Promise.all(
+                    ctx.rpcClients.map((rpcClient) => rpcClient.setMockTime(ctx.mockTime)),
+                  );
+                };
               },
             },
             {
@@ -221,6 +235,25 @@ export default function configureCoreTaskFactory(
                   // TODO: Rename function "wait -> force"
                   waitForMasternodesSync(coreService.getRpcClient())
                 )));
+              },
+            },
+            {
+              title: 'Set initial mock time',
+              task: async () => {
+                // Set initial mock time from the last block
+                const { result: bestBlockHash } = await ctx.seedRpcClient.getBestBlockHash();
+                const { result: bestBlock } = await ctx.seedRpcClient.getBlock(bestBlockHash);
+
+                await ctx.bumpMockTime(bestBlock.time);
+
+                // Sync nodes
+                await ctx.bumpMockTime();
+
+                await generateBlocks(
+                  ctx.seedCoreService,
+                  1,
+                  NETWORK_LOCAL,
+                );
               },
             },
             {
@@ -246,6 +279,51 @@ export default function configureCoreTaskFactory(
                     activateCoreSpork(ctx.seedCoreService.getRpcClient(), spork))),
                 );
               },
+            },
+            {
+              title: 'Wait for nodes to have the same sporks',
+              task: () => waitForNodesToHaveTheSameSporks(ctx.coreServices),
+            },
+            {
+              title: 'Activating DIP8 to enable ChainLocks',
+              task: () => new Observable(async (observer) => {
+                let isDip8Activated = false;
+                let blockchainInfo;
+
+                let blocksGenerated = 0;
+
+                const blocksToGenerateInOneStep = 10;
+
+                do {
+                  ({
+                    result: blockchainInfo,
+                  } = await ctx.seedCoreService.getRpcClient().getBlockchainInfo());
+
+                  isDip8Activated = blockchainInfo.bip9_softforks.dip0008.status === 'active';
+
+                  if (isDip8Activated) {
+                    break;
+                  }
+
+                  await generateBlocks(
+                    ctx.seedCoreService,
+                    blocksToGenerateInOneStep,
+                    NETWORK_LOCAL,
+                    // eslint-disable-next-line no-loop-func
+                    (blocks) => {
+                      blocksGenerated += blocks;
+
+                      observer.next(`${blocksGenerated} blocks generated`);
+                    },
+                  );
+                } while (!isDip8Activated);
+
+                observer.next(`DIP8 has been activated at height ${blockchainInfo.bip9_softforks.dip0008.since}`);
+
+                observer.complete();
+
+                return this;
+              }),
             },
             {
               title: 'Wait for nodes to have the same height',
@@ -274,52 +352,16 @@ export default function configureCoreTaskFactory(
               task: () => enableCoreQuorumsTask(),
             },
             {
-              title: 'Wait for nodes to have the same height',
-              task: () => waitForNodesToHaveTheSameHeight(
-                ctx.rpcClients,
-                WAIT_FOR_NODES_TIMEOUT,
-              ),
-            },
-            {
-              title: 'Activating v21 fork',
-              task: () => new Observable(async (observer) => {
-                const dip3ActivationHeight = 1001;
-                const blocksToGenerateInOneStep = 10;
+              title: 'Setting initial core chain locked height',
+              task: async (_, task) => {
+                const rpcClient = ctx.seedCoreService.getRpcClient();
+                const { result: initialCoreChainLockedHeight } = await rpcClient.getBlockCount();
 
-                let blocksGenerated = 0;
-                let {
-                  result: currentBlockHeight,
-                } = await ctx.coreService.getRpcClient().getBlockCount();
+                ctx.initialCoreChainLockedHeight = initialCoreChainLockedHeight;
 
-                do {
-                  ({
-                    result: currentBlockHeight,
-                  } = await ctx.coreService.getRpcClient().getBlockCount());
-
-                  await generateBlocks(
-                    ctx.coreService,
-                    blocksToGenerateInOneStep,
-                    NETWORK_LOCAL,
-                    // eslint-disable-next-line no-loop-func
-                    (blocks) => {
-                      blocksGenerated += blocks;
-
-                      observer.next(`${blocksGenerated} blocks generated`);
-                    },
-                  );
-                } while (dip3ActivationHeight > currentBlockHeight);
-
-                observer.complete();
-
-                return this;
-              }),
-            },
-            {
-              title: 'Wait for nodes to have the same height',
-              task: () => waitForNodesToHaveTheSameHeight(
-                ctx.rpcClients,
-                WAIT_FOR_NODES_TIMEOUT,
-              ),
+                // eslint-disable-next-line no-param-reassign
+                task.output = `Initial chain locked core height is set to: ${ctx.initialCoreChainLockedHeight}`;
+              },
             },
             {
               title: 'Stopping nodes',
@@ -335,3 +377,5 @@ export default function configureCoreTaskFactory(
 
   return configureCoreTask;
 }
+
+module.exports = configureCoreTaskFactory;

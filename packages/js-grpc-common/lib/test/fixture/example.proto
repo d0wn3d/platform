@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package org.dash.platform.example.v0;
+package org.gobyte.platform.example.v0;
 
 service Example {
   rpc callExample (ExampleRequest) returns (ExampleResponse);
@@ -13,3 +13,4 @@ message ExampleRequest {
 message ExampleResponse {
   uint32 value = 1;
 }
+

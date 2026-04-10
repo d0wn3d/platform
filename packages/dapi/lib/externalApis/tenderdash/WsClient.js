@@ -12,7 +12,7 @@ class WsClient extends EventEmitter {
 
     this.url = `${protocol}://${host}:${port}/${path}`;
     this.isConnected = false;
-    this.autoReconnectInterval = 500;
+    this.autoReconnectInterval = 1000;
     this.subscribedQueries = new Map();
   }
 
@@ -33,33 +33,16 @@ class WsClient extends EventEmitter {
           this.connectionRetries += 1;
         }
 
-        const event = {
-          type: 'connect:retry',
-          address: this.url,
-          maxRetries: this.maxRetries,
-          retries: this.connectionRetries,
-          interval: this.autoReconnectInterval,
-        };
-
-        this.emit(event.type, event);
-
-        this.ws.removeAllListeners();
-        this.ws.terminate();
-        this.ws = null;
-        this.isConnected = false;
-
         setTimeout(this.open.bind(this), this.autoReconnectInterval);
       } else {
+        this.disconnect();
+
         const event = {
           type: 'connect:max_retry_exceeded',
           address: this.url,
-          maxRetries: this.maxRetries,
-          retries: this.connectionRetries,
         };
 
         this.emit(event.type, event);
-
-        this.disconnect();
       }
     };
 
@@ -79,38 +62,31 @@ class WsClient extends EventEmitter {
     };
 
     const onCloseListener = (e) => {
-      const event = {
-        type: 'close',
-        address: this.url,
-        error: e,
-      };
+      if (e.code === 1000) { // close normal
+        this.disconnect();
 
-      this.emit(event.type, event);
+        return;
+      }
 
       reconnect();
     };
 
     const onErrorListener = (e) => {
-      const event = {
-        type: 'error',
-        address: this.url,
-        error: e,
-      };
-
-      this.emit(event.type, event);
-
-      reconnect();
+      switch (e.code) {
+        case 'EAI_AGAIN':
+          reconnect();
+          break;
+        case 'ECONNREFUSED':
+          reconnect();
+          break;
+        default:
+          this.disconnect();
+          this.emit('error', e);
+          break;
+      }
     };
 
     const onMessageListener = (rawData) => {
-      const event = {
-        type: 'message',
-        address: this.url,
-        data: rawData,
-      };
-
-      this.emit(event.type, event);
-
       const { result } = JSON.parse(rawData);
 
       if (result !== undefined && Object.keys(result).length > 0) {
@@ -175,13 +151,6 @@ class WsClient extends EventEmitter {
     } catch (e) {
       // do nothing
     }
-
-    const event = {
-      type: 'disconnect',
-      address: this.url,
-    };
-
-    this.emit(event.type, event);
 
     this.isConnected = false;
   }

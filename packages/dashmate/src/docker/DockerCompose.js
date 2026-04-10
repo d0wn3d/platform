@@ -1,180 +1,112 @@
-import { Observable } from 'rxjs';
+const path = require('path');
+const { Observable } = require('rxjs');
 
-import dockerCompose from '@dashevo/docker-compose';
-import isWsl from 'is-wsl';
+const dockerCompose = require('@gobyteevo/docker-compose');
 
-import hasbin from 'hasbin';
-import util from 'node:util';
-import semver from 'semver';
+const hasbin = require('hasbin');
+const semver = require('semver');
 
-import { PACKAGE_ROOT_DIR } from '../constants.js';
-import ContainerIsNotPresentError from './errors/ContainerIsNotPresentError.js';
-import DockerComposeError from './errors/DockerComposeError.js';
-import ServiceAlreadyRunningError from './errors/ServiceAlreadyRunningError.js';
-import ServiceIsNotRunningError from './errors/ServiceIsNotRunningError.js';
+const DockerComposeError = require('./errors/DockerComposeError');
+const ServiceAlreadyRunningError = require('./errors/ServiceAlreadyRunningError');
+const ServiceIsNotRunningError = require('./errors/ServiceIsNotRunningError');
+const ContainerIsNotPresentError = require('./errors/ContainerIsNotPresentError');
 
-export default class DockerCompose {
-  /**
-   * Minimal
-   *
-   * @type {string}
-   */
-  static DOCKER_COMPOSE_MIN_VERSION = '2.0.0';
+const { HOME_DIR_PATH } = require('../constants');
 
-  /**
-   * @type {string}
-   */
-  static DOCKER_MIN_VERSION = '20.10.0';
-
-  /**
-   * @type {Docker}
-   */
-  #docker;
-
-  /**
-   * @type {StartedContainers}
-   */
-  #startedContainers;
-
-  /**
-   * @type {boolean}
-   */
-  #isDockerSetupVerified = false;
-
-  /**
-   * @type {Error}
-   */
-  #dockerVerifiicationError;
-
-  /**
-   * @type {HomeDir}
-   */
-  #homeDir;
-
-  /**
-   * @type {function}
-   */
-  #generateEnvs;
-
-  /**
-   * @type {function}
-   */
-  #getServiceList;
-
+class DockerCompose {
   /**
    * @param {Docker} docker
    * @param {StartedContainers} startedContainers
-   * @param {HomeDir} homeDir
-   * @param {generateEnvs} generateEnvs
-   * @param {getServiceList} getServiceList
    */
-  constructor(docker, startedContainers, homeDir, generateEnvs, getServiceList) {
-    this.#docker = docker;
-    this.#startedContainers = startedContainers;
-    this.#homeDir = homeDir;
-    this.#generateEnvs = generateEnvs;
-    this.#getServiceList = getServiceList;
+  constructor(docker, startedContainers) {
+    this.docker = docker;
+    this.startedContainers = startedContainers;
+    this.isDockerSetupVerified = false;
   }
 
   /**
    * Run service
    *
-   * @param {Config} config
+   * @param {Object} envs
    * @param {string} serviceName
    * @param {array} [command]
    * @param {array} [options]
    * @return {Promise<Container>}
    */
-  async runService(config, serviceName, command = [], options = []) {
+  async runService(envs, serviceName, command = [], options = []) {
     await this.throwErrorIfNotInstalled();
 
-    if (await this.isServiceRunning(config, serviceName)) {
+    if (await this.isServiceRunning(envs, serviceName)) {
       throw new ServiceAlreadyRunningError(serviceName);
     }
 
     let containerName;
 
     try {
-      const { out } = await dockerCompose.run(
+      ({ out: containerName } = await dockerCompose.run(
         serviceName,
         command,
         {
-          ...this.#createOptions(config),
+          ...this.getOptions(envs),
           commandOptions: options,
         },
-      );
-
-      containerName = out.trim();
+      ));
     } catch (e) {
       throw new DockerComposeError(e);
     }
 
-    this.#startedContainers.addContainer(containerName);
+    containerName = containerName.trim().split(/\r?\n/).pop();
 
-    return this.#docker.getContainer(containerName);
+    this.startedContainers.addContainer(containerName);
+
+    return this.docker.getContainer(containerName);
   }
 
   /**
-   * Checks if node is running by checking whether first container
-   * from the targeted node is in `running` state
+   * Is service running?
    *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {string[]} [options.profiles] - Filter by profiles
+   * @param {Object} envs
+   * @param {string} [serviceName]
    * @return {Promise<boolean>}
    */
-  async isNodeRunning(config, options = { profiles: [] }) {
+  async isServiceRunning(envs, serviceName = undefined) {
     await this.throwErrorIfNotInstalled();
 
-    let serviceList = this.#getServiceList(config, options);
+    const coreContainerIds = await this.getContainersList(envs, serviceName);
 
-    if (options.profiles?.length > 0) {
-      serviceList = serviceList.filter((service) => (
-        service.profiles.some((profile) => options.profiles.includes(profile))
-      ));
+    for (const containerId of coreContainerIds) {
+      const container = this.docker.getContainer(containerId);
+
+      let status;
+
+      try {
+        ({ State: { Status: status } } = await container.inspect());
+      } catch (e) {
+        if (!e.message.includes(`No such container: ${containerId}`)) {
+          throw e;
+        }
+      }
+
+      if (status === 'running') {
+        return true;
+      }
     }
 
-    const filterServiceNames = serviceList.map((service) => service.name);
-
-    const serviceContainers = await this.getContainersList(config, {
-      filterServiceNames,
-    });
-
-    return serviceContainers
-      .find((container) => container.State === 'running') !== undefined;
-  }
-
-  /**
-   * Checks if service is running
-   *
-   * @param {Config} config
-   * @param {string} serviceName filter by service name
-   * @return {Promise<boolean>}
-   */
-  async isServiceRunning(config, serviceName) {
-    await this.throwErrorIfNotInstalled();
-
-    const [container] = await this.getContainersList(config, {
-      filterServiceNames: serviceName,
-    });
-
-    return container?.State === 'running';
+    return false;
   }
 
   /**
    * Up docker compose
    *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {string[]} [options.profiles] - Filter by profiles
+   * @param {Object} envs
    * @return {Promise<void>}
    */
-  async up(config, options) {
+  async up(envs) {
     await this.throwErrorIfNotInstalled();
 
     try {
       await dockerCompose.upAll({
-        ...this.#createOptions(config, options),
+        ...this.getOptions(envs),
         commandOptions: ['--no-build'],
       });
     } catch (e) {
@@ -185,28 +117,12 @@ export default class DockerCompose {
   /**
    * Build docker compose images
    *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {string} [options.serviceName]
-   * @return {Observable<{string}>}
-   */
-  // eslint-disable-next-line no-unused-vars
-  async build(config, options = {}) {
-    const envs = this.#generateEnvs(config);
-
-    return this.buildWithEnvs(envs, options);
-  }
-
-  /**
-   * Build docker compose images
-   *
    * @param {Object} envs
-   * @param {Object} [options]
-   * @param {string} [options.serviceName]
+   * @param {string} [serviceName]
    * @return {Observable<{string}>}
    */
   // eslint-disable-next-line no-unused-vars
-  async buildWithEnvs(envs, options = {}) {
+  async build(envs, serviceName = undefined, options = []) {
     try {
       return new Observable(async (observer) => {
         await this.throwErrorIfNotInstalled();
@@ -215,14 +131,15 @@ export default class DockerCompose {
           observer.next(e.toString());
         };
 
-        if (options.serviceName) {
-          await dockerCompose.buildOne(options.serviceName, {
-            ...this.#createOptionsWithEnvs(envs),
+        if (serviceName) {
+          await dockerCompose.buildOne(serviceName, {
+            ...this.getOptions(envs),
             callback,
+            commandOptions: options,
           });
         } else {
           await dockerCompose.buildAll({
-            ...this.#createOptionsWithEnvs(envs),
+            ...this.getOptions(envs),
             callback,
           });
         }
@@ -237,16 +154,14 @@ export default class DockerCompose {
   /**
    * Stop all docker compose containers
    *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {string[]} [options.profiles] - Filter by profiles
+   * @param {Object} envs
    * @return {Promise<void>}
    */
-  async stop(config, options = {}) {
+  async stop(envs) {
     await this.throwErrorIfNotInstalled();
 
     try {
-      await dockerCompose.stop(this.#createOptions(config, options));
+      await dockerCompose.stop(this.getOptions(envs));
     } catch (e) {
       throw new DockerComposeError(e);
     }
@@ -255,22 +170,20 @@ export default class DockerCompose {
   /**
    * Inspect service
    *
-   * @param {Config} config
+   * @param {Object} envs
    * @param {string} serviceName
-   * @return {Promise<Object>}
+   * @return {Promise<object>}
    */
-  async inspectService(config, serviceName) {
+  async inspectService(envs, serviceName) {
     await this.throwErrorIfNotInstalled();
 
-    const containerIds = await this.getContainerIds(config, {
-      filterServiceNames: serviceName,
-    });
+    const containerIds = await this.getContainersList(envs, serviceName);
 
     if (containerIds.length === 0) {
       throw new ContainerIsNotPresentError(serviceName);
     }
 
-    const container = this.#docker.getContainer(containerIds[0]);
+    const container = this.docker.getContainer(containerIds[0]);
 
     return container.inspect();
   }
@@ -278,23 +191,23 @@ export default class DockerCompose {
   /**
    * Execute command
    *
-   * @param {Config} config
+   * @param {Object} envs
    * @param {string} serviceName
    * @param {string} command
    * @param {string[]} [commandOptions]
    * @return {Promise<object>}
    */
-  async execCommand(config, serviceName, command, commandOptions = []) {
+  async execCommand(envs, serviceName, command, commandOptions = []) {
     await this.throwErrorIfNotInstalled();
 
-    if (!(await this.isServiceRunning(config, serviceName))) {
-      throw new ServiceIsNotRunningError(config.getName(), serviceName);
+    if (!(await this.isServiceRunning(envs, serviceName))) {
+      throw new ServiceIsNotRunningError(envs.CONFIG_NAME, serviceName);
     }
 
     let commandOutput;
 
     const options = {
-      ...this.#createOptions(config),
+      ...this.getOptions(envs),
       commandOptions,
     };
 
@@ -312,80 +225,34 @@ export default class DockerCompose {
   }
 
   /**
-   * Get compose container ids
+   * Get list of Docker containers
    *
-   * @param {Config} config
-   * @param {Object} [options={}] optional
-   * @param {string|string[]} [options.filterServiceNames] - Filter by service name
-   * @param {boolean} [options.all=false] - Return stopped containers as well
-   * @return {Promise<string[]>}
-   */
-  async getContainerIds(
-    config,
-    {
-      filterServiceNames = undefined,
-      all = false,
-    } = {},
-  ) {
-    const commandOptions = ['--quiet'];
-
-    if (all) {
-      commandOptions.push('--all');
-    }
-
-    if (filterServiceNames) {
-      commandOptions.push(filterServiceNames);
-    }
-
-    try {
-      const { data: { services } } = await dockerCompose.ps({
-        ...this.#createOptions(config),
-        commandOptions,
-      });
-
-      return services.map((service) => service.name);
-    } catch (e) {
-      if (e.err && e.err.startsWith('no such service:')) {
-        return [];
-      }
-
-      throw new DockerComposeError(e);
-    }
-  }
-
-  /**
-   * Get list of compose containers
-   *
-   * @param {Config} config
-   * @param {Object} [options={}] optional
-   * @param {string|string[]} [options.filterServiceNames] - Filter by service name
-   * @param {boolean} [options.all=false] - Return stopped containers as well
-   * @return {Promise<object[]>}
+   * @param {Object} envs
+   * @param {string} [filterServiceNames]
+   * @param {boolean} returnServiceNames
+   * @return {string[]}
    */
   async getContainersList(
-    config,
-    {
-      filterServiceNames = undefined,
-      all = false,
-    } = {},
+    envs,
+    filterServiceNames = undefined,
+    returnServiceNames = false,
   ) {
-    const commandOptions = ['--format', 'json'];
+    let psOutput;
+    const commandOptions = [];
 
-    if (all) {
-      commandOptions.push('--all');
+    if (returnServiceNames) {
+      commandOptions.push('--services');
+    } else {
+      commandOptions.push('--quiet');
     }
 
-    if (filterServiceNames) {
-      commandOptions.push(filterServiceNames);
-    }
+    commandOptions.push(filterServiceNames);
 
     try {
-      const { data: { json } } = await dockerCompose.ps({
-        ...this.#createOptions(config),
+      ({ out: psOutput } = await dockerCompose.ps({
+        ...this.getOptions(envs),
         commandOptions,
-      });
-
-      return json;
+      }));
     } catch (e) {
       if (e.err && e.err.startsWith('no such service:')) {
         return [];
@@ -393,49 +260,46 @@ export default class DockerCompose {
 
       throw new DockerComposeError(e);
     }
+
+    return psOutput
+      .trim()
+      .split(/\r?\n/)
+      .filter(Boolean);
   }
 
   /**
    * Get list of Docker volumes
-   *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {string[]} [options.profiles] - Filter by profiles
+   * @param {Object} envs
    * @return {Promise<string[]>}
    */
-  async getVolumeNames(config, options = {}) {
+  async getVolumeNames(envs) {
+    let volumeOutput;
     try {
-      const { data: { volumes } } = await dockerCompose.configVolumes({
-        ...this.#createOptions(config, options),
-      });
-
-      return volumes;
+      ({ out: volumeOutput } = await dockerCompose.configVolumes({
+        ...this.getOptions(envs),
+      }));
     } catch (e) {
       throw new DockerComposeError(e);
     }
+
+    return volumeOutput
+      .trim()
+      .split(/\r?\n/);
   }
 
   /**
    * Down docker compose
    *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {Object} [options.removeVolumes=false]
+   * @param {Object} envs
    * @return {Promise<void>}
    */
-  async down(config, options = {}) {
+  async down(envs) {
     await this.throwErrorIfNotInstalled();
-
-    const commandOptions = ['--remove-orphans'];
-
-    if (options.removeVolumes) {
-      commandOptions.push('-v');
-    }
 
     try {
       await dockerCompose.down({
-        ...this.#createOptions(config),
-        commandOptions,
+        ...this.getOptions(envs),
+        commandOptions: ['-v', '--remove-orphans'],
       });
     } catch (e) {
       throw new DockerComposeError(e);
@@ -445,34 +309,17 @@ export default class DockerCompose {
   /**
    * Remove docker compose
    *
-   * @param {Config} config
-   * @param {Object} [options]
-   * @param {string[]} [options.serviceNames]
-   * @param {string[]} [options.profiles]
+   * @param {Object} envs
+   * @param {string[]} [serviceNames]
    * @return {Promise<void>}
    */
-  async rm(config, {
-    serviceNames = [],
-    profiles = [],
-    removeVolumes = false,
-    force = false,
-  } = {}) {
+  async rm(envs, serviceNames) {
     await this.throwErrorIfNotInstalled();
-
-    const commandOptions = ['--stop'];
-
-    if (removeVolumes) {
-      commandOptions.push('-v');
-    }
-
-    if (force) {
-      commandOptions.push('--force');
-    }
 
     try {
       await dockerCompose.rm({
-        ...this.#createOptions(config, { profiles }),
-        commandOptions,
+        ...this.getOptions(envs),
+        commandOptions: ['--stop', '-v'],
       }, ...serviceNames);
     } catch (e) {
       throw new DockerComposeError(e);
@@ -482,15 +329,15 @@ export default class DockerCompose {
   /**
    * Pull docker compose
    *
-   * @param {Config} config
+   * @param {Object} envs
    * @return {Promise<void>}
    */
-  async pull(config) {
+  async pull(envs) {
     await this.throwErrorIfNotInstalled();
 
     try {
       await dockerCompose.pullAll({
-        ...this.#createOptions(config),
+        ...this.getOptions(envs),
         commandOptions: ['-q'],
       });
     } catch (e) {
@@ -499,204 +346,69 @@ export default class DockerCompose {
   }
 
   /**
-   * Logs
-   *
-   * @param {Config} config
-   * @param {string[]} services
-   * @param {Object} options
-   * @param {number} options.tail
-   * @return {Promise<{exitCode: number | null, out: string, err: string}>}
-   */
-  async logs(config, services = [], options = {}) {
-    await this.throwErrorIfNotInstalled();
-
-    const args = [...services];
-    if (options.tail) {
-      args.unshift('--tail', options.tail.toString());
-    }
-
-    const commandOptions = this.#createOptions(config);
-
-    try {
-      return await dockerCompose.logs(args, commandOptions);
-    } catch (e) {
-      throw new DockerComposeError(e);
-    }
-  }
-
-  /**
+   * @private
    * @return {Promise<void>}
    */
   async throwErrorIfNotInstalled() {
-    if (this.#isDockerSetupVerified) {
-      if (this.#dockerVerifiicationError) {
-        throw this.#dockerVerifiicationError;
-      } else {
-        return;
-      }
+    if (this.isDockerSetupVerified) {
+      return;
     }
 
-    try {
-      await this.throwErrorIfDockerIsNotInstalled();
-
-      await this.throwErrorIfDockerComposeIsNotInstalled();
-    } catch (e) {
-      this.#dockerVerifiicationError = e;
-
-      throw e;
-    } finally {
-      this.#isDockerSetupVerified = true;
-    }
-  }
-
-  /**
-   * @private
-   */
-  async throwErrorIfDockerIsNotInstalled() {
-    const dockerInstallLink = 'https://docs.docker.com/engine/install/';
-    const dockerPostInstallLinuxLink = 'https://docs.docker.com/engine/install/linux-postinstall/';
-    const dockerContextLink = 'https://docs.docker.com/engine/context/working-with-contexts/';
+    this.isDockerSetupVerified = true;
 
     // Check docker
     if (!hasbin.sync('docker')) {
-      throw new Error(`Docker is not installed. Please follow instructions ${dockerInstallLink}`);
+      throw new Error('Docker is not installed');
     }
 
-    let dockerVersionInfo;
-    try {
-      dockerVersionInfo = await this.#docker.version();
-    } catch (e) {
-      throw new Error(`Can't connect to Docker Engine: ${e.message}.\n\nPossible reasons:\n1. Docker is not started\n2. Permission issues ${dockerPostInstallLinuxLink}\n3. Wrong context ${dockerContextLink}`);
+    const dockerVersion = await new Promise((resolve, reject) => {
+      this.docker.version((err, data) => {
+        if (err) {
+          return reject(err);
+        }
+
+        return resolve(data.Version);
+      });
+    });
+
+    if (semver.lt(dockerVersion.trim(), DockerCompose.DOCKER_MIN_VERSION)) {
+      throw new Error(`Update Docker to version ${DockerCompose.DOCKER_MIN_VERSION} or higher`);
     }
 
-    if (typeof dockerVersionInfo === 'string') {
-      // Old versions
-      const parsedVersion = semver.coerce(dockerVersionInfo);
-
-      if (parsedVersion === null) {
-        if (process.env.DEBUG) {
-          // eslint-disable-next-line no-console
-          console.warn(`Can't parse version from dockerVersionInfo: ${util.inspect(dockerVersionInfo)}`);
-        }
-
-        return;
-      }
-
-      if (semver.lt(parsedVersion, DockerCompose.DOCKER_MIN_VERSION)) {
-        throw new Error(`Update Docker to version ${DockerCompose.DOCKER_MIN_VERSION} or higher. Please follow instructions ${dockerInstallLink}`);
-      }
-    } else {
-      // Since 1.39
-      if (typeof dockerVersionInfo?.Components[0]?.Details?.ApiVersion !== 'string') {
-        if (process.env.DEBUG) {
-          // eslint-disable-next-line no-console
-          console.warn(`Docker API version must be a string: ${util.inspect(dockerVersionInfo)}`);
-        }
-
-        return;
-      }
-
-      const parsedVersion = semver.coerce(dockerVersionInfo.Components[0].Details.ApiVersion);
-
-      if (parsedVersion === null) {
-        if (process.env.DEBUG) {
-          // eslint-disable-next-line no-console
-          console.warn(`Can't parse docker API version: ${util.inspect(dockerVersionInfo)}`);
-        }
-
-        return;
-      }
-
-      const minVersion = '1.25.0';
-
-      if (semver.lt(parsedVersion, minVersion)) {
-        throw new Error(`Update Docker Engine to version ${minVersion} or higher. Please follow instructions ${dockerInstallLink}`);
-      }
-    }
-  }
-
-  /**
-   * @private
-   */
-  async throwErrorIfDockerComposeIsNotInstalled() {
-    const dockerComposeInstallLink = 'https://docs.docker.com/compose/install/';
+    let version;
 
     // Check docker compose
-    let version;
     try {
       ({ out: version } = await dockerCompose.version());
     } catch (e) {
-      throw new Error(`Docker Compose V2 is not available in your system. Please follow instructions ${dockerComposeInstallLink}`);
+      throw new Error('Docker Compose V2 is not available in your system');
     }
 
-    if (typeof version !== 'string') {
-      if (process.env.DEBUG) {
-        // eslint-disable-next-line no-console
-        console.warn(`docker compose version is not a string: ${util.inspect(version)}`);
-      }
-
-      return;
+    if (semver.lt(version.trim(), DockerCompose.DOCKER_COMPOSE_MIN_VERSION)) {
+      throw new Error(`Update Docker Compose to version ${DockerCompose.DOCKER_COMPOSE_MIN_VERSION} or higher`);
     }
-
-    const parsedVersion = semver.coerce(version);
-
-    if (parsedVersion === null) {
-      if (process.env.DEBUG) {
-        // eslint-disable-next-line no-console
-        console.warn(`Can't parse docker compose version: ${util.inspect(version)}`);
-      }
-
-      return;
-    }
-
-    if (semver.lt(parsedVersion, DockerCompose.DOCKER_COMPOSE_MIN_VERSION)) {
-      throw new Error(`Update Docker Compose to version ${DockerCompose.DOCKER_COMPOSE_MIN_VERSION} or higher. Please follow instructions ${dockerComposeInstallLink}`);
-    }
-  }
-
-  /**
-   * @private
-   * @param {Config} config
-   * @param {Object} [options]
-   * @return {{cwd: string, env: Object}}
-   */
-  #createOptions(config, options = {}) {
-    const envs = this.#generateEnvs(config);
-
-    return this.#createOptionsWithEnvs(envs, options);
   }
 
   /**
    * @private
    * @param {Object} envs
-   * @param {Object} [options]
    * @return {{cwd: string, env: Object}}
    */
-  #createOptionsWithEnvs(envs, options = {}) {
+  getOptions(envs) {
     const env = {
       ...process.env,
       ...envs,
+      GOBYTEMATE_HOME_DIR: HOME_DIR_PATH,
     };
 
-    if (isWsl) {
-      // Solving issue under WSL when after restart container volume is not being mounted properly
-      // https://github.com/docker/for-win/issues/4812
-      // Following fix forces container recreation
-      env.WSL2_FIX = Date.now();
-    }
-
-    const composeOptions = [];
-
-    if (options.profiles?.length > 0) {
-      options.profiles.forEach((profile) => {
-        composeOptions.push('--profile', profile);
-      });
-    }
-
     return {
-      cwd: PACKAGE_ROOT_DIR,
+      cwd: path.join(__dirname, '..', '..'),
       env,
-      composeOptions,
     };
   }
 }
+
+DockerCompose.DOCKER_COMPOSE_MIN_VERSION = '2.0.0';
+DockerCompose.DOCKER_MIN_VERSION = '20.10.0';
+
+module.exports = DockerCompose;

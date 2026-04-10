@@ -1,6 +1,3 @@
-// todo refactor promise function to fit no-promise-executor-return
-/* eslint-disable no-promise-executor-return */
-
 const { WALLET_TYPES } = require('../../../CONSTANTS');
 const logger = require('../../../logger');
 /**
@@ -49,7 +46,7 @@ async function sweepWallet(opts = {}) {
 
       const txid = await account.broadcastTransaction(tx);
 
-      logger.info(`SweepWallet: ${balance} of ${account.getAddress().address} to ${recipient} transferred. Txid :${txid}`);
+      logger.info(`SweepWallet: ${balance} of ${account.getAddress().address} to ${recipient} transfered. Txid :${txid}`);
 
       return resolve(newWallet);
     } catch (err) {
@@ -61,5 +58,4 @@ async function sweepWallet(opts = {}) {
     }
   });
 }
-
 module.exports = sweepWallet;

@@ -1,7 +1,7 @@
-import os from 'os';
-import fs from 'fs';
+const os = require('os');
+const fs = require('fs');
 
-export default function isWSL() {
+function isWSL() {
   if (process.platform !== 'linux') {
     return false;
   }
@@ -16,3 +16,5 @@ export default function isWSL() {
     return false;
   }
 }
+
+module.exports = isWSL;

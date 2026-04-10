@@ -1,4 +1,4 @@
-import wait from '../util/wait.js';
+const wait = require('../util/wait');
 
 /**
  * Wait for confirmations to be reached
@@ -9,7 +9,7 @@ import wait from '../util/wait.js';
  * @param {function(confirmations: number)} [progressCallback]
  * @returns {Promise<void>}
  */
-export default async function waitForConfirmations(
+async function waitForConfirmations(
   coreService,
   txHash,
   confirmations,
@@ -30,3 +30,5 @@ export default async function waitForConfirmations(
     await progressCallback(confirmationsReached);
   } while (confirmationsReached < confirmations);
 }
+
+module.exports = waitForConfirmations;

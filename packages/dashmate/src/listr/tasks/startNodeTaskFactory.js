@@ -1,8 +1,10 @@
-import { Listr } from 'listr2';
-import path from 'path';
-import { Observable } from 'rxjs';
-import { NETWORK_LOCAL } from '../../constants.js';
-import isServiceBuildRequired from '../../util/isServiceBuildRequired.js';
+const fs = require('fs');
+const path = require('path');
+
+const { Listr } = require('listr2');
+const { Observable } = require('rxjs');
+
+const { NETWORK_LOCAL } = require('../../constants');
 
 /**
  *
@@ -11,139 +13,89 @@ import isServiceBuildRequired from '../../util/isServiceBuildRequired.js';
  * @param {waitForMasternodesSync} waitForMasternodesSync
  * @param {createRpcClient} createRpcClient
  * @param {buildServicesTask} buildServicesTask
- * @param {getConnectionHost} getConnectionHost
- * @param {ensureFileMountExists} ensureFileMountExists
- * @param {HomeDir} homeDir
- * @param {getConfigProfiles} getConfigProfiles
  * @return {startNodeTask}
  */
-export default function startNodeTaskFactory(
+function startNodeTaskFactory(
   dockerCompose,
   waitForCorePeersConnected,
   waitForMasternodesSync,
   createRpcClient,
   buildServicesTask,
-  getConnectionHost,
-  ensureFileMountExists,
-  homeDir,
-  getConfigProfiles,
 ) {
-  function selectPlatformProfiles(config, options) {
-    return getConfigProfiles(config, options)
-      .filter((profile) => profile.startsWith('platform'));
-  }
-
   /**
    * @typedef {startNodeTask}
    * @param {Config} config
    * @return {Object}
    */
   function startNodeTask(config) {
+    // check core is not reindexing
+    if (config.get('core.reindex.enable', true)) {
+      throw new Error(`Your gobytecore node in config [${config.name}] is reindexing, please allow the process to complete first`);
+    }
+
+    // Check external IP is set
+    config.get('externalIp', true);
+
     const isMinerEnabled = config.get('core.miner.enable');
 
     if (isMinerEnabled === true && config.get('network') !== NETWORK_LOCAL) {
-      throw new Error(`'core.miner.enable' option only works with local network. Your network is ${config.get('network')}.`);
-    }
-
-    const coreLogFilePath = config.get('core.log.filePath');
-    if (coreLogFilePath !== null) {
-      ensureFileMountExists(coreLogFilePath, 0o666);
+      throw new Error(`'core.miner.enabled' option only works with local network. Your network is ${config.get('network')}.`);
     }
 
     // Check Drive log files are created
-    if (config.get('platform.enable')) {
-      // Ensure log files for Drive are created
-      const loggers = config.get('platform.drive.abci.logs');
-      Object.values(loggers)
-        .filter((logger) => logger.destination !== 'stdout' && logger.destination !== 'stderr')
-        .forEach((logger) => {
-          ensureFileMountExists(logger.destination, 0o666);
-        });
+    if (config.has('platform')) {
+      const prettyFilePath = config.get('platform.drive.abci.log.prettyFile.path');
 
-      // Ensure access log files for Gateway are created
-      config.get('platform.gateway.log.accessLogs')
-        .filter((log) => log.type === 'file')
-        .forEach((log) => {
-          ensureFileMountExists(log.path, 0o666);
-        });
-
-      // Ensure tenderdash log file is created
-      const tenderdashLogFilePath = config.get('platform.drive.tenderdash.log.path');
-      if (tenderdashLogFilePath !== null) {
-        ensureFileMountExists(tenderdashLogFilePath, 0o666);
+      // Remove directory that could potentially be created by Docker mount
+      if (fs.existsSync(prettyFilePath) && fs.lstatSync(prettyFilePath).isDirectory()) {
+        fs.rmSync(prettyFilePath, { recursive: true });
       }
 
-      const configuredAccessLogPath = config.get('platform.dapi.rsDapi.logs.accessLogPath');
-      const hasConfiguredAccessLogPath = typeof configuredAccessLogPath === 'string'
-        && configuredAccessLogPath.trim() !== '';
+      if (!fs.existsSync(prettyFilePath)) {
+        fs.mkdirSync(path.dirname(prettyFilePath), { recursive: true });
+        fs.writeFileSync(prettyFilePath, '');
+      }
 
-      if (hasConfiguredAccessLogPath) {
-        const hostAccessLogPath = path.isAbsolute(configuredAccessLogPath)
-          ? configuredAccessLogPath
-          : path.resolve(homeDir.getPath(), configuredAccessLogPath);
+      const jsonFilePath = config.get('platform.drive.abci.log.jsonFile.path');
 
-        ensureFileMountExists(hostAccessLogPath, 0o666);
+      // Remove directory that could potentially be created by Docker mount
+      if (fs.existsSync(jsonFilePath) && fs.lstatSync(jsonFilePath).isDirectory()) {
+        fs.rmSync(jsonFilePath, { recursive: true });
+      }
+
+      if (!fs.existsSync(jsonFilePath)) {
+        fs.mkdirSync(path.dirname(jsonFilePath), { recursive: true });
+        fs.writeFileSync(jsonFilePath, '');
       }
     }
 
     return new Listr([
       {
         title: 'Check node is not started',
-        enabled: (ctx) => !ctx.isForce,
-        task: async (ctx) => {
-          const profiles = ctx.platformOnly ? selectPlatformProfiles(config) : [];
-
-          if (await dockerCompose.isNodeRunning(config, { profiles })) {
+        task: async () => {
+          if (await dockerCompose.isServiceRunning(config.toEnvs())) {
             throw new Error('Running services detected. Please ensure all services are stopped for this config before starting');
           }
         },
       },
       {
-        title: 'Check core is started',
-        enabled: (ctx) => ctx.platformOnly === true,
-        task: async () => {
-          if (!await dockerCompose.isServiceRunning(config, 'core')) {
-            throw new Error('Platform services depend on Core and can\'t be started without it. Please run "dashmate start" without "--platform" flag');
-          }
-        },
-      },
-      {
         enabled: (ctx) => !ctx.skipBuildServices
-          && isServiceBuildRequired(config),
+          && config.has('platform.sourcePath')
+          && config.get('platform.sourcePath') !== null,
         task: () => buildServicesTask(config),
       },
       {
-        title: 'Remove legacy DAPI stack',
-        enabled: () => config.get('platform.enable'),
-        task: async () => {
-          const legacyServiceNames = ['dapi_api', 'dapi_core_streams'];
-
-          for (const serviceName of legacyServiceNames) {
-            try {
-              await dockerCompose.rm(config, {
-                serviceNames: [serviceName],
-                force: true,
-              });
-            } catch (e) {
-              if (!/No such service/i.test(e.message)) {
-                throw e;
-              }
-            }
-          }
-        },
-      },
-      {
         title: 'Start services',
-        task: async (ctx) => {
+        task: async () => {
           const isMasternode = config.get('core.masternode.enable');
           if (isMasternode) {
             // Check operatorPrivateKey is set
             config.get('core.masternode.operator.privateKey', true);
           }
 
-          const profiles = ctx.platformOnly ? selectPlatformProfiles(config) : [];
+          const envs = config.toEnvs();
 
-          await dockerCompose.up(config, { profiles });
+          await dockerCompose.up(envs);
         },
       },
       {
@@ -152,9 +104,8 @@ export default function startNodeTaskFactory(
         task: async () => {
           const rpcClient = createRpcClient({
             port: config.get('core.rpc.port'),
-            user: 'dashmate',
-            pass: config.get('core.rpc.users.dashmate.password'),
-            host: await getConnectionHost(config, 'core', 'core.rpc.host'),
+            user: config.get('core.rpc.user'),
+            pass: config.get('core.rpc.password'),
           });
 
           return new Observable(async (observer) => {
@@ -176,3 +127,5 @@ export default function startNodeTaskFactory(
 
   return startNodeTask;
 }
+
+module.exports = startNodeTaskFactory;

@@ -1,9 +1,9 @@
 # DAPI GRPC
 
-[![Build Status](https://github.com/dashpay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/dashpay/platform/actions/workflows/release.yml)
-[![NPM version](https://img.shields.io/npm/v/@dashevo/dapi-grpc.svg)](https://npmjs.org/package/@dashevo/dapi-grpc)
-[![Release Date](https://img.shields.io/github/release-date/dashpay/platform)](https://github.com/dashpay/platform/releases/latest)
-[![license](https://img.shields.io/github/license/dashevo/dapi-grpc.svg)](LICENSE)
+[![Build Status](https://github.com/gobytepay/platform/actions/workflows/release.yml/badge.svg)](https://github.com/gobytepay/platform/actions/workflows/release.yml)
+[![NPM version](https://img.shields.io/npm/v/@gobyteevo/dapi-grpc.svg)](https://npmjs.org/package/@gobyteevo/dapi-grpc)
+[![Release Date](https://img.shields.io/github/release-date/gobytepay/platform)](https://github.com/gobytepay/platform/releases/latest)
+[![license](https://img.shields.io/github/license/gobyteevo/dapi-grpc.svg)](LICENSE)
 
 Decentralized API GRPC definition files and generated clients
 
@@ -23,7 +23,7 @@ Ensure you have the latest [NodeJS](https://nodejs.org/en/download/) installed.
 Clone the repo:
 
 ```shell
-git clone https://github.com/dashevo/dapi-grpc
+git clone https://github.com/gobyteevo/dapi-grpc
 ```
 
 Install npm packages:
@@ -35,7 +35,7 @@ npm install
 #### From NPM
 
 ```sh
-npm install @dashevo/dapi-grpc
+npm install @gobyteevo/dapi-grpc
 ```
 
 ## Usage
@@ -51,7 +51,7 @@ const {
   v0: {
     CorePromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const client = new CorePromiseClient(url);
 ```
@@ -71,7 +71,7 @@ const {
     GetBlockRequest,
     GetBlockResponse,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const client = new CorePromiseClient(url);
 
@@ -113,7 +113,7 @@ const {
   v0: {
     PlatformPromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const client = new PlatformPromiseClient(url);
 ```
@@ -135,8 +135,9 @@ Available methods :
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/dashpay/platform/issues/new/choose) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/gobytepay/platform/issues/new/choose) or submit PRs.
 
 ## License
 
-[MIT](LICENSE) &copy; Dash Core Group, Inc.
+[MIT](LICENSE) &copy; GoByte Core Group, Inc.
+

@@ -1,17 +1,10 @@
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
-const GrpcError = require('@dashevo/grpc-common/lib/server/error/GrpcError');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const GrpcError = require('@gobyteevo/grpc-common/lib/server/error/GrpcError');
 const cbor = require('cbor');
-const InternalGrpcError = require('@dashevo/grpc-common/lib/server/error/InternalGrpcError');
-const InvalidArgumentGrpcError = require('@dashevo/grpc-common/lib/server/error/InvalidArgumentGrpcError');
-const FailedPreconditionGrpcError = require('@dashevo/grpc-common/lib/server/error/FailedPreconditionGrpcError');
-const generateRandomIdentifierAsync = require('@dashevo/wasm-dpp/lib/test/utils/generateRandomIdentifierAsync');
-
-const {
-  default: loadWasmDpp, ProtocolVersionParsingError,
-  IdentityNotFoundError,
-  BalanceIsNotEnoughError,
-  DataContractAlreadyPresentError,
-} = require('@dashevo/wasm-dpp');
+const InternalGrpcError = require('@gobyteevo/grpc-common/lib/server/error/InternalGrpcError');
+const InvalidArgumentGrpcError = require('@gobyteevo/grpc-common/lib/server/error/InvalidArgumentGrpcError');
+const FailedPreconditionGrpcError = require('@gobyteevo/grpc-common/lib/server/error/FailedPreconditionGrpcError');
+const generateRandomIdentifier = require('@gobyteevo/dpp/lib/test/utils/generateRandomIdentifier');
 const createGrpcErrorFromDriveResponse = require(
   '../../../../lib/grpcServer/handlers/createGrpcErrorFromDriveResponse',
 );
@@ -20,10 +13,6 @@ describe('createGrpcErrorFromDriveResponse', () => {
   let message;
   let info;
   let encodedInfo;
-
-  before(async () => {
-    await loadWasmDpp();
-  });
 
   beforeEach(() => {
     message = 'message';
@@ -43,8 +32,8 @@ describe('createGrpcErrorFromDriveResponse', () => {
       ![GrpcErrorCodes.VERSION_MISMATCH, GrpcErrorCodes.INTERNAL].includes(code)
     ))
     .forEach(([codeClass, code]) => {
-      it(`should throw ${codeClass} if response code is ${code}`, async () => {
-        const error = await createGrpcErrorFromDriveResponse(code, encodedInfo);
+      it(`should throw ${codeClass} if response code is ${code}`, () => {
+        const error = createGrpcErrorFromDriveResponse(code, encodedInfo);
 
         expect(error).to.be.an.instanceOf(GrpcError);
         expect(error.getMessage()).to.equal(message);
@@ -55,8 +44,8 @@ describe('createGrpcErrorFromDriveResponse', () => {
       });
     });
 
-  it('should throw GrpcError if error code = 17', async () => {
-    const error = await createGrpcErrorFromDriveResponse(17, encodedInfo);
+  it('should throw GrpcError if error code = 17', () => {
+    const error = createGrpcErrorFromDriveResponse(17, encodedInfo);
 
     expect(error).to.be.an.instanceOf(GrpcError);
     expect(error.getMessage()).to.equal(message);
@@ -66,100 +55,85 @@ describe('createGrpcErrorFromDriveResponse', () => {
     });
   });
 
-  it('should throw basic consensus error if error code = 10000', async () => {
-    const consensusError = new ProtocolVersionParsingError('test');
-
-    const serializedError = consensusError.serialize();
-    const data = { serializedError };
+  it('should throw basic consensus error if error code = 1000', () => {
+    const data = { };
     info = { data };
 
-    const error = await createGrpcErrorFromDriveResponse(10000, cbor.encode(info).toString('base64'));
+    const error = createGrpcErrorFromDriveResponse(1000, cbor.encode(info).toString('base64'));
 
     expect(error).to.be.an.instanceOf(InvalidArgumentGrpcError);
-    expect(error.message).to.be.equals(consensusError.message);
     expect(error.getRawMetadata()).to.deep.equal({
-      code: 10000,
-      'dash-serialized-consensus-error-bin': serializedError,
+      code: 1000,
     });
   });
 
-  it('should throw signature consensus error if error code = 20000', async () => {
-    const id = await generateRandomIdentifierAsync();
+  it('should throw signature consensus error if error code = 2000', () => {
+    const id = generateRandomIdentifier();
 
-    const consensusError = new IdentityNotFoundError(id);
-
-    const serializedError = consensusError.serialize();
-    const data = { serializedError };
+    const data = { arguments: [id] };
     info = { data };
 
-    const error = await createGrpcErrorFromDriveResponse(
-      20000,
+    const error = createGrpcErrorFromDriveResponse(
+      2000,
       cbor.encode(info).toString('base64'),
     );
 
     expect(error).to.be.an.instanceOf(GrpcError);
-    expect(error.message).to.be.equals(consensusError.message);
     expect(error.getCode()).to.equal(GrpcErrorCodes.UNAUTHENTICATED);
     expect(error.getRawMetadata()).to.deep.equal({
-      code: 20000,
-      'dash-serialized-consensus-error-bin': serializedError,
+      code: 2000,
+      'drive-error-data-bin': cbor.encode(data),
     });
   });
 
-  it('should throw fee consensus error if error code = 30000', async () => {
-    const consensusError = new BalanceIsNotEnoughError(BigInt(20), BigInt(10));
-
-    const serializedError = consensusError.serialize();
-    const data = { serializedError };
+  it('should throw fee consensus error if error code = 3000', () => {
+    const data = { arguments: [20, 10] };
     info = { data };
 
-    const error = await createGrpcErrorFromDriveResponse(30000, cbor.encode(info).toString('base64'));
+    const error = createGrpcErrorFromDriveResponse(3000, cbor.encode(info).toString('base64'));
 
     expect(error).to.be.an.instanceOf(FailedPreconditionGrpcError);
     expect(error.getRawMetadata()).to.deep.equal({
-      code: 30000,
-      'dash-serialized-consensus-error-bin': serializedError,
+      code: 3000,
+      'drive-error-data-bin': cbor.encode(data),
     });
   });
 
-  it('should throw state consensus error if error code = 40000', async () => {
-    const dataContractId = await generateRandomIdentifierAsync();
+  it('should throw state consensus error if error code = 4000', () => {
+    const dataContractId = generateRandomIdentifier();
 
-    const consensusError = new DataContractAlreadyPresentError(dataContractId);
-
-    const serializedError = consensusError.serialize();
-    const data = { serializedError };
+    const data = { arguments: [dataContractId] };
     info = { data };
 
-    const error = await createGrpcErrorFromDriveResponse(
-      40000,
+    const error = createGrpcErrorFromDriveResponse(
+      4000,
       cbor.encode(info).toString('base64'),
     );
 
     expect(error).to.be.an.instanceOf(InvalidArgumentGrpcError);
     expect(error.getRawMetadata()).to.deep.equal({
-      code: 40000,
-      'dash-serialized-consensus-error-bin': serializedError,
+      code: 4000,
+      'drive-error-data-bin': cbor.encode(data),
     });
   });
 
-  it('should throw Unknown error code >= 50000', async () => {
-    const error = await createGrpcErrorFromDriveResponse(50000, encodedInfo);
+  it('should throw Unknown error code >= 5000', () => {
+    const error = createGrpcErrorFromDriveResponse(5000, encodedInfo);
 
     expect(error).to.be.an.instanceOf(GrpcError);
     expect(error.getMessage()).to.equal('Internal error');
-    expect(error.getError().message).to.deep.equal('Unknown Drive’s error code: 50000');
+    expect(error.getError().message).to.deep.equal('Unknown Drive’s error code: 5000');
   });
 
-  it('should return InternalGrpcError if codes is undefined', async () => {
-    const error = await createGrpcErrorFromDriveResponse();
+  it('should return InternalGrpcError if codes is undefined', () => {
+    const error = createGrpcErrorFromDriveResponse();
 
     expect(error).to.be.an.instanceOf(InternalGrpcError);
     expect(error.getMessage()).to.equal('Internal error');
     expect(error.getError().message).to.deep.equal('Drive’s error code is empty');
   });
 
-  it('should return InternalGrpcError if code = 13', async () => {
+  it('should return InternalGrpcError if code = 13', () => {
     const errorInfo = {
       message,
       data: {
@@ -168,7 +142,7 @@ describe('createGrpcErrorFromDriveResponse', () => {
       },
     };
 
-    const error = await createGrpcErrorFromDriveResponse(
+    const error = createGrpcErrorFromDriveResponse(
       GrpcErrorCodes.INTERNAL,
       cbor.encode(errorInfo).toString('base64'),
     );

@@ -1,4 +1,4 @@
-const { ChainLock } = require('@dashevo/dashcore-lib');
+const { ChainLock } = require('@gobyteevo/gobytecore-lib');
 
 const {
   server: {
@@ -10,7 +10,7 @@ const {
       AcknowledgingWritable,
     },
   },
-} = require('@dashevo/grpc-common');
+} = require('@gobyteevo/grpc-common');
 
 const {
   v0: {
@@ -18,7 +18,7 @@ const {
     BlockHeadersWithChainLocksResponse,
     BlockHeaders,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
 const GrpcCallMock = require('../../../../../lib/test/mock/GrpcCallMock');
 const subscribeToBlockHeadersWithChainLocksHandlerFactory = require(
@@ -43,6 +43,7 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
       getBlock: this.sinon.stub(),
       getBlockStats: this.sinon.stub(),
       getBlockHeaders: this.sinon.stub(),
+      getBestBlockHeight: this.sinon.stub(),
       getBlockHash: this.sinon.stub(),
       getBestChainLock: this.sinon.stub(),
     };
@@ -112,7 +113,6 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
     });
 
     coreAPIMock.getBlockStats.resolves({ height: 1 });
-    chainDataProvider.chainHeight = 10;
 
     await subscribeToBlockHeadersWithChainLocksHandler(call);
 
@@ -165,7 +165,6 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
     });
 
     coreAPIMock.getBlockStats.resolves({ height: 1 });
-    chainDataProvider.chainHeight = 10;
 
     await subscribeToBlockHeadersWithChainLocksHandler(call);
 
@@ -214,7 +213,7 @@ describe('subscribeToBlockHeadersWithChainLocksHandlerFactory', () => {
 
       coreAPIMock.getBlockStats.resolves({ height: 10 });
 
-      chainDataProvider.chainHeight = 11;
+      coreAPIMock.getBestBlockHeight.resolves(11);
 
       await subscribeToBlockHeadersWithChainLocksHandler(call);
 

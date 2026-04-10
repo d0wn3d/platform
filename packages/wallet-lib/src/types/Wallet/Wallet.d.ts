@@ -1,7 +1,7 @@
 import { Mnemonic, PrivateKey, PublicKey, PublicAddress, Address, HDPublicKey, Network, Plugins } from "../types";
 import { Account } from "../Account/Account";
 import { Storage } from "../Storage/Storage";
-import { HDPrivateKey } from "@dashevo/dashcore-lib";
+import { HDPrivateKey } from "@gobyteevo/gobytecore-lib";
 import { Transport } from "../../transport/Transport";
 
 export declare class Wallet {
@@ -15,6 +15,7 @@ export declare class Wallet {
     walletId: string;
     accounts: [undefined];
     storage: Storage;
+    store: Storage.store;
 
     constructor(opts:Wallet.IWalletOptions)
 
@@ -51,16 +52,12 @@ declare interface DAPIClientOptions {
     baseBanTime?: number;
 }
 
-declare interface StorageOptions {
-    purgeOnError?: boolean,
-    autoSave?: boolean
-}
 
 export declare namespace Wallet {
     interface IWalletOptions {
         offlineMode?: boolean;
         debug?: boolean;
-        transport?: DAPIClientOptions | Transport | null;
+        transport?: DAPIClientOptions | Transport;
         network?: Network | string;
         plugins?: undefined[]|[Plugins];
         passphrase?: string|null;
@@ -76,8 +73,6 @@ export declare namespace Wallet {
         unsafeOptions?: IWalletUnsafeOptions;
         waitForInstantLockTimeout?: number;
         waitForTxMetadataTimeout?: number;
-        adapter?: any;
-        storage?: StorageOptions;
     }
 
     interface IWalletUnsafeOptions {

@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class InvalidOptionsError extends AbstractError {
+class InvalidOptionsError extends AbstractError {
   /**
    * @param {Object} options
    * @param {ErrorObject[]} errors
@@ -27,3 +27,5 @@ export default class InvalidOptionsError extends AbstractError {
     return this.errors;
   }
 }
+
+module.exports = InvalidOptionsError;

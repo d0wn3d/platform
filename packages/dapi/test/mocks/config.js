@@ -1,7 +1,11 @@
 module.exports = {
   getConfigFixture() {
     return {
-      dashcore: {
+      gobytecore: {
+        p2p: {
+          host: '123',
+          port: '123',
+        },
         rpc: {
           host: '123',
           port: '123',

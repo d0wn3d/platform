@@ -1,8 +1,8 @@
 const crypto = require('crypto');
 
-const dpnsDocumentTypes = require('@dashevo/dpns-contract/schema/v1/dpns-contract-documents.json');
+const dpnsDocumentTypes = require('@gobyteevo/dpns-contract/schema/dpns-contract-documents');
 
-const generateRandomIdentifier = require('@dashevo/wasm-dpp/lib/test/utils/generateRandomIdentifierAsync');
+const generateRandomIdentifier = require('@gobyteevo/dpp/lib/test/utils/generateRandomIdentifier');
 
 const TYPES = require('../../lib/benchmarks/types');
 
@@ -45,16 +45,16 @@ module.exports = {
      * @param {string} type - Document type
      * @returns {Object}
      */
-    async domain() {
+    domain() {
       const label = crypto.randomBytes(10).toString('hex');
 
       return {
         label,
         normalizedLabel: label.toLowerCase(),
-        normalizedParentDomainName: 'dash',
+        normalizedParentDomainName: 'gobyte',
         preorderSalt: crypto.randomBytes(32),
         records: {
-          dashUniqueIdentityId: await generateRandomIdentifier(),
+          gobyteUniqueIdentityId: generateRandomIdentifier(),
         },
         subdomainRules: {
           allowSubdomains: false,

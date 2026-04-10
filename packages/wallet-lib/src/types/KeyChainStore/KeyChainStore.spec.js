@@ -1,4 +1,4 @@
-const {HDPrivateKey} = require("@dashevo/dashcore-lib");
+const {HDPrivateKey} = require("@gobyteevo/gobytecore-lib");
 const KeyChainsStore = require('./KeyChainStore');
 const DerivableKeyChain = require("../DerivableKeyChain/DerivableKeyChain");
 const { expect } = require('chai');
@@ -44,3 +44,4 @@ describe('KeyChainStore', function suite() {
     expect(childKeyChainStore.getMasterKeyChain().rootKeyType).to.be.equal(HDPrivateKey.name)
   });
 });
+

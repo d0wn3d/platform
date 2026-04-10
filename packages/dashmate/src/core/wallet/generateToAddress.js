@@ -1,4 +1,4 @@
-import { toDash } from '../../util/satoshiConverter.js';
+const { toGoByte } = require('../../util/satoshiConverter');
 
 /**
  *
@@ -9,8 +9,7 @@ import { toDash } from '../../util/satoshiConverter.js';
  * @param {function(balance: number)} [progressCallback]
  * @returns {Promise<void>}
  */
-
-export default async function generateToAddress(
+async function generateToAddress(
   coreService,
   amount,
   address,
@@ -25,8 +24,10 @@ export default async function generateToAddress(
       addresses: [address],
     });
 
-    addressBalance = toDash(balance);
+    addressBalance = toGoByte(balance);
 
     await progressCallback(addressBalance);
   } while (addressBalance < amount);
 }
+
+module.exports = generateToAddress;

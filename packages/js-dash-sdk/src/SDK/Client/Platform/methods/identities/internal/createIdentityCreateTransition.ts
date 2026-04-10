@@ -1,162 +1,78 @@
-import { PrivateKey } from '@dashevo/dashcore-lib';
-import { IdentityPublicKey } from '@dashevo/wasm-dpp';
-import { Platform } from '../../../Platform';
+import { PrivateKey } from "@gobyteevo/gobytecore-lib";
+import { Platform } from "../../../Platform";
+import IdentityPublicKey from "@gobyteevo/dpp/lib/identity/IdentityPublicKey"
 
 /**
- * Creates a funding transaction for the platform identity
- *  and returns one-time key to sign the state transition
+ * Creates a funding transaction for the platform identity and returns one-time key to sign the state transition
  * @param {Platform} this
- * @param {AssetLockProof} assetLockProof - asset lock transaction proof
- *  for the identity create transition
+ * @param {AssetLockProof} assetLockProof - asset lock transaction proof for the identity create transition
  * @param {PrivateKey} assetLockPrivateKey - private key used in asset lock
- * @return {{identity: Identity, identityCreateTransition: IdentityCreateTransition}}
- *  - identity, state transition and index of the key used to create it
+ * @return {{identity: Identity, identityCreateTransition: IdentityCreateTransition}} - identity, state transition and index of the key used to create it
  * that can be used to sign registration/top-up state transition
  */
-export async function createIdentityCreateTransition(
-  this : Platform,
-  assetLockProof: any,
-  assetLockPrivateKey: PrivateKey,
-): Promise<{ identity: any, identityCreateTransition: any, identityIndex: number }> {
-  const platform = this;
-  await platform.initialize();
+export async function createIdentityCreateTransition(this : Platform, assetLockProof: any, assetLockPrivateKey: PrivateKey): Promise<{ identity: any, identityCreateTransition: any, identityIndex: number }> {
+    const platform = this;
+    await platform.initialize();
 
-  const account = await platform.client.getWalletAccount();
-  const { dpp } = platform;
+    const account = await platform.client.getWalletAccount();
+    const { dpp } = platform;
 
-  const identityIndex = await account.getUnusedIdentityIndex();
+    const identityIndex = await account.getUnusedIdentityIndex();
 
-  // Authentication master key
+    // @ts-ignore
+    const { privateKey: identityMasterPrivateKey } = account.identities.getIdentityHDKeyByIndex(identityIndex, 0);
+    const identityMasterPublicKey = identityMasterPrivateKey.toPublicKey();
 
-  const { privateKey: identityMasterPrivateKey } = account.identities
-    .getIdentityHDKeyByIndex(identityIndex, 0);
-  const identityMasterPublicKey = identityMasterPrivateKey.toPublicKey();
+    const { privateKey: identitySecondPrivateKey } = account.identities.getIdentityHDKeyByIndex(identityIndex, 1);
+    const identitySecondPublicKey = identitySecondPrivateKey.toPublicKey();
 
-  const masterKey = new IdentityPublicKey(1);
-  masterKey.setId(0);
-  masterKey.setData(identityMasterPublicKey.toBuffer());
-  masterKey.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.MASTER);
+    // Create Identity
+    // @ts-ignore
+    const identity = dpp.identity.create(
+        assetLockProof, [{
+          key: identityMasterPublicKey,
+          purpose: IdentityPublicKey.PURPOSES.AUTHENTICATION,
+          securityLevel: IdentityPublicKey.SECURITY_LEVELS.MASTER
+        },
+        {
+          key: identitySecondPublicKey,
+          purpose: IdentityPublicKey.PURPOSES.AUTHENTICATION,
+          securityLevel: IdentityPublicKey.SECURITY_LEVELS.HIGH
+      }
+      ]
+    );
 
-  // Authentication high level key
+     // Create ST
+    const identityCreateTransition = dpp.identity.createIdentityCreateTransition(identity);
 
-  const { privateKey: identityHighAuthPrivateKey } = account.identities
-    .getIdentityHDKeyByIndex(identityIndex, 1);
-  const identityHighAuthPublicKey = identityHighAuthPrivateKey.toPublicKey();
+    // Create key proofs
 
-  const highAuthKey = new IdentityPublicKey(1);
-  highAuthKey.setId(1);
-  highAuthKey.setData(identityHighAuthPublicKey.toBuffer());
-  highAuthKey.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.HIGH);
+    const [masterKey, secondKey] = identityCreateTransition.getPublicKeys();
 
-  // Authentication critical level key
+    await identityCreateTransition.signByPrivateKey(identityMasterPrivateKey, IdentityPublicKey.TYPES.ECDSA_SECP256K1);
 
-  const { privateKey: identityCriticalAuthPrivateKey } = account.identities
-    .getIdentityHDKeyByIndex(identityIndex, 2);
-  const identityCriticalAuthPublicKey = identityCriticalAuthPrivateKey.toPublicKey();
+    masterKey.setSignature(identityCreateTransition.getSignature());
 
-  const criticalAuthKey = new IdentityPublicKey(1);
-  criticalAuthKey.setId(2);
-  criticalAuthKey.setData(identityCriticalAuthPublicKey.toBuffer());
-  criticalAuthKey.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.CRITICAL);
+    identityCreateTransition.setSignature(undefined);
 
-  // Transfer key
+  await identityCreateTransition.signByPrivateKey(identitySecondPrivateKey, IdentityPublicKey.TYPES.ECDSA_SECP256K1);
 
-  const { privateKey: identityTransferPrivateKey } = account.identities
-    .getIdentityHDKeyByIndex(identityIndex, 3);
-  const identityTransferPublicKey = identityTransferPrivateKey.toPublicKey();
-
-  const transferKey = new IdentityPublicKey(1);
-  transferKey.setId(3);
-  transferKey.setPurpose(IdentityPublicKey.PURPOSES.TRANSFER);
-  transferKey.setData(identityTransferPublicKey.toBuffer());
-  transferKey.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.CRITICAL);
-
-  // Create Identity
-  const identity = dpp.identity.create(
-    assetLockProof.createIdentifier(),
-    [masterKey, highAuthKey, criticalAuthKey, transferKey],
-  );
-
-  // Create ST
-  const identityCreateTransition = dpp.identity.createIdentityCreateTransition(
-    identity,
-    assetLockProof,
-  );
-
-  // Create key proofs
-  const [
-    stMasterKey, stHighAuthKey, stCriticalAuthKey, stTransferKey,
-  ] = identityCreateTransition.getPublicKeys();
-
-  // Sign master key
-
-  identityCreateTransition.signByPrivateKey(
-    identityMasterPrivateKey.toBuffer(),
-    IdentityPublicKey.TYPES.ECDSA_SECP256K1,
-  );
-
-  stMasterKey.setSignature(identityCreateTransition.getSignature());
+  secondKey.setSignature(identityCreateTransition.getSignature());
 
   identityCreateTransition.setSignature(undefined);
 
-  // Sign high auth key
-
-  identityCreateTransition.signByPrivateKey(
-    identityHighAuthPrivateKey.toBuffer(),
-    IdentityPublicKey.TYPES.ECDSA_SECP256K1,
-  );
-
-  stHighAuthKey.setSignature(identityCreateTransition.getSignature());
-
-  identityCreateTransition.setSignature(undefined);
-
-  // Sign critical auth key
-
-  identityCreateTransition.signByPrivateKey(
-    identityCriticalAuthPrivateKey.toBuffer(),
-    IdentityPublicKey.TYPES.ECDSA_SECP256K1,
-  );
-
-  stCriticalAuthKey.setSignature(identityCreateTransition.getSignature());
-
-  identityCreateTransition.setSignature(undefined);
-
-  // Sign transfer key
-
-  identityCreateTransition.signByPrivateKey(
-    identityTransferPrivateKey.toBuffer(),
-    IdentityPublicKey.TYPES.ECDSA_SECP256K1,
-  );
-
-  stTransferKey.setSignature(identityCreateTransition.getSignature());
-
-  identityCreateTransition.setSignature(undefined);
-
-  // Set public keys back after updating their signatures
-  identityCreateTransition.setPublicKeys([
-    stMasterKey, stHighAuthKey, stCriticalAuthKey, stTransferKey,
-  ]);
 
   // Sign and validate state transition
 
-  identityCreateTransition
-    .signByPrivateKey(assetLockPrivateKey.toBuffer(), IdentityPublicKey.TYPES.ECDSA_SECP256K1);
+    await identityCreateTransition.signByPrivateKey(assetLockPrivateKey, IdentityPublicKey.TYPES.ECDSA_SECP256K1);
 
-  // TODO(versioning): restore
-  // @ts-ignore
-  // const result = await dpp.stateTransition.validateBasic(
-  //   identityCreateTransition,
-  //   // TODO(v0.24-backport): get rid of this once decided
-  //   //  whether we need execution context in wasm bindings
-  //   new StateTransitionExecutionContext(),
-  // );
+    const result = await dpp.stateTransition.validateBasic(identityCreateTransition);
 
-  // if (!result.isValid()) {
-  //   const messages = result.getErrors().map((error) => error.message);
-  //   throw new Error(`StateTransition is invalid - ${JSON.stringify(messages)}`);
-  // }
+    if (!result.isValid()) {
+        throw new Error(`StateTransition is invalid - ${JSON.stringify(result.getErrors())}`);
+    }
 
-  return { identity, identityCreateTransition, identityIndex };
+    return { identity, identityCreateTransition, identityIndex };
 }
 
 export default createIdentityCreateTransition;

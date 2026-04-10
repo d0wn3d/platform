@@ -1,4 +1,4 @@
-import { toDash } from '../../util/satoshiConverter.js';
+const { toGoByte } = require('../../util/satoshiConverter');
 
 /**
  * Get balance of the address
@@ -8,10 +8,12 @@ import { toDash } from '../../util/satoshiConverter.js';
  * @param {string} address
  * @return {Promise<number>}
  */
-export default async function getAddressBalance(coreService, address) {
+async function getAddressBalance(coreService, address) {
   const { result: { balance } } = await coreService.getRpcClient().getAddressBalance({
     addresses: [address],
   });
 
-  return toDash(balance);
+  return toGoByte(balance);
 }
+
+module.exports = getAddressBalance;

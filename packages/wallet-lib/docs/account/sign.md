@@ -1,10 +1,10 @@
-**Usage**: `account.sign(transaction, privateKeys, sigType)`    
-**Description**: Allow to sign a transaction with private keys   
-**Notes**: A Signable Object is of type : Transaction or Message (exported by DashJS).   
+**Usage**: `account.sign(transaction, privateKeys, sigType)`
+**Description**: Allow to sign a transaction with private keys
+**Notes**: A Signable Object is of type : Transaction or Message (exported by GoByteJS).
 
-Parameters: 
+Parameters:
 
-| parameters        | type        | required       | Description                                                                                             |  
+| parameters        | type        | required       | Description                                                                                             |
 |-------------------|-------------|----------------| -------------------------------------------------|
 | **object**        | Signable    | yes            | Enter a valid encryption method (one of: ['aes'])|
 | **privateKeys**   | PrivateKey  | yes            | The private keys used to sign                    |
@@ -17,12 +17,12 @@ Returns : Signed Signable Object.
 ### Signing a transaction
 ```js
 const tx = account.createTransaction();
-const signedTx = account.sign(tx); // Will find the privateKey from keychain for you. 
+const signedTx = account.sign(tx); // Will find the privateKey from keychain for you.
 ```
 
-### Signing a message 
+### Signing a message
 ```js
-const {Message} = require('dash');
+const {Message} = require('gobyte');
 const message = new Message('hello, world');
 
 const idPrivateKey = account.getIdentityHDKeyByIndex(0, 0).privateKey;

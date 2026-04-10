@@ -7,7 +7,7 @@
 function getHardenedDIP15AccountKey(accountIndex = 0, type = 'HDPrivateKey') {
   const hardenedFeatureRootKey = this.getHardenedDIP9FeatureHDKey(type);
 
-  // Feature is set to 15' for all DashPay Incoming Funds derivation paths (see DIP15).
+  // Feature is set to 15' for all GoBytePay Incoming Funds derivation paths (see DIP15).
   const featureKey = hardenedFeatureRootKey.deriveChild(15, true);
   return featureKey.deriveChild(accountIndex, true);
 }

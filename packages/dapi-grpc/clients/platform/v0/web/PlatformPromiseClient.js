@@ -7,8 +7,8 @@ class PlatformPromiseClient {
    * @param {?Object} credentials
    * @param {?Object} options
    */
-  constructor(hostname, credentials, options = {}) {
-    this.client = new PlatformClient(hostname, options);
+  constructor(hostname, credentials , options = {}) {
+    this.client = new PlatformClient(hostname, options)
 
     this.protocolVersion = undefined;
   }
@@ -42,20 +42,6 @@ class PlatformPromiseClient {
   }
 
   /**
-   * @param {!GetIdentitiesContractKeysRequest} getIdentitiesContractKeysRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetIdentitiesContractKeysResponse>}
-   */
-  getIdentitiesContractKeys(getIdentitiesContractKeysRequest, metadata = {}) {
-    return promisify(
-      this.client.getIdentitiesContractKeys.bind(this.client),
-    )(
-      getIdentitiesContractKeysRequest,
-      metadata,
-    );
-  }
-
-  /**
    *
    * @param {!GetDataContractRequest} getDataContractRequest
    * @param {?Object<string, string>} metadata
@@ -67,21 +53,6 @@ class PlatformPromiseClient {
     )(
       getDataContractRequest,
       metadata,
-    );
-  }
-
-  /**
-   *
-   * @param {!GetDataContractHistoryRequest} getDataContractHistoryRequest
-   * @param {?Object<string, string>} metadata
-   * @returns {Promise<!GetDataContractResponse>}
-   */
-  getDataContractHistory(getDataContractHistoryRequest, metadata = {}) {
-    return promisify(
-        this.client.getDataContractHistory.bind(this.client),
-    )(
-        getDataContractHistoryRequest,
-        metadata,
     );
   }
 
@@ -101,17 +72,17 @@ class PlatformPromiseClient {
   }
 
   /**
-   * @param {!GetIdentityByPublicKeyHash} getIdentityByPublicKeyHashRequest
+   * @param {!GetIdentitiesByPublicKeyHashesRequest} getIdentitiesByPublicKeyHashesRequest
    * @param {?Object<string, string>} metadata
-   * @returns {Promise<!GetIdentityByPublicKeyHashResponse>}
+   * @returns {Promise<!GetIdentitiesByPublicKeyHashesResponse>}
    */
-  getIdentityByPublicKeyHash(
-    getIdentityByPublicKeyHashRequest, metadata = {}
+  getIdentitiesByPublicKeyHashes(
+    getIdentitiesByPublicKeyHashesRequest, metadata = {}
   ) {
     return promisify(
-      this.client.getIdentityByPublicKeyHash.bind(this.client),
+      this.client.getIdentitiesByPublicKeyHashes.bind(this.client),
     )(
-      getIdentityByPublicKeyHashRequest,
+      getIdentitiesByPublicKeyHashesRequest,
       metadata,
     );
   }
@@ -144,104 +115,6 @@ class PlatformPromiseClient {
       this.client.getConsensusParams.bind(this.client),
     )(
       getConsensusParamsRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetEpochsInfoRequest} getEpochsInfoRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetEpochsInfoResponse>}
-   */
-  getEpochsInfo(getEpochsInfoRequest, metadata = {}) {
-    return promisify(
-      this.client.getEpochsInfo.bind(this.client),
-    )(
-      getEpochsInfoRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetProtocolVersionUpgradeVoteStatusRequest} getProtocolVersionUpgradeVoteStatusRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetProtocolVersionUpgradeVoteStatusResponse>}
-   */
-  getProtocolVersionUpgradeVoteStatus(getProtocolVersionUpgradeVoteStatusRequest, metadata = {}) {
-    return promisify(
-      this.client.getProtocolVersionUpgradeVoteStatus.bind(this.client),
-    )(
-      getProtocolVersionUpgradeVoteStatusRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetProtocolVersionUpgradeStateRequest} getProtocolVersionUpgradeStateRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetProtocolVersionUpgradeStateResponse>}
-   */
-  getProtocolVersionUpgradeState(getProtocolVersionUpgradeStateRequest, metadata = {}) {
-    return promisify(
-      this.client.getProtocolVersionUpgradeState.bind(this.client),
-    )(
-      getProtocolVersionUpgradeStateRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetIdentityContractNonceRequest} getIdentityContractNonceRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetIdentityContractNonceResponse>}
-   */
-  getIdentityContractNonce(getIdentityContractNonceRequest, metadata = {}) {
-    return promisify(
-      this.client.getIdentityContractNonce.bind(this.client),
-    )(
-      getIdentityContractNonceRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetIdentityNonceRequest} getIdentityNonceRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetIdentityNonceResponse>}
-   */
-  getIdentityNonce(getIdentityNonceRequest, metadata = {}) {
-    return promisify(
-      this.client.getIdentityNonce.bind(this.client),
-    )(
-      getIdentityNonceRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetIdentityKeysRequest} getIdentityKeysRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetIdentityKeysResponse>}
-   */
-  getIdentityKeys(getIdentityKeysRequest, metadata = {}) {
-    return promisify(
-      this.client.getIdentityKeys.bind(this.client),
-    )(
-      getIdentityKeysRequest,
-      metadata,
-    );
-  }
-
-  /**
-   * @param {!GetStatusRequest} getStatusRequest
-   * @param {?Object<string, string>} metadata
-   * @return {Promise<!GetIdentityKeysResponse>}
-   */
-  getStatus(getStatusRequest, metadata = {}) {
-    return promisify(
-      this.client.getStatus.bind(this.client),
-    )(
-      getStatusRequest,
       metadata,
     );
   }

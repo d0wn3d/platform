@@ -1,9 +1,7 @@
-import { Listr } from 'listr2';
-import DashCoreLib from '@dashevo/dashcore-lib';
-import { NETWORK_LOCAL } from '../../constants.js';
-import isServiceBuildRequired from '../../util/isServiceBuildRequired.js';
+const { Listr } = require('listr2');
 
-const { PrivateKey } = DashCoreLib;
+const { PrivateKey } = require('@gobyteevo/gobytecore-lib');
+const { NETWORK_LOCAL } = require('../../constants');
 
 /**
  *
@@ -15,10 +13,9 @@ const { PrivateKey } = DashCoreLib;
  * @param {startNodeTask} startNodeTask
  * @param {waitForNodeToBeReadyTask} waitForNodeToBeReadyTask
  * @param {buildServicesTask} buildServicesTask
- * @param {getConnectionHost} getConnectionHost
  * @return {startGroupNodesTask}
  */
-export default function startGroupNodesTaskFactory(
+function startGroupNodesTaskFactory(
   dockerCompose,
   waitForCorePeersConnected,
   waitForMasternodesSync,
@@ -27,7 +24,6 @@ export default function startGroupNodesTaskFactory(
   startNodeTask,
   waitForNodeToBeReadyTask,
   buildServicesTask,
-  getConnectionHost,
 ) {
   /**
    * @typedef {startGroupNodesTask}
@@ -40,7 +36,7 @@ export default function startGroupNodesTaskFactory(
     ));
 
     const platformBuildConfig = configGroup.find((config) => (
-      isServiceBuildRequired(config)
+      config.has('platform.sourcePath') && config.get('platform.sourcePath') !== null
     ));
 
     return new Listr([
@@ -70,12 +66,51 @@ export default function startGroupNodesTaskFactory(
             task: async () => {
               const rpcClient = createRpcClient({
                 port: config.get('core.rpc.port'),
-                user: 'dashmate',
-                pass: config.get('core.rpc.users.dashmate.password'),
-                host: await getConnectionHost(config, 'core', 'core.rpc.host'),
+                user: config.get('core.rpc.user'),
+                pass: config.get('core.rpc.password'),
               });
 
               await waitForCorePeersConnected(rpcClient);
+            },
+          }));
+
+          return new Listr(tasks, { concurrent: true });
+        },
+      },
+      {
+        title: 'Mock core node time',
+        enabled: () => minerConfig && minerConfig.get('network') === NETWORK_LOCAL,
+        task: async () => {
+          // TASK RATIONALE:
+          // During DKG sessions, nodes can make only 1 quorum request per 10 minutes.
+          // If mocktime is not adjusted, quorums will start failing to form after some time.
+          const minerInterval = minerConfig.get('core.miner.interval');
+          // 2.5 minutes - mimics the behaviour of the real network
+          const secondsToAdd = 150;
+
+          const tasks = configGroup.map((config) => ({
+            title: `Adjust ${config.getName()} mock time`,
+            task: async () => {
+              /* eslint-disable no-useless-escape */
+              await dockerCompose.execCommand(
+                config.toEnvs(),
+                'core',
+                [
+                  'bash',
+                  '-c',
+                  `
+                  response=\$(gobyte-cli getblockchaininfo);
+                  mocktime=\$(echo \${response} | grep -o -E '\"mediantime\"\: [0-9]+' |  cut -d ' ' -f2);
+                  while true; do
+                    mocktime=\$((mocktime + ${secondsToAdd}));
+                    gobyte-cli setmocktime \$mocktime;
+                    sleep ${minerInterval};
+                  done
+                  `,
+                ],
+                ['--detach'],
+              );
+              /* eslint-enable no-useless-escape */
             },
           }));
 
@@ -98,13 +133,13 @@ export default function startGroupNodesTaskFactory(
           const minerInterval = minerConfig.get('core.miner.interval');
 
           await dockerCompose.execCommand(
-            minerConfig,
+            minerConfig.toEnvs(),
             'core',
             [
               'bash',
               '-c',
               `while true; do
-                dash-cli generatetoaddress 1 ${minerAddress};
+                gobyte-cli generatetoaddress 1 ${minerAddress};
                 sleep ${minerInterval};
               done`,
             ],
@@ -117,7 +152,7 @@ export default function startGroupNodesTaskFactory(
         enabled: (ctx) => Boolean(ctx.waitForReadiness),
         task: () => {
           const tasks = configGroup
-            .filter((config) => config.get('platform.enable'))
+            .filter((config) => config.has('platform'))
             .map((config) => ({
               title: `Wait for ${config.getName()} node`,
               task: () => waitForNodeToBeReadyTask(config),
@@ -131,3 +166,5 @@ export default function startGroupNodesTaskFactory(
 
   return startGroupNodesTask;
 }
+
+module.exports = startGroupNodesTaskFactory;

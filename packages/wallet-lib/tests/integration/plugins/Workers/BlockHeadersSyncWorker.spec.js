@@ -1,7 +1,7 @@
 const { expect } = require('chai');
 const EventEmitter = require('events');
-const { Block } = require('@dashevo/dashcore-lib');
-const DAPIClient = require('@dashevo/dapi-client');
+const { Block } = require('@gobyteevo/gobytecore-lib');
+const DAPIClient = require('@gobyteevo/dapi-client');
 const EVENTS = require('../../../../src/EVENTS');
 const CONSTANTS = require('../../../../src/CONSTANTS');
 const BlockHeadersSyncWorker = require('../../../../src/plugins/Workers/BlockHeadersSyncWorker/BlockHeadersSyncWorker');
@@ -9,7 +9,7 @@ const mockBlockHeadersProvider = require('../../../../src/test/mocks/mockBlockHe
 const mockStorage = require('../../../../src/test/mocks/mockStorage');
 const BlockHeadersStreamMock = require('../../../../src/test/mocks/BlockHeadersStreamMock');
 const { waitOneTick } = require('../../../../src/test/utils');
-const { mockHeadersChain } = require('../../../../src/test/mocks/dashcore/block');
+const { mockHeadersChain } = require('../../../../src/test/mocks/gobytecore/block');
 
 const { BlockHeadersProvider } = DAPIClient;
 const logger = require('../../../../src/logger');
@@ -51,7 +51,6 @@ describe('BlockHeadersSyncWorker - integration', () => {
       continuousStream,
       TOTAL_HEADERS_PER_STREAM,
     );
-    await blockHeadersProvider.initializeChainWith([], 0);
     const storage = await mockStorage({
       withAdapter,
     });
@@ -87,7 +86,7 @@ describe('BlockHeadersSyncWorker - integration', () => {
       // Only first batch from the first stream that attaches to genesis block gets verified
       // The rest marked as orphaned because some batches are missing
       // and there's no connection yet between them
-      it('should process first batch from first stream and consider remaining batches as orphaned', async () => {
+      it('should process first batch of from first stream and consider remaining batches as orphaned', async () => {
         const chainStore = blockHeadersSyncWorker.storage.getDefaultChainStore();
 
         // Wait for the stream to start
@@ -266,7 +265,6 @@ describe('BlockHeadersSyncWorker - integration', () => {
 
         // Reset spv chain
         blockHeadersProvider.spvChain.reset();
-        await blockHeadersProvider.initializeChainWith([], 0);
         blockHeadersProvider.spvChain
           .addHeaders(storage.getDefaultChainStore().state.blockHeaders);
 

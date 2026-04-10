@@ -20,18 +20,18 @@ export declare interface ChainStoreState {
   addresses: Map<string, any>
 }
 
-type NetworkIdentifier = string;
-type ExportedState = any;
+type networkIdentifier = string;
+type exportedState = any;
 
 export declare class ChainStore {
-  constructor(networkIdentifier: NetworkIdentifier);
-  network: NetworkIdentifier;
+  constructor(networkIdentifier: networkIdentifier);
+  network: networkIdentifier;
 
   state: ChainStoreState;
 
   considerTransaction(transactionHash: string): any;
-  exportState(): ExportedState;
-  importState(state: ExportedState): void;
+  exportState(): exportedState;
+  importState(exportedState): void;
 
   getAddress(address: string): any;
   getAddresses(address: string): Map<string, any>

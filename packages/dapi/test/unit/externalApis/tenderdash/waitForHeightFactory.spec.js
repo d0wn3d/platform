@@ -1,7 +1,7 @@
 const EventEmitter = require('events');
 
-const waitForHeightFactory = require('../../../../lib/externalApis/tenderdash/waitForHeightFactory');
-const BlockchainListener = require('../../../../lib/externalApis/tenderdash/BlockchainListener');
+const waitForHeightFactory = require('../../../../lib/externalApis/tendergobyte/waitForHeightFactory');
+const BlockchainListener = require('../../../../lib/externalApis/tendergobyte/BlockchainListener');
 
 describe('waitForHeightFactory', () => {
   let blockchainListenerMock;

@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class HomeDirIsNotWritableError extends AbstractError {
+class HomeDirIsNotWritableError extends AbstractError {
   /**
    * @param {string} homeDirPath
    */
@@ -17,3 +17,5 @@ export default class HomeDirIsNotWritableError extends AbstractError {
     return this.homeDirPath;
   }
 }
+
+module.exports = HomeDirIsNotWritableError;

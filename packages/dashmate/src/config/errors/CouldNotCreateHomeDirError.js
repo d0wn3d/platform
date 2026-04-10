@@ -1,14 +1,11 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class CouldNotCreateHomeDirError extends AbstractError {
+class CouldNotCreateHomeDirError extends AbstractError {
   /**
    * @param {string} homeDirPath
-   * @param {Error} cause
    */
-  constructor(homeDirPath, cause) {
-    super(`Could not create home dir at '${homeDirPath}': ${cause}`);
-
-    this.cause = cause;
+  constructor(homeDirPath) {
+    super(`Could not create home dir at '${homeDirPath}'`);
 
     this.homeDirPath = homeDirPath;
   }
@@ -20,3 +17,5 @@ export default class CouldNotCreateHomeDirError extends AbstractError {
     return this.homeDirPath;
   }
 }
+
+module.exports = CouldNotCreateHomeDirError;

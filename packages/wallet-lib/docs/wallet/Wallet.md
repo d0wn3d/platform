@@ -1,11 +1,11 @@
-**Usage**: `new Wallet(walletOpts)`  
-**Description**: This method creates a new Wallet.  
-In Wallet-Lib, a Wallet is a manager that is tied to a passphrase/seed or privateKey and manage one or multiples Account from that.   
-It's purpose is mainly to create or get an account, allowing multiple account to be tracked and tied from a single manager.    
+**Usage**: `new Wallet(walletOpts)`
+**Description**: This method creates a new Wallet.
+In Wallet-Lib, a Wallet is a manager that is tied to a passphrase/seed or privateKey and manage one or multiples Account from that.
+It's purpose is mainly to create or get an account, allowing multiple account to be tracked and tied from a single manager.
 
-Parameters: 
+Parameters:
 
-| parameters                               | type               | required            | Description                                                                                                                                                                    |  
+| parameters                               | type               | required            | Description                                                                                                                                                                    |
 |------------------------------------------|--------------------|---------------------| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **walletOpts.network**                   | string/Network     | no (def:'testnet')  | Use either a string reference to Networks ('livenet', 'testnet') or it's Networks representation                                                           |
 | **walletOpts.mnemonic**                  | string/Mnemonic    | no                  | If sets at null, generate a new mnemonic. If sets to a valid value, create wallet from mnemonic                                                           |
@@ -24,9 +24,9 @@ Parameters:
 
 
 N.B 1 : If both mnemonic, seed and privateKey are filled, only mnemonic will be used. If none is entered, the wallet will create a mnemonic.
-N.B 2 : When initialized from a `privateKey`, `publicKey` or an `HDPublicKey`, comportment of Wallet-lib differs slightly. 
+N.B 2 : When initialized from a `privateKey`, `publicKey` or an `HDPublicKey`, comportment of Wallet-lib differs slightly.
 
-- PrivateKey : There is no path in this mode. It's a unique public address. 
+- PrivateKey : There is no path in this mode. It's a unique public address.
 - PrivateKey : There is no path in this mode. It's a unique public address. Watch-only.
 - HDPublicKey : There is no signing in this mode. Watch-only.
 
@@ -38,7 +38,7 @@ Returns : Wallet instance.
 ```js
 const wallet = new Wallet();
 ```
-or 
+or
 ```js
 const wallet = new Wallet({
   mnemonic: null
@@ -46,14 +46,14 @@ const wallet = new Wallet({
 console.log(wallet.exportWallet());
 ```
 
-In the case where you will want to have stronger entropy (have 24 words generated instead of 12), this snippet will allow to do that : 
+In the case where you will want to have stronger entropy (have 24 words generated instead of 12), this snippet will allow to do that :
 
-```js 
-const { Mnemonic } = require('@dashevo/dashcore-lib');
+```js
+const { Mnemonic } = require('@gobyteevo/gobytecore-lib');
 const mnemonic = new Mnemonic(256).toString();
 ```
 
-### Creation from Mnemonic 
+### Creation from Mnemonic
 
 ```js
 const wallet = new Wallet({
@@ -61,7 +61,7 @@ const wallet = new Wallet({
 })
 ```
 
-### Creation from HDPrivateKey 
+### Creation from HDPrivateKey
 
 ```js
 const wallet = new Wallet({
@@ -69,7 +69,7 @@ const wallet = new Wallet({
 })
 ```
 
-### Creation from HDPublicKey 
+### Creation from HDPublicKey
 
 ```js
 const wallet = new Wallet({
@@ -77,7 +77,7 @@ const wallet = new Wallet({
 })
 ```
 
-### Creation from Seed 
+### Creation from Seed
 
 ```js
 const wallet = new Wallet({

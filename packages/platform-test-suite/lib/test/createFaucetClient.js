@@ -1,4 +1,4 @@
-const Dash = require('dash');
+const GoByte = require('gobyte');
 
 let storageAdapter;
 
@@ -14,22 +14,17 @@ if (typeof window === 'undefined') {
   storageAdapter = require('localforage');
 }
 
-const { contractId } = require('@dashevo/dpns-contract/lib/systemIds');
+const { contractId } = require('@gobyteevo/dpns-contract/lib/systemIds');
 
 const getDAPISeeds = require('./getDAPISeeds');
 
 let faucetClient;
 
 function createFaucetClient() {
-  const dapiAddresses = (process.env.DAPI_ADDRESSES || '')
-    .split(',')
-    .map((address) => address.trim())
-    .filter(Boolean);
+  const seeds = getDAPISeeds();
 
   const clientOpts = {
-    ...(dapiAddresses.length > 0
-      ? { dapiAddresses }
-      : { seeds: getDAPISeeds() }),
+    seeds,
     network: process.env.NETWORK,
     apps: {
       dpns: {
@@ -52,7 +47,7 @@ function createFaucetClient() {
     };
   }
 
-  faucetClient = new Dash.Client({
+  faucetClient = new GoByte.Client({
     ...clientOpts,
     wallet: walletOptions,
   });

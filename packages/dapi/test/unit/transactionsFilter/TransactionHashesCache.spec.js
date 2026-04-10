@@ -1,4 +1,4 @@
-const { MerkleBlock } = require('@dashevo/dashcore-lib');
+const { MerkleBlock } = require('@gobyteevo/gobytecore-lib');
 
 const sinon = require('sinon');
 const { expect } = require('chai');
@@ -210,7 +210,7 @@ describe('TransactionHashesCache', () => {
     });
   });
 
-  describe('#getUnretrievedTransactions', () => {
+  describe('#getUnretrievedTrasactions', () => {
     it('should return unsent transactions and mark them as sent', () => {
       transactionHashesCache.addTransaction(transactions[0]);
       transactionHashesCache.addTransaction(transactions[1]);

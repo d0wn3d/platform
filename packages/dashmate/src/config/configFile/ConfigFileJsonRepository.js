@@ -1,54 +1,51 @@
-import fs from 'fs';
-import Ajv from 'ajv';
-import path from 'path';
-import Config from '../Config.js';
-import { PACKAGE_ROOT_DIR } from '../../constants.js';
-import ConfigFileNotFoundError from '../errors/ConfigFileNotFoundError.js';
-import InvalidConfigFileFormatError from '../errors/InvalidConfigFileFormatError.js';
-import configFileJsonSchema from './configFileJsonSchema.js';
-import ConfigFile from './ConfigFile.js';
+const fs = require('fs');
 
-export default class ConfigFileJsonRepository {
+const Ajv = require('ajv');
+
+const Config = require('../Config');
+const ConfigFile = require('./ConfigFile');
+
+const { CONFIG_FILE_PATH } = require('../../constants');
+
+const configFileJsonSchema = require('../../../configs/schema/configFileJsonSchema');
+
+const ConfigFileNotFoundError = require('../errors/ConfigFileNotFoundError');
+const InvalidConfigFileFormatError = require('../errors/InvalidConfigFileFormatError');
+
+const packageJson = require('../../../package.json');
+
+class ConfigFileJsonRepository {
   /**
    * @param {migrateConfigFile} migrateConfigFile
-   * @param {HomeDir} homeDir
    */
-  constructor(migrateConfigFile, homeDir) {
+  constructor(migrateConfigFile) {
     this.migrateConfigFile = migrateConfigFile;
     this.ajv = new Ajv();
-    this.configFilePath = homeDir.joinPath('config.json');
   }
 
   /**
    * Load configs from file
    *
-   * @param {Object} [options={}]
-   * @param {boolean} [options.skipValidation=false] - Skip per-config schema validation
-   * @returns {ConfigFile}
+   * @returns {Promise<ConfigFile>}
    */
-  read(options = {}) {
-    const { skipValidation = false } = options;
-    if (!fs.existsSync(this.configFilePath)) {
-      throw new ConfigFileNotFoundError(this.configFilePath);
+  async read() {
+    if (!fs.existsSync(CONFIG_FILE_PATH)) {
+      throw new ConfigFileNotFoundError(CONFIG_FILE_PATH);
     }
 
-    const configFileJSON = fs.readFileSync(this.configFilePath, 'utf8');
+    const configFileJSON = fs.readFileSync(CONFIG_FILE_PATH, 'utf8');
 
     let configFileData;
     try {
       configFileData = JSON.parse(configFileJSON);
     } catch (e) {
-      throw new InvalidConfigFileFormatError(this.configFilePath, e);
+      throw new InvalidConfigFileFormatError(CONFIG_FILE_PATH, e);
     }
-
-    const { version } = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT_DIR, 'package.json'), 'utf8'));
-
-    const originConfigVersion = configFileData.configFormatVersion;
 
     const migratedConfigFileData = this.migrateConfigFile(
       configFileData,
       configFileData.configFormatVersion,
-      version,
+      packageJson.version,
     );
 
     const isValid = this.ajv.validate(configFileJsonSchema, migratedConfigFileData);
@@ -56,32 +53,23 @@ export default class ConfigFileJsonRepository {
     if (!isValid) {
       const error = new Error(this.ajv.errorsText(undefined, { dataVar: 'configFile' }));
 
-      throw new InvalidConfigFileFormatError(this.configFilePath, error);
+      throw new InvalidConfigFileFormatError(CONFIG_FILE_PATH, error);
     }
 
     let configs;
     try {
       configs = Object.entries(migratedConfigFileData.configs)
-        .map(([name, opts]) => new Config(name, opts, skipValidation));
+        .map(([name, options]) => new Config(name, options));
     } catch (e) {
-      throw new InvalidConfigFileFormatError(this.configFilePath, e);
+      throw new InvalidConfigFileFormatError(CONFIG_FILE_PATH, e);
     }
 
-    const configFile = new ConfigFile(
+    return new ConfigFile(
       configs,
-      migratedConfigFileData.configFormatVersion,
-      migratedConfigFileData.projectId,
+      packageJson.version,
       migratedConfigFileData.defaultConfigName,
       migratedConfigFileData.defaultGroupName,
     );
-
-    // Mark configs as changed if they were migrated
-    if (migratedConfigFileData.configFormatVersion !== originConfigVersion) {
-      configFile.markAsChanged();
-      configFile.getAllConfigs().forEach((config) => config.markAsChanged());
-    }
-
-    return configFile;
   }
 
   /**
@@ -93,8 +81,8 @@ export default class ConfigFileJsonRepository {
   write(configFile) {
     const configFileJSON = JSON.stringify(configFile.toObject(), undefined, 2);
 
-    configFile.markAsSaved();
-
-    fs.writeFileSync(this.configFilePath, `${configFileJSON}\n`, 'utf8');
+    fs.writeFileSync(CONFIG_FILE_PATH, configFileJSON, 'utf8');
   }
 }
+
+module.exports = ConfigFileJsonRepository;

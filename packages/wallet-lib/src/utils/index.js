@@ -9,8 +9,8 @@ const classifyAddresses = require('./classifyAddresses');
 const feeCalculation = require('./feeCalculation');
 const coinSelection = require('./coinSelection');
 const fundWallet = require('./fundWallet');
-const dashToDuffs = require('./dashToDuffs');
-const duffsToDash = require('./duffsToDash');
+const gobyteToGobits = require('./gobyteToGobits');
+const gobitsToGoByte = require('./gobitsToGoByte');
 const getBytesOf = require('./getBytesOf');
 const hasMethod = require('./hasMethod');
 const hasProp = require('./hasProp');
@@ -40,8 +40,8 @@ module.exports = {
   feeCalculation,
   coinSelection,
   doubleSha256,
-  dashToDuffs,
-  duffsToDash,
+  gobyteToGobits,
+  gobitsToGoByte,
   fundWallet,
   getBytesOf,
   hasMethod,

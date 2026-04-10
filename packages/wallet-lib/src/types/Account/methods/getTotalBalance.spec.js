@@ -18,13 +18,13 @@ describe('Account - getTotalBalance', function suite() {
     const balance = getConfirmedBalance.call(mockedAccount);
     expect(balance).to.equal(667198249);
   });
-  it('should correctly get the balance dash value instead of duff',  () => {
-    const balanceTotalDash = getTotalBalance.call(mockedAccount, false);
-    const balanceUnconfDash = getUnconfirmedBalance.call(mockedAccount, false);
-    const balanceConfDash = getConfirmedBalance.call(mockedAccount, false);
+  it('should correctly get the balance gobyte value instead of duff',  () => {
+    const balanceTotalGoByte = getTotalBalance.call(mockedAccount, false);
+    const balanceUnconfGoByte = getUnconfirmedBalance.call(mockedAccount, false);
+    const balanceConfGoByte = getConfirmedBalance.call(mockedAccount, false);
 
-    expect(balanceTotalDash).to.equal(6.67198249);
-    expect(balanceUnconfDash).to.equal(0);
-    expect(balanceConfDash).to.equal(6.67198249);
+    expect(balanceTotalGoByte).to.equal(6.67198249);
+    expect(balanceUnconfGoByte).to.equal(0);
+    expect(balanceConfGoByte).to.equal(6.67198249);
   });
 });

@@ -3,11 +3,11 @@ const {
     BroadcastStateTransitionRequest,
     PlatformPromiseClient,
   },
-} = require('@dashevo/dapi-grpc');
+} = require('@gobyteevo/dapi-grpc');
 
-const { DashPlatformProtocol } = require('@dashevo/wasm-dpp');
+const GoBytePlatformProtocol = require('@gobyteevo/dpp');
 
-const getDataContractFixture = require('@dashevo/wasm-dpp/lib/test/fixtures/getDataContractFixture');
+const getDataContractFixture = require('@gobyteevo/dpp/lib/test/fixtures/getDataContractFixture');
 
 const broadcastStateTransitionFactory = require('../../../../../lib/methods/platform/broadcastStateTransition/broadcastStateTransitionFactory');
 const BroadcastStateTransitionResponse = require('../../../../../lib/methods/platform/broadcastStateTransition/BroadcastStateTransitionResponse');
@@ -26,8 +26,9 @@ describe('broadcastStateTransitionFactory', () => {
       request: this.sinon.stub().resolves(response),
     };
 
-    const dataContractFixture = await getDataContractFixture();
-    const dpp = new DashPlatformProtocol(null, 1);
+    const dataContractFixture = getDataContractFixture();
+    const dpp = new GoBytePlatformProtocol();
+    await dpp.initialize();
 
     stateTransitionFixture = dpp.dataContract.createDataContractCreateTransition(
       dataContractFixture,

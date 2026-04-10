@@ -1,16 +1,17 @@
 /**
  * @param {string} seedsString
- * @returns {{host: string, port: string}[]}
+ * @returns {{host: string, httpPort: string, grpcPort: string}[]}
  */
 function parseDAPISeedsString(seedsString) {
   return seedsString
     .split(',')
     .map((seed) => {
-      const [host, port] = seed.split(':');
+      const [host, httpPort, grpcPort] = seed.split(':');
 
       return {
         host,
-        port,
+        httpPort,
+        grpcPort,
       };
     });
 }

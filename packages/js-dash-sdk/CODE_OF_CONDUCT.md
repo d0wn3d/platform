@@ -1,9 +1,9 @@
 Code of Conduct
 ===============
 
-This is an open-source repository that intends to provide valuable features to users and developers.  
-As such, we remember that we were all juniors and therefore we expect all contributors to be welcoming to contributions being made and improvements being proposed. We expect contributors to follow the same rules.  
-This is a virtual workplace, where we interact in ways that contribute to a healthy community, and we will maintain this repository as a harassment-free experience.  
+This is an open-source repository that intends to provide valuable features to users and developers.
+As such, we remember that we were all juniors and therefore we expect all contributors to be welcoming to contributions being made and improvements being proposed. We expect contributors to follow the same rules.
+This is a virtual workplace, where we interact in ways that contribute to a healthy community, and we will maintain this repository as a harassment-free experience.
 
 ## Our Standards
 
@@ -31,7 +31,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [alex@dash.org](mailto:alex@dash.org). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at [alex@gobyte.org](mailto:alex@gobyte.org). All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

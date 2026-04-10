@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const { Transaction, Script, PrivateKey } = require('@dashevo/dashcore-lib');
+const { Transaction, Script, PrivateKey } = require('@gobyteevo/gobytecore-lib');
 
 /**
  *

@@ -1,6 +1,6 @@
 ## Bench Suite
 
-> Dash Platform benchmark tool
+> GoByte Platform benchmark tool
 
 ### Benchmarks
 
@@ -14,7 +14,7 @@ This benchmark publishes a data contract and documents defined in configuration 
 
 ### Function
 
-Function benchmark allow to call a function or functions and collect metrics using [performance tools](https://nodejs.org/docs/latest-v20.x/api/perf_hooks.html).
+Function benchmark allow to call a function or functions and collect metrics using [performance tools](https://nodejs.org/docs/latest-v16.x/api/perf_hooks.html).
 
 ### Running benchmarks
 
@@ -30,8 +30,8 @@ yarn bench
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/dashpay/platform/issues/new/choose) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/gobytepay/platform/issues/new/choose) or submit PRs.
 
 ## License
 
-[MIT](LICENSE) &copy; Dash Core Group, Inc.
+[MIT](LICENSE) &copy; GoByte Core Group, Inc.

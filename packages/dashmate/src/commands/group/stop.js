@@ -1,25 +1,9 @@
-import { Flags } from '@oclif/core';
-import { Listr } from 'listr2';
-import GroupBaseCommand from '../../oclif/command/GroupBaseCommand.js';
-import MuteOneLineError from '../../oclif/errors/MuteOneLineError.js';
+const { Flags } = require('@oclif/core');
+const { Listr } = require('listr2');
+const GroupBaseCommand = require('../../oclif/command/GroupBaseCommand');
+const MuteOneLineError = require('../../oclif/errors/MuteOneLineError');
 
-export default class GroupStopCommand extends GroupBaseCommand {
-  static description = 'Stop group nodes';
-
-  static flags = {
-    ...GroupBaseCommand.flags,
-    force: Flags.boolean({
-      char: 'f',
-      description: 'force stop even if any is running',
-      default: false,
-    }),
-    safe: Flags.boolean({
-      char: 's',
-      description: 'wait for dkg before stop',
-      default: false,
-    }),
-  };
-
+class GroupStopCommand extends GroupBaseCommand {
   /**
    * @param {Object} args
    * @param {Object} flags
@@ -32,7 +16,6 @@ export default class GroupStopCommand extends GroupBaseCommand {
     args,
     {
       force: isForce,
-      safe: isSafe,
       verbose: isVerbose,
     },
     dockerCompose,
@@ -69,10 +52,22 @@ export default class GroupStopCommand extends GroupBaseCommand {
       await tasks.run({
         isVerbose,
         isForce,
-        isSafe,
       });
     } catch (e) {
       throw new MuteOneLineError(e);
     }
   }
 }
+
+GroupStopCommand.description = 'Stop group nodes';
+
+GroupStopCommand.flags = {
+  ...GroupBaseCommand.flags,
+  force: Flags.boolean({
+    char: 'f',
+    description: 'force stop even if any is running',
+    default: false,
+  }),
+};
+
+module.exports = GroupStopCommand;

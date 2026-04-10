@@ -1,4 +1,4 @@
-const { PrivateKey, Networks } = require('@dashevo/dashcore-lib');
+const { PrivateKey, Networks } = require('@gobyteevo/gobytecore-lib');
 
 const EventEmitter = require('events');
 const _ = require('lodash');
@@ -174,22 +174,19 @@ class Wallet extends EventEmitter {
         throw new Error('Please use Wallet\'s "network" option');
       }
 
-      // Implement default transport if no transport argument provided
-      if (typeof opts.transport === 'undefined') {
+      if (!opts.transport) {
         // eslint-disable-next-line no-param-reassign
         opts.transport = {};
       }
 
-      if (opts.transport) {
-        // Assign networkName to the transport instead of this.network,
-        // because it needs to distinguish between testnet and regtest/devnet,
-        // and Dashcore.Network aliases regtest/devnet to testnet
+      // Assign networkName to the transport instead of this.network,
+      // because it needs to distinguish between testnet and regtest/devnet,
+      // and GoBytecore.Network aliases regtest/devnet to testnet
 
-        // eslint-disable-next-line no-param-reassign
-        opts.transport.network = networkName;
+      // eslint-disable-next-line no-param-reassign
+      opts.transport.network = networkName;
 
-        this.transport = createTransportFromOptions(opts.transport);
-      }
+      this.transport = createTransportFromOptions(opts.transport);
     }
 
     this.accounts = [];

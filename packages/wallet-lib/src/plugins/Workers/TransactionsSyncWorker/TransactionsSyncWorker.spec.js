@@ -1,10 +1,10 @@
 const { expect } = require('chai');
 const EventEmitter = require('events');
-const { Transaction } = require('@dashevo/dashcore-lib');
+const { Transaction } = require('@gobyteevo/gobytecore-lib');
 const TransactionsSyncWorker = require('./TransactionsSyncWorker');
 const TransactionsReader = require('./TransactionsReader');
 const { waitOneTick } = require('../../../test/utils');
-const { mockMerkleBlock } = require('../../../test/mocks/dashcore/block');
+const { mockMerkleBlock } = require('../../../test/mocks/gobytecore/block');
 const EVENTS = require('../../../EVENTS');
 const logger = require('../../../logger');
 
@@ -878,7 +878,7 @@ describe('TransactionsSyncWorker', () => {
       chainStore = storage.getDefaultChainStore();
     });
 
-    it('should not process same merkle block two times', function it() {
+    it('should not process same merkle block two times', function () {
       const merkleBlock = mockMerkleBlock([]);
       const merkleBlockHeight = 500;
 

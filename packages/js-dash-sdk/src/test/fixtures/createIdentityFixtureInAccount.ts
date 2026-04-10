@@ -1,41 +1,37 @@
-import loadWasmDpp, { IdentityPublicKey } from '@dashevo/wasm-dpp';
+import IdentityPublicKey from "@gobyteevo/dpp/lib/identity/IdentityPublicKey";
+// @ts-ignore
+const getIdentityFixture = require('@gobyteevo/dpp/lib/test/fixtures/getIdentityFixture');
 
-const getIdentityFixture = require('@dashevo/wasm-dpp/lib/test/fixtures/getIdentityFixture');
+export function createIdentityFixtureInAccount(account) {
+    const identityFixture = getIdentityFixture();
+    const identityFixtureIndex = 0;
+    const { privateKey: identityMasterPrivateKey } = account.identities.getIdentityHDKeyByIndex(identityFixtureIndex, 0);
+    const { privateKey: identitySecondPrivateKey } = account.identities.getIdentityHDKeyByIndex(identityFixtureIndex, 1);
 
-export async function createIdentityFixtureInAccount(account) {
-  await loadWasmDpp();
+    identityFixture.publicKeys[0] = new IdentityPublicKey({
+        id: 0,
+        type: IdentityPublicKey.TYPES.ECDSA_SECP256K1,
+        data: identityMasterPrivateKey.toPublicKey().toBuffer(),
+        purpose: IdentityPublicKey.PURPOSES.AUTHENTICATION,
+        securityLevel: IdentityPublicKey.SECURITY_LEVELS.MASTER,
+        readOnly: false,
+    });
 
-  const identityFixture = await getIdentityFixture();
-  const identityFixtureIndex = 0;
-  const { privateKey: identityMasterPrivateKey } = account
-    .identities.getIdentityHDKeyByIndex(identityFixtureIndex, 0);
-  const { privateKey: identitySecondPrivateKey } = account
-    .identities.getIdentityHDKeyByIndex(identityFixtureIndex, 1);
-  const { privateKey: identityThirdPrivateKey } = account
-    .identities.getIdentityHDKeyByIndex(identityFixtureIndex, 2);
+    identityFixture.publicKeys[1] = new IdentityPublicKey({
+      id: 1,
+      type: IdentityPublicKey.TYPES.ECDSA_SECP256K1,
+      data: identitySecondPrivateKey.toPublicKey().toBuffer(),
+      purpose: IdentityPublicKey.PURPOSES.AUTHENTICATION,
+      securityLevel: IdentityPublicKey.SECURITY_LEVELS.HIGH,
+      readOnly: false,
+    });
 
-  const publicKeyOne = new IdentityPublicKey(1);
-  publicKeyOne.setData(identityMasterPrivateKey.toPublicKey().toBuffer());
-  publicKeyOne.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.MASTER);
-
-  const publicKeyTwo = new IdentityPublicKey(1);
-  publicKeyTwo.setId(1);
-  publicKeyTwo.setData(identitySecondPrivateKey.toPublicKey().toBuffer());
-  publicKeyTwo.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.HIGH);
-
-  const publicKeyThree = new IdentityPublicKey(1);
-  publicKeyThree.setId(2);
-  publicKeyThree.setData(identityThirdPrivateKey.toPublicKey().toBuffer());
-  publicKeyThree.setSecurityLevel(IdentityPublicKey.SECURITY_LEVELS.CRITICAL);
-
-  identityFixture.setPublicKeys([publicKeyOne, publicKeyTwo, publicKeyThree]);
-
-  account.storage
-    .getWalletStore(account.walletId)
-    .insertIdentityIdAtIndex(
-      identityFixture.getId().toString(),
-      identityFixtureIndex,
+    account.storage
+      .getWalletStore(account.walletId)
+      .insertIdentityIdAtIndex(
+        identityFixture.getId().toString(),
+        identityFixtureIndex,
     );
 
-  return identityFixture;
+    return identityFixture;
 }

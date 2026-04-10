@@ -5,7 +5,7 @@ export declare interface WalletStoreState {
 }
 
 type walletId = string;
-type ExportedState = any;
+type exportedState = any;
 
 export declare class WalletStore {
   constructor(walletId: walletId);
@@ -14,11 +14,13 @@ export declare class WalletStore {
   state: WalletStoreState;
 
   createPathState(path: string): void;
-  exportState(): ExportedState;
+  exportState(): exportedState;
   getIdentityIdByIndex(identityIndex: number): string;
   getIndexedIdentityIds(identityIndex: number): Array<string>;
   getPathState(path: string): any;
 
-  importState(exportedState: ExportedState): void;
+  importState(exportedState): void;
   insertIdentityIdAtIndex(identityId: string, identityIndex: number): void;
 }
+
+

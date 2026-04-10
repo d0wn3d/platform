@@ -12,7 +12,7 @@ class DocumentsBenchmark extends AbstractBenchmark {
 
   /**
    * @param {Context} context
-   * @param {Client} context.dash
+   * @param {Client} context.gobyte
    * @param {Identity} context.identity
    * @returns {Mocha.Suite}
    */
@@ -26,7 +26,7 @@ class DocumentsBenchmark extends AbstractBenchmark {
       : this.config.documentTypes;
 
     suite.beforeAll('Publish Data Contract', async () => {
-      const dataContract = await context.dash.platform.contracts.create(
+      const dataContract = await context.gobyte.platform.contracts.create(
         documentTypes,
         context.identity,
       );
@@ -39,12 +39,12 @@ class DocumentsBenchmark extends AbstractBenchmark {
         console.dir(dataContract.toJSON(), { depth: Infinity });
       }
 
-      await context.dash.platform.contracts.publish(
+      await context.gobyte.platform.contracts.publish(
         dataContract,
         context.identity,
       );
 
-      context.dash.getApps().set(this.config.title, {
+      context.gobyte.getApps().set(this.config.title, {
         contractId: dataContract.getId(),
         contract: dataContract,
       });
@@ -62,7 +62,7 @@ class DocumentsBenchmark extends AbstractBenchmark {
         suite.addTest(new Test(`Create document ${documentType}`, async () => {
           const documentProperties = await documentDataFunction(i, documentType);
 
-          const document = await context.dash.platform.documents.create(
+          const document = await context.gobyte.platform.documents.create(
             `${this.config.title}.${documentType}`,
             context.identity,
             documentProperties,
@@ -73,7 +73,7 @@ class DocumentsBenchmark extends AbstractBenchmark {
             console.dir(document.toJSON(), { depth: Infinity });
           }
 
-          const stateTransition = await context.dash.platform.documents.broadcast({
+          const stateTransition = await context.gobyte.platform.documents.broadcast({
             create: [document],
           }, context.identity);
 

@@ -1,4 +1,4 @@
-export default class AbstractError extends Error {
+class AbstractError extends Error {
   /**
    * @param {string} message
    */
@@ -13,3 +13,5 @@ export default class AbstractError extends Error {
     }
   }
 }
+
+module.exports = AbstractError;

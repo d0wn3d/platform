@@ -1,4 +1,4 @@
-import RpcClient from '@dashevo/dashd-rpc/promise.js';
+const RpcClient = require('@gobyteevo/gobyted-rpc/promise');
 
 /**
  * Create Core JSON RPC Client
@@ -6,17 +6,17 @@ import RpcClient from '@dashevo/dashd-rpc/promise.js';
  * @typedef createRpcClient
  * @param {Object} [config]
  * @param {string} [config.protocol=http]
- * @param {string} [config.user=dashrpc]
+ * @param {string} [config.user=gobyterpc]
  * @param {string} [config.pass=password]
  * @param {string} [config.host=127.0.0.1]
  * @param {number} [config.port=20002]
  * @return {RpcClient|PromisifyModule}
  */
-export default function createRpcClient(config = {}) {
+function createRpcClient(config = {}) {
   // eslint-disable-next-line no-param-reassign
   config = {
     protocol: 'http',
-    user: 'dashrpc',
+    user: 'gobyterpc',
     pass: 'password',
     host: '127.0.0.1',
     port: 20002,
@@ -25,3 +25,5 @@ export default function createRpcClient(config = {}) {
 
   return new RpcClient(config);
 }
+
+module.exports = createRpcClient;

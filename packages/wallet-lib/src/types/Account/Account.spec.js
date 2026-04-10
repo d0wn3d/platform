@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 const knifeMnemonic = require('../../../fixtures/knifeeasily');
 const fluidMnemonic = require('../../../fixtures/fluidDepth');
 const cR4t6ePrivateKey = require('../../../fixtures/cR4t6e_pk');
@@ -11,7 +11,7 @@ const Storage = require('../Storage/Storage');
 const {mock} = require("sinon");
 const KeyChainStore = require("../KeyChainStore/KeyChainStore");
 const DerivableKeyChain = require("../DerivableKeyChain/DerivableKeyChain");
-const blockHeader = new Dashcore.BlockHeader.fromObject({
+const blockHeader = new GoBytecore.BlockHeader.fromObject({
   hash: '00000ac3a0c9df709260e41290d6902e5a4a073099f11fe8c1ce80aadc4bb331',
   version: 2,
   prevHash: '00000ce430de949c85a145b02e33ebbaed3772dc8f3d668f66edc6852c24d002',
@@ -42,15 +42,8 @@ describe('Account - class', function suite() {
       this.walletId = '1234567891';
       this.walletType =  WALLET_TYPES.HDWALLET;
       this.accounts = [];
-      this.network = Dashcore.Networks.testnet;
+      this.network = GoBytecore.Networks.testnet;
       this.storage = new Storage();
-      this.transport = {
-        client: {
-          blockHeadersProvider: {
-            initializeChainWith: () => {}
-          }
-        }
-      }
     })());
     mocks.wallet.storage.application.network = mocks.wallet.network;
     mocks.wallet.storage.currentNetwork = mocks.wallet.network.toString()

@@ -1,4 +1,4 @@
-const getConsensusParamsFactory = require('../../../../lib/externalApis/tenderdash/getConsensusParamsFactory');
+const getConsensusParamsFactory = require('../../../../lib/externalApis/tendergobyte/getConsensusParamsFactory');
 const RPCError = require('../../../../lib/rpcServer/RPCError');
 
 describe('getConsensusParamsFactory', () => {

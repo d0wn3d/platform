@@ -1,7 +1,7 @@
 const EventEmitter = require('events');
 const crypto = require('crypto');
 
-const BlockchainListener = require('../../../../lib/externalApis/tenderdash/BlockchainListener');
+const BlockchainListener = require('../../../../lib/externalApis/tendergobyte/BlockchainListener');
 
 describe('BlockchainListener', () => {
   let sinon;
@@ -15,8 +15,8 @@ describe('BlockchainListener', () => {
     ({ sinon } = this);
     wsClientMock = new EventEmitter();
     wsClientMock.subscribe = sinon.stub();
-
     blockchainListener = new BlockchainListener(wsClientMock);
+    blockchainListener.start();
 
     sinon.spy(blockchainListener, 'on');
     sinon.spy(blockchainListener, 'off');
@@ -84,11 +84,7 @@ describe('BlockchainListener', () => {
   });
 
   describe('#start', () => {
-    it('should subscribe to transaction events from WS client if it is connected', () => {
-      wsClientMock.isConnected = true;
-
-      blockchainListener.start();
-
+    it('should subscribe to transaction events from WS client', () => {
       expect(wsClientMock.subscribe).to.be.calledTwice();
       expect(wsClientMock.subscribe.firstCall).to.be.calledWithExactly(
         BlockchainListener.TX_QUERY,
@@ -99,8 +95,6 @@ describe('BlockchainListener', () => {
     });
 
     it('should emit block when new block is arrived', (done) => {
-      blockchainListener.start();
-
       blockchainListener.on(BlockchainListener.EVENTS.NEW_BLOCK, (message) => {
         expect(message).to.be.deep.equal(blockMessageMock);
 
@@ -111,8 +105,6 @@ describe('BlockchainListener', () => {
     });
 
     it('should emit transaction when transaction is arrived', (done) => {
-      blockchainListener.start();
-
       const topic = BlockchainListener.getTransactionEventName(transactionHash);
 
       blockchainListener.on(topic, (message) => {

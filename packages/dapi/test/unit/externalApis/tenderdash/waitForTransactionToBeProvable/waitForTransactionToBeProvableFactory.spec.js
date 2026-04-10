@@ -1,7 +1,7 @@
-const waitForTransactionToBeProvableFactory = require('../../../../../lib/externalApis/tenderdash/waitForTransactionToBeProvable/waitForTransactionToBeProvableFactory');
+const waitForTransactionToBeProvableFactory = require('../../../../../lib/externalApis/tendergobyte/waitForTransactionToBeProvable/waitForTransactionToBeProvableFactory');
 
-const TransactionOkResult = require('../../../../../lib/externalApis/tenderdash/waitForTransactionToBeProvable/transactionResult/TransactionOkResult');
-const TransactionErrorResult = require('../../../../../lib/externalApis/tenderdash/waitForTransactionToBeProvable/transactionResult/TransactionErrorResult');
+const TransactionOkResult = require('../../../../../lib/externalApis/tendergobyte/waitForTransactionToBeProvable/transactionResult/TransactionOkResult');
+const TransactionErrorResult = require('../../../../../lib/externalApis/tendergobyte/waitForTransactionToBeProvable/transactionResult/TransactionErrorResult');
 const TransactionWaitPeriodExceededError = require('../../../../../lib/errors/TransactionWaitPeriodExceededError');
 
 describe('waitForTransactionToBeProvableFactory', () => {
@@ -65,7 +65,7 @@ describe('waitForTransactionToBeProvableFactory', () => {
       hashString,
     );
 
-    expect(waitForTransactionResultMock).to.be.calledOnceWith(
+    expect(waitForTransactionResultMock).to.be.calledOnceWithExactly(
       blockchainListenerMock,
       hashString,
     );
@@ -90,7 +90,7 @@ describe('waitForTransactionToBeProvableFactory', () => {
       hashString,
     );
 
-    expect(waitForTransactionResultMock).to.be.calledOnceWith(
+    expect(waitForTransactionResultMock).to.be.calledOnceWithExactly(
       blockchainListenerMock,
       hashString,
     );
@@ -115,7 +115,7 @@ describe('waitForTransactionToBeProvableFactory', () => {
       hashString,
     );
 
-    expect(waitForTransactionResultMock).to.be.calledOnceWith(
+    expect(waitForTransactionResultMock).to.be.calledOnceWithExactly(
       blockchainListenerMock,
       hashString,
     );
@@ -140,7 +140,7 @@ describe('waitForTransactionToBeProvableFactory', () => {
       hashString,
     );
 
-    expect(waitForTransactionResultMock).to.be.calledOnceWith(
+    expect(waitForTransactionResultMock).to.be.calledOnceWithExactly(
       blockchainListenerMock,
       hashString,
     );
@@ -172,7 +172,7 @@ describe('waitForTransactionToBeProvableFactory', () => {
         hashString,
       );
 
-      expect(waitForTransactionResultMock).to.be.calledOnceWith(
+      expect(waitForTransactionResultMock).to.be.calledOnceWithExactly(
         blockchainListenerMock,
         hashString,
       );

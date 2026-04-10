@@ -1,22 +1,22 @@
 const path = require('path');
-const webpackBaseConfig = require('./webpack.base.config');
+const webpackBaseConfig = require("./webpack.base.config");
 
-const webConfig = {
+const webConfig =  {
   ...webpackBaseConfig,
-  entry: './build/index.js',
+  entry: './build/src/index.js',
   devtool: 'source-map',
   mode: 'production',
   target: 'web',
   output: {
     path: path.resolve(__dirname, 'dist'),
     library: {
-      name: 'Dash',
-      type: 'umd',
+      name: 'GoByte',
+      type: 'umd'
     },
-    filename: 'dash.min.js',
+    filename: 'gobyte.min.js',
     // fixes ReferenceError: window is not defined
-    globalObject: "(typeof self !== 'undefined' ? self : this)",
+    globalObject: "(typeof self !== 'undefined' ? self : this)"
   },
-};
+}
 
 module.exports = [webConfig];

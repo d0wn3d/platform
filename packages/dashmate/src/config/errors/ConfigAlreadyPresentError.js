@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class ConfigAlreadyPresentError extends AbstractError {
+class ConfigAlreadyPresentError extends AbstractError {
   /**
    * @param {string} configName
    */
@@ -17,3 +17,5 @@ export default class ConfigAlreadyPresentError extends AbstractError {
     return this.configName;
   }
 }
+
+module.exports = ConfigAlreadyPresentError;

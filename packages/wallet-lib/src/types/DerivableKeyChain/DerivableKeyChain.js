@@ -1,5 +1,5 @@
-const { Networks, HDPrivateKey, HDPublicKey } = require('@dashevo/dashcore-lib');
-const { PrivateKey, PublicKey } = require('@dashevo/dashcore-lib');
+const { Networks, HDPrivateKey, HDPublicKey } = require('@gobyteevo/gobytecore-lib');
+const { PrivateKey, PublicKey } = require('@gobyteevo/gobytecore-lib');
 const { doubleSha256 } = require('../../utils/crypto');
 const { mnemonicToHDPrivateKey } = require('../../utils/mnemonic');
 

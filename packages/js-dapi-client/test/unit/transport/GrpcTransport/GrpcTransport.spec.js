@@ -1,6 +1,6 @@
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
 
-const GrpcError = require('@dashevo/grpc-common/lib/server/error/GrpcError');
+const GrpcError = require('@gobyteevo/grpc-common/lib/server/error/GrpcError');
 const GrpcTransport = require('../../../../lib/transport/GrpcTransport/GrpcTransport');
 const DAPIAddress = require('../../../../lib/dapiAddressProvider/DAPIAddress');
 
@@ -31,9 +31,6 @@ describe('GrpcTransport', () => {
 
     globalOptions = {
       retries: 0,
-      loggerOptions: {
-        identifier: '',
-      },
     };
 
     createDAPIAddressProviderFromOptionsMock = this.sinon.stub().returns(null);
@@ -41,7 +38,6 @@ describe('GrpcTransport', () => {
     grpcTransport = new GrpcTransport(
       createDAPIAddressProviderFromOptionsMock,
       dapiAddressProviderMock,
-      null,
       globalOptions,
     );
 
@@ -77,9 +73,6 @@ describe('GrpcTransport', () => {
 
       globalOptions = {
         retries: 1,
-        loggerOptions: {
-          identifier: '',
-        },
       };
 
       createGrpcTransportErrorMock = this.sinon.stub();
@@ -139,9 +132,11 @@ describe('GrpcTransport', () => {
           ...options,
         });
         expect(clientClassMock).to.be.calledOnceWithExactly(url);
-        expect(requestFunc).to.be.calledOnceWithExactly(requestMessage, {}, {
-          deadline,
-        });
+        expect(requestFunc).to.be.calledOnceWithExactly(
+          requestMessage, {}, {
+            deadline,
+          },
+        );
         expect(grpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
       });
 
@@ -370,7 +365,7 @@ describe('GrpcTransport', () => {
 
         expect(receivedData).to.deep.equal(data);
         expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly(options);
-        expect(clientClassMock).to.be.calledOnceWithExactly(`${dapiAddress.getProtocol()}://${host}:${dapiAddress.getPort()}`);
+        expect(clientClassMock).to.be.calledOnceWithExactly(`http://${host}:${dapiAddress.getHttpPort()}`);
         expect(requestFunc).to.be.calledOnceWithExactly(requestMessage, {}, {});
         expect(grpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
       });
@@ -378,7 +373,7 @@ describe('GrpcTransport', () => {
       it('should make a https request in web environment', async () => {
         dapiAddress = new DAPIAddress({
           host,
-          port: 443,
+          httpPort: 443,
         });
 
         dapiAddressProviderMock.getLiveAddress.resolves(dapiAddress);
@@ -399,7 +394,7 @@ describe('GrpcTransport', () => {
 
         expect(receivedData).to.deep.equal(data);
         expect(createDAPIAddressProviderFromOptionsMock).to.be.calledOnceWithExactly(options);
-        expect(clientClassMock).to.be.calledOnceWithExactly(`${DAPIAddress.DEFAULT_PROTOCOL}://${host}:${dapiAddress.getPort()}`);
+        expect(clientClassMock).to.be.calledOnceWithExactly(`https://${host}:${dapiAddress.getHttpPort()}`);
         expect(requestFunc).to.be.calledOnceWithExactly(requestMessage, {}, {});
         expect(grpcTransport.lastUsedAddress).to.deep.equal(dapiAddress);
       });

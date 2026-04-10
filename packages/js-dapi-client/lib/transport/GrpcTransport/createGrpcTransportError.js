@@ -1,12 +1,9 @@
 const cbor = require('cbor');
 
-const GrpcErrorCodes = require('@dashevo/grpc-common/lib/server/error/GrpcErrorCodes');
-const { parseMetadata } = require('@dashevo/dapi-grpc');
+const createConsensusError = require('@gobyteevo/dpp/lib/errors/consensus/createConsensusError');
+const GrpcErrorCodes = require('@gobyteevo/grpc-common/lib/server/error/GrpcErrorCodes');
+const { parseMetadata } = require('@gobyteevo/dapi-grpc');
 
-const {
-  deserializeConsensusError,
-} = require('@dashevo/wasm-dpp');
-const { default: loadWasmDpp } = require('@dashevo/wasm-dpp');
 const NotFoundError = require('./errors/NotFoundError');
 const TimeoutError = require('./errors/TimeoutError');
 const ResponseError = require('../errors/response/ResponseError');
@@ -46,9 +43,7 @@ const errorClasses = {
  * @param {DAPIAddress} dapiAddress
  * @returns {ResponseError}
  */
-async function createGrpcTransportError(grpcError, dapiAddress) {
-  await loadWasmDpp();
-
+function createGrpcTransportError(grpcError, dapiAddress) {
   // Extract error code and data
   let data = {};
   let { code } = grpcError;
@@ -118,16 +113,10 @@ async function createGrpcTransportError(grpcError, dapiAddress) {
   }
 
   // DPP consensus errors
-  if (code >= 10000 && code < 50000) {
-    const consensusErrorString = metadata['dash-serialized-consensus-error-bin'];
-    if (!consensusErrorString) {
-      throw new Error(`Can't deserialize consensus error ${code}: serialized data is missing`);
-    }
+  if (code >= 1000 && code < 5000) {
+    const consensusError = createConsensusError(code, data.arguments || []);
 
-    const consensusErrorBytes = Buffer.from(consensusErrorString, 'base64');
-    const consensusError = deserializeConsensusError(consensusErrorBytes);
-
-    delete data.serializedError;
+    delete data.arguments;
 
     return new InvalidRequestDPPError(consensusError, data, dapiAddress);
   }

@@ -1,6 +1,6 @@
-import AbstractError from '../../errors/AbstractError.js';
+const AbstractError = require('../../errors/AbstractError');
 
-export default class OptionIsNotSetError extends AbstractError {
+class OptionIsNotSetError extends AbstractError {
   /**
    * @param {Config} config
    * @param {string} path
@@ -33,3 +33,5 @@ export default class OptionIsNotSetError extends AbstractError {
     return this.errors;
   }
 }
+
+module.exports = OptionIsNotSetError;

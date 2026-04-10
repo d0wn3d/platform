@@ -7,7 +7,7 @@ const sinonChai = require('sinon-chai');
 const dirtyChai = require('dirty-chai');
 const chaiAsPromised = require('chai-as-promised');
 
-const DashCoreOptions = require('@dashevo/dp-services-ctl/lib/services/dashCore/DashCoreOptions');
+const GoByteCoreOptions = require('@gobyteevo/dp-services-ctl/lib/services/gobyteCore/GoByteCoreOptions');
 
 use(sinonChai);
 use(chaiAsPromised);
@@ -19,8 +19,6 @@ const dotenvConfig = dotenvSafe.config({
   path: path.resolve(__dirname, '..', '..', '.env'),
 });
 dotenvExpand(dotenvConfig);
-
-process.env.LOG_LEVEL = 'silent';
 
 const rootPath = process.cwd();
 
@@ -45,25 +43,23 @@ if (process.env.SERVICE_IMAGE_DAPI) {
 }
 
 if (process.env.SERVICE_IMAGE_CORE) {
-  DashCoreOptions.setDefaultCustomOptions({
+  GoByteCoreOptions.setDefaultCustomOptions({
     container: {
       image: process.env.SERVICE_IMAGE_CORE,
     },
   });
 }
 
-exports.mochaHooks = {
-  beforeEach() {
-    if (!this.sinon) {
-      this.sinon = sinon.createSandbox();
-    } else {
-      this.sinon.restore();
-    }
-  },
-
-  afterEach() {
+beforeEach(function beforeEach() {
+  if (!this.sinon) {
+    this.sinon = sinon.createSandbox();
+  } else {
     this.sinon.restore();
-  },
-};
+  }
+});
+
+afterEach(function afterEach() {
+  this.sinon.restore();
+});
 
 global.expect = expect;

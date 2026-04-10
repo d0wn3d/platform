@@ -1,5 +1,5 @@
-const Dashcore = require('@dashevo/dashcore-lib');
+const GoBytecore = require('@gobyteevo/gobytecore-lib');
 
 module.exports = function getNetwork(network) {
-  return Dashcore.Networks[network].toString() || Dashcore.Networks.testnet.toString();
+  return GoBytecore.Networks[network].toString() || GoBytecore.Networks.testnet.toString();
 };

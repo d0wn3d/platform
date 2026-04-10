@@ -5,7 +5,7 @@
  * @param {CoreService} coreService
  * @return {Promise<{privateKey: *, address: *}>}
  */
-export default async function createNewAddress(coreService) {
+async function createNewAddress(coreService) {
   const { result: address } = await coreService.getRpcClient().getNewAddress({ wallet: 'main' });
   const { result: privateKey } = await coreService.getRpcClient().dumpPrivKey(address, { wallet: 'main' });
 
@@ -14,3 +14,5 @@ export default async function createNewAddress(coreService) {
     privateKey,
   };
 }
+
+module.exports = createNewAddress;

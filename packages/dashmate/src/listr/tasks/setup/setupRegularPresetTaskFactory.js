@@ -1,43 +1,32 @@
-import { Listr } from 'listr2';
+const { Listr } = require('listr2');
 
-import chalk from 'chalk';
+const publicIp = require('public-ip');
 
-import {
+const BlsSignatures = require('bls-signatures');
+
+const { PrivateKey } = require('@gobyteevo/gobytecore-lib');
+
+const {
+  NODE_TYPES,
   NODE_TYPE_MASTERNODE,
-  NODE_TYPE_FULLNODE,
-} from '../../../constants.js';
-
-import {
-  NODE_TYPE_NAMES,
-  getNodeTypeByName,
-  getNodeTypeNameByType,
-  isNodeTypeNameHighPerformance,
-} from './nodeTypes.js';
-import generateRandomString from '../../../util/generateRandomString.js';
+  PRESET_MAINNET,
+} = require('../../../constants');
 
 /**
  * @param {ConfigFile} configFile
  * @param {generateBlsKeys} generateBlsKeys
+ * @param {tendergobyteInitTask} tendergobyteInitTask
  * @param {registerMasternodeTask} registerMasternodeTask
- * @param {obtainZeroSSLCertificateTask} obtainZeroSSLCertificateTask
- * @param {registerMasternodeGuideTask} registerMasternodeGuideTask
- * @param {configureNodeTask} configureNodeTask
- * @param {configureSSLCertificateTask} configureSSLCertificateTask
- * @param {DefaultConfigs} defaultConfigs
- * @param {verifySystemRequirementsTask} verifySystemRequirementsTask
- * @param {importCoreDataTask} importCoreDataTask
+ * @param {renderServiceTemplates} renderServiceTemplates
+ * @param {writeServiceConfigs} writeServiceConfigs
  */
-export default function setupRegularPresetTaskFactory(
+function setupRegularPresetTaskFactory(
   configFile,
   generateBlsKeys,
+  tendergobyteInitTask,
   registerMasternodeTask,
-  obtainZeroSSLCertificateTask,
-  registerMasternodeGuideTask,
-  configureNodeTask,
-  configureSSLCertificateTask,
-  defaultConfigs,
-  importCoreDataTask,
-  verifySystemRequirementsTask,
+  renderServiceTemplates,
+  writeServiceConfigs,
 ) {
   /**
    * @typedef {setupRegularPresetTask}
@@ -46,137 +35,121 @@ export default function setupRegularPresetTaskFactory(
   function setupRegularPresetTask() {
     return new Listr([
       {
-        title: 'Node type',
+        task: (ctx) => {
+          ctx.config = configFile.getConfig(ctx.preset);
+        },
+      },
+      {
+        title: 'Set node type',
         task: async (ctx, task) => {
-          if (!ctx.nodeType) {
-            ctx.nodeTypeName = await task.prompt([
+          if (ctx.nodeType === undefined) {
+            ctx.nodeType = await task.prompt([
               {
                 type: 'select',
-                // Keep this order, because each item references the text in the previous item
-                header: `  The Dash network consists of several different node types:
-      Fullnode             - Host the full Dash blockchain (no collateral)
-      Masternode           - Fullnode features, plus Core services such as ChainLocks
-                            and InstantSend (1000 DASH collateral)
-      Evolution fullnode   - Fullnode features, plus host a full copy of the Platform
-                            blockchain (no collateral)
-      Evolution masternode - Masternode features, plus Platform services such as DAPI
-                            and Drive (4000 DASH collateral)\n`,
                 message: 'Select node type',
-                choices: [
-                  { name: NODE_TYPE_NAMES.FULLNODE },
-                  { name: NODE_TYPE_NAMES.MASTERNODE, hint: '1000 DASH collateral' },
-                  { name: NODE_TYPE_NAMES.HP_FULLNODE },
-                  { name: NODE_TYPE_NAMES.HP_MASTERNODE, hint: '4000 DASH collateral' },
-                ],
-                initial: NODE_TYPE_NAMES.MASTERNODE,
+                choices: NODE_TYPES,
+                initial: NODE_TYPE_MASTERNODE,
               },
             ]);
-
-            ctx.nodeType = getNodeTypeByName(ctx.nodeTypeName);
-            ctx.isHP = isNodeTypeNameHighPerformance(ctx.nodeTypeName);
-          } else {
-            ctx.nodeTypeName = getNodeTypeNameByType(ctx.nodeType);
           }
 
-          ctx.config = defaultConfigs.get(ctx.preset);
-
-          ctx.config.set('platform.enable', ctx.isHP);
           ctx.config.set('core.masternode.enable', ctx.nodeType === NODE_TYPE_MASTERNODE);
 
-          if (ctx.config.get('core.masternode.enable')) {
-            ctx.config.set('platform.drive.tenderdash.mode', 'validator');
-          } else {
-            ctx.config.set('platform.drive.tenderdash.mode', 'full');
+          // eslint-disable-next-line no-param-reassign
+          task.output = `Selected ${ctx.nodeType} type\n`;
+        },
+        options: { persistentOutput: true },
+      },
+      {
+        title: 'Configure external IP address',
+        task: async (ctx, task) => {
+          if (ctx.externalIp === undefined) {
+            ctx.externalIp = await task.prompt([
+              {
+                type: 'input',
+                message: 'Enter node public IP (Enter to accept detected IP)',
+                initial: () => publicIp.v4(),
+              },
+            ]);
           }
 
-          Object.values(ctx.config.get('core.rpc.users')).forEach((options) => {
-            // eslint-disable-next-line no-param-reassign
-            options.password = generateRandomString(12);
-          });
+          ctx.config.set('externalIp', ctx.externalIp);
 
           // eslint-disable-next-line no-param-reassign
-          task.output = ctx.nodeTypeName;
+          task.output = `${ctx.externalIp} is set\n`;
         },
-        options: {
-          persistentOutput: true,
-        },
+        options: { persistentOutput: true },
       },
       {
-        task: () => verifySystemRequirementsTask(),
-      },
-      {
+        title: 'Set masternode operator private key',
         enabled: (ctx) => ctx.nodeType === NODE_TYPE_MASTERNODE,
         task: async (ctx, task) => {
-          let header;
-          if (ctx.isHP) {
-            header = `  If your Evo masternode is already registered, we will import your masternode
-  operator and platform node keys to configure an Evo masternode. Please make
-  sure your IP address has not changed, otherwise you will need to create a
-  provider update service transaction.\n
-  If you are registering a new Evo masternode, dashmate will provide more
-  information and help you to generate the necessary keys.\n`;
-          } else {
-            header = `  If your masternode is already registered, we will import your masternode
-  operator key to configure a masternode. Please make sure your IP address has
-  not changed, otherwise you will need to create a provider update service
-  transaction.\n
-  If you are registering a new masternode, dashmate will provide more
-  information and help you to generate the necessary keys.\n`;
+          if (ctx.operatorBlsPrivateKey === undefined) {
+            const { privateKey: generatedPrivateKeyHex } = await generateBlsKeys();
+
+            ctx.operatorBlsPrivateKey = await task.prompt([
+              {
+                type: 'input',
+                message: 'Enter operator BLS private key (Enter to accept generated key)',
+                initial: generatedPrivateKeyHex,
+              },
+            ]);
           }
 
-          ctx.isMasternodeRegistered = await task.prompt({
-            type: 'toggle',
-            header,
-            message: 'Is your masternode already registered?',
-            enabled: 'Yes',
-            disabled: 'No',
-          });
-        },
-      },
-      {
-        enabled: (ctx) => !ctx.isMasternodeRegistered && ctx.nodeType === NODE_TYPE_MASTERNODE,
-        task: () => registerMasternodeGuideTask(),
-      },
-      {
-        enabled: (ctx) => ctx.isMasternodeRegistered,
-        task: () => importCoreDataTask(),
-      },
-      {
-        enabled: (ctx) => ctx.isMasternodeRegistered || ctx.nodeType === NODE_TYPE_FULLNODE,
-        task: () => configureNodeTask(),
-      },
-      {
-        enabled: (ctx) => ctx.config && ctx.config.get('platform.enable'),
-        task: () => configureSSLCertificateTask(),
-      },
-      {
-        task: (ctx, task) => {
-          configFile.setConfig(ctx.config);
-          configFile.setDefaultConfigName(ctx.preset);
+          const operatorBlsPrivateKeyBuffer = Buffer.from(ctx.operatorBlsPrivateKey, 'hex');
 
-          let startInstructions = '';
-          if (ctx.isReindexRequired) {
-            startInstructions = chalk`You existing Core node doesn't have indexes required to run ${ctx.nodeTypeName}
-            Please run {bold.cyanBright dashmate core reindex} to reindex your node.
-            The node will be started automatically after reindex is complete.`;
-          } else {
-            startInstructions = chalk`You can now run {bold.cyanBright dashmate start} to start your node, followed by
-            {bold.cyanBright dashmate status} for a node health status overview.`;
-          }
+          const blsSignatures = await BlsSignatures();
+          const { PrivateKey: BlsPrivateKey } = blsSignatures;
+
+          const privateKey = BlsPrivateKey.fromBytes(operatorBlsPrivateKeyBuffer, true);
+          const publicKey = privateKey.getPublicKey();
+          const publicKeyHex = Buffer.from(publicKey.serialize()).toString('hex');
+
+          ctx.config.set('core.masternode.operator.privateKey', ctx.operatorBlsPrivateKey);
+
+          ctx.operator = {
+            publicKey: publicKeyHex,
+          };
 
           // eslint-disable-next-line no-param-reassign
-          task.output = chalk`Node configuration completed successfully!
-
-            ${startInstructions}
-
-            Run {bold.cyanBright dashmate --help} or {bold.cyanBright dashmate <command> --help} for quick help on how
-            to use dashmate to manage your node.\n`;
+          task.output = `BLS public key: ${publicKeyHex}\nBLS private key: ${ctx.operatorBlsPrivateKey}`;
         },
-        options: {
-          persistentOutput: true,
-          rendererOptions: {
-            bottomBar: true,
-          },
+        options: { persistentOutput: true },
+      },
+      {
+        title: 'Register masternode',
+        enabled: (ctx) => (
+          ctx.nodeType === NODE_TYPE_MASTERNODE
+          && ctx.fundingPrivateKeyString !== undefined
+        ),
+        task: (ctx) => {
+          if (ctx.preset === PRESET_MAINNET) {
+            throw new Error('For your own security, this tool will not process mainnet private keys. You should consider the private key you entered to be compromised.');
+          }
+
+          const fundingPrivateKey = new PrivateKey(ctx.fundingPrivateKeyString, ctx.preset);
+          ctx.fundingAddress = fundingPrivateKey.toAddress(ctx.preset).toString();
+
+          // Write configs
+          const configFiles = renderServiceTemplates(ctx.config);
+          writeServiceConfigs(ctx.config.getName(), configFiles);
+
+          return registerMasternodeTask(ctx.config);
+        },
+        options: { persistentOutput: true },
+      },
+      {
+        title: 'Initialize Tendergobyte',
+        enabled: (ctx) => ctx.preset !== PRESET_MAINNET,
+        task: (ctx) => tendergobyteInitTask(ctx.config),
+      },
+      {
+        title: 'Set default config',
+        task: (ctx, task) => {
+          configFile.setDefaultConfigName(ctx.preset);
+
+          // eslint-disable-next-line no-param-reassign
+          task.output = `${ctx.config.getName()} set as default config\n`;
         },
       },
     ]);
@@ -184,3 +157,5 @@ export default function setupRegularPresetTaskFactory(
 
   return setupRegularPresetTask;
 }
+
+module.exports = setupRegularPresetTaskFactory;
